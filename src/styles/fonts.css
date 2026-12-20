@@ -1,36 +1,31 @@
 /* =====================================================
    الخطوط
-   • IBM Plex Sans Arabic (النصوص): تأتي من حزمة @fontsource وتُستورد في
-     main.jsx، فيحزّمها Vite مع الموقع ولا حاجة لمجلد public/fonts.
-       npm i @fontsource/ibm-plex-sans-arabic
-   • ثمانية (العناوين): ملفاتها في src/assets/fonts أدناه.
-   ===================================================== */
-
-/* =====================================================
-   ثمانية (Thmanyah Serif Display) — خط العناوين والأرقام والأزرار
-   الملفات داخل src/assets/fonts ويحزّمها Vite مع الموقع عند البناء.
-   تنبيه: ترخيص الخط يقيّد التضمين في الويب؛ راجع الترخيص قبل النشر
-   (للاستثناءات: ask@thmanyah.com). الأوزان المتوفرة: 400 · 500 · 700
-   (الوزن 600 يُعرض 700 تلقائياً).
+   • El Messiri (العناوين والأرقام الكبيرة): تأتي من حزمة @fontsource
+     وتُستورد في main.jsx، فيحزّمها Vite مع الموقع:
+       npm i @fontsource/el-messiri
+   • الجزيرة Al Jazeera (النصوص والأزرار والروابط): ملفاتها في src/assets/fonts أدناه.
+     تنبيه: الخط مملوك لـ Tarek Atrissi Design (شبكة الجزيرة)؛
+     راجع ترخيصه قبل النشر العام.
+   الأوزان المتوفرة: 300 · 400 · 700 (الوزنان 500 و600 يُعرضان 400 و700 تلقائياً).
    ===================================================== */
 @font-face {
-  font-family: "Thmanyah Serif Display";
+  font-family: "Al-Jazeera-Arabic";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../assets/fonts/al-jazeera-Light.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Al-Jazeera-Arabic";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../assets/fonts/thmanyahserifdisplay-Regular.woff2") format("woff2");
+  src: url("../assets/fonts/al-jazeera-Regular.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Thmanyah Serif Display";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../assets/fonts/thmanyahserifdisplay-Medium.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Thmanyah Serif Display";
+  font-family: "Al-Jazeera-Arabic";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("../assets/fonts/thmanyahserifdisplay-Bold.woff2") format("woff2");
+  src: url("../assets/fonts/al-jazeera-Bold.woff2") format("woff2");
 }

@@ -41,6 +41,7 @@ export default function PrivacyPage() {
           </header>
 
           <div
+            className="on-card"
             style={{
               padding: "clamp(20px, 4vw, 36px)",
               background: "var(--surface)",
@@ -77,7 +78,7 @@ export default function PrivacyPage() {
             </section>
 
             <section className="p-modal__sec">
-              <h3>٢. بيانات طلاب الجامعة والشباب (شباب أصيل)</h3>
+              <h3>٢. بيانات طلاب الجامعة والشباب (التميز الجامعي)</h3>
               <ul>
                 <li>
                   البيانات المجمعة في استمارة التسجيل مخصصة لتمكين الطالب من الاستفادة من برامج أصيل وخدماته المجانية (البرامج الشرعية والفكرية، والمتابعة الأكاديمية، والفعاليات، وسائر خدمات مركز أصيل).

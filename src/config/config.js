@@ -34,6 +34,45 @@ export const USE_SAMPLE_WHEN_EMPTY = true;
  */
 export const THANKS_CSV_URL = "";
 
+/* -----------------------------------------------------
+ * THANKS_FORM_ENDPOINT: رابط تطبيق الويب (Google Apps Script) الذي يستقبل
+ * ما يكتبه الزائر في نافذة «اكتب ورقتك» (الاسم والسبب) ويضيفه صفاً إلى جدول الإجابات.
+ *
+ * الإعداد (مرة واحدة، من الحاسوب):
+ *  1) أنشئ Google Sheet جديداً، وسمِّ أول ورقة فيه «الإجابات».
+ *     اكتب في الصف الأول: الطابع الزمني | الاسم | الرسالة | الوسم | موافق
+ *  2) من الجدول: الإضافات ← Apps Script. احذف ما فيه والصق:
+ *
+ *     function doPost(e) {
+ *       var p = e.parameter || {};
+ *       if (p.website) return ok_();                       // حقل فخ للروبوتات
+ *       var name = String(p.name || "").trim().slice(0, 24);
+ *       var text = String(p.text || "").trim().slice(0, 140);
+ *       if (!name || !text) return ok_();
+ *       var lock = LockService.getScriptLock();
+ *       lock.waitLock(10000);
+ *       SpreadsheetApp.getActive().getSheetByName("الإجابات")
+ *         .appendRow([new Date(), name, text, "", ""]);    // «موافق» يبقى فارغاً للمشرف
+ *       lock.releaseLock();
+ *       return ok_();
+ *     }
+ *     function ok_() {
+ *       return ContentService.createTextOutput("ok");
+ *     }
+ *
+ *  3) نشر ← نشر جديد ← النوع: تطبيق ويب.
+ *       تنفيذ باسم: أنا   ·   من لديه صلاحية الوصول: أي شخص
+ *     اضغط نشر، ووافق على الصلاحيات، ثم انسخ «عنوان URL لتطبيق الويب».
+ *  4) الصقه هنا. وبقية خطوات «الشكر_المنشور» أعلاه تبقى كما هي (ورقة الإجابات هي المصدر).
+ *     إن غيّرت الكود لاحقاً فانشر «نسخة جديدة» وإلا بقي الرابط على القديم.
+ *
+ * عند تركه فارغاً: تعمل النافذة بوضع تجريبي (لا شيء يُرسل) إن كانت USE_SAMPLE_WHEN_EMPTY = true.
+ */
+export const THANKS_FORM_ENDPOINT = "";
+
+/** الحد الأقصى لعدد أحرف سبب الشكر في النافذة. */
+export const THANKS_TEXT_MAX = 140;
+
 /** الجملة التي تسبق كل رسالة. اتركها "" إن كان الطالب يكتب الجملة كاملة. */
 export const THANKS_LEAD = "أصيل أعطاني";
 

@@ -66,8 +66,8 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(2.3rem, 6vw, 4.2rem);
-  line-height: 1.2;
+  font-size:clamp(1.9rem, 4.2vw, 3.1rem);
+  line-height: 1.22;
 }
 .ap-hero__title span {
   color: var(--accent-text);
@@ -157,7 +157,7 @@
   inset-inline: 0;
   bottom: 0;
   padding: 26px 16px 14px;
-  background: linear-gradient(to top, rgb(var(--charcoal-rgb) / 0.7), transparent);
+  background: linear-gradient(to top, rgb(var(--bg-deep-rgb) / 0.7), transparent);
   color: var(--text);
   font-size: 0.92rem;
   text-align: center;
@@ -228,4 +228,753 @@ a.aud-card {
   .ap[data-theme="youth"] .ap-hero__visual {
     border-radius: 80px 80px var(--radius-l) var(--radius-l);
   }
+}
+
+/* =====================================================
+   أزرار المقدمة: بلا لون، وتتوهج وتصبح ذهبية عند مرور المؤشر
+   ===================================================== */
+.ap .ap-hero .hero__actions .btn-primary,
+.ap .ap-hero .hero__actions .btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: rgb(var(--cream-rgb) / 0.3);
+  box-shadow: none;
+}
+.ap .ap-hero .hero__actions .btn-primary:hover,
+.ap .ap-hero .hero__actions .btn-primary:focus-visible,
+.ap .ap-hero .hero__actions .btn-ghost:hover,
+.ap .ap-hero .hero__actions .btn-ghost:focus-visible {
+  background: var(--gold, #c4b06d);
+  border-color: var(--gold-hi, #d8c88e);
+  color: var(--accent-ink, #24404b);
+  box-shadow:
+    0 0 22px rgb(var(--gold-rgb) / 0.55),
+    0 0 42px rgb(var(--gold-rgb) / 0.28);
+}
+
+/* =====================================================
+   الهاتف: إخفاء صورة المكان، وترتيب المربعات والأزرار بشكل مريح
+   ===================================================== */
+@media (max-width: 860px) {
+  .ap-hero__visual {
+    display: none;
+  }
+
+  .ap-tags {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .ap-tags li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 6px 10px;
+    text-align: center;
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+  /* المربع الثالث (الفردي) يمتد بعرض الصف كاملاً ليبقى المنظر متوازناً */
+  .ap-tags li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .ap .ap-hero .hero__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .ap .ap-hero .hero__actions .btn-primary,
+  .ap .ap-hero .hero__actions .btn-ghost {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* =====================================================
+   الهاتف: رفع نص الصفحة الأولى، وإنزال الأزرار قليلاً،
+   وتصغير بطاقات «مسارات البرنامج»
+   ===================================================== */
+@media (max-width: 860px) {
+  /* الصفحة الأولى تملأ الشاشة (دون ترويسة) فلا يظهر ما بعدها؛
+     والكتلة تبدأ من أعلى القسم فيرتفع النص بتناسق */
+  .ap-hero {
+    justify-content: flex-start;
+    min-height: calc(100svh - 64px);
+    padding-top: clamp(18px, 3.5vh, 32px);
+    padding-bottom: clamp(44px, 8vh, 72px);
+  }
+  .ap .ap-hero .hero__actions {
+    margin-top: clamp(40px, 7vh, 60px);
+  }
+}
+
+@media (max-width: 760px) {
+  .ap .cols {
+    gap: 10px;
+  }
+  .ap .col {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 10px;
+    padding: 14px 16px;
+  }
+  .ap .col__icon {
+    font-size: 1.25rem;
+  }
+  .ap .col h5 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+  .ap .col .col__text,
+  .ap .col ul {
+    grid-column: 1 / -1;
+  }
+  .ap .col .col__text {
+    margin: 8px 0 4px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .ap .col ul {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+}
+
+/* =====================================================
+   إزالة المساحة الفارغة بين «لقطات من المكان» وزر «تواصل معنا»
+   (الموقع والهاتف) — بعد حذف قسم الدرب من شباب أصيل
+   ===================================================== */
+.ap #gallery.ap-sec {
+  min-height: 0;
+  padding-bottom: clamp(28px, 5vh, 44px);
+}
+.ap .ap-join {
+  min-height: 0;
+  padding-block: clamp(12px, 2vh, 20px) clamp(48px, 8vh, 80px);
+}
+.ap .ap-join .detail__cta {
+  /* الزر ينزل نصف صفحة (نصف ارتفاع الشاشة) في الموقع والهاتف */
+  margin-top: 50vh;
+  margin-top: 50svh;
+}
+/* شباب أصيل: قسما «ماذا نقدم» و«اللقطات» متجاوران بنفس الخلفية بعد حذف الدرب،
+   فنلغي الحشوة العلوية المضاعفة بينهما */
+.ap[data-theme="youth"] #gallery.ap-sec {
+  padding-top: 0;
+}
+
+/* =====================================================
+   أيقونات «مسارات البرنامج»: سماكة خط موحّدة ونعومة واحدة لكل الأيقونات الست
+   ===================================================== */
+.ap .col__icon .icon {
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* =====================================================
+   الموقع (الشاشات الكبيرة) فقط: عرض أجمل لأيقونات المسارات
+   أيقونة داخل شارة ذهبية ناعمة + خط فاصل تحت العنوان + إبراز عند التمرير
+   ===================================================== */
+@media (min-width: 861px) {
+  .ap[data-theme="youth"] .col {
+    padding: 26px 24px 24px;
+  }
+  .ap[data-theme="youth"] .col__icon {
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border: 1px solid rgb(var(--gold-rgb) / 0.38);
+    border-radius: 16px;
+    background:
+      radial-gradient(circle at 30% 25%, rgb(var(--gold-rgb) / 0.2), transparent 70%),
+      rgb(var(--gold-rgb) / 0.06);
+    box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb) / 0.05);
+    font-size: 1.5rem;
+  }
+  .ap[data-theme="youth"] .col h5 {
+    margin: 18px 0 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ap[data-theme="youth"] .col:hover {
+    border-color: rgb(var(--gold-rgb) / 0.5);
+    box-shadow: 0 16px 36px rgb(var(--shadow-rgb) / 0.3), 0 0 26px rgb(var(--gold-rgb) / 0.1);
+  }
+  .ap[data-theme="youth"] .col:hover .col__icon {
+    border-color: rgb(var(--gold-rgb) / 0.7);
+    background:
+      radial-gradient(circle at 30% 25%, rgb(var(--gold-rgb) / 0.32), transparent 70%),
+      rgb(var(--gold-rgb) / 0.1);
+  }
+}
+
+/* =====================================================
+   الهاتف: عرض أجمل للصفحة الأولى (المحتوى نفسه)
+   ===================================================== */
+@media (max-width: 860px) {
+  .ap-hero__title {
+    font-size: clamp(2.15rem, 9.4vw, 2.9rem);
+    line-height: 1.25;
+  }
+  .ap-hero__title span {
+    display: block;
+  }
+  .ap-hero .sec__lead {
+    margin-top: 18px;
+    font-size: 1rem;
+    line-height: 1.95;
+  }
+  .ap-tags {
+    margin-top: 28px;
+  }
+  .ap .ap-hero .hero__actions {
+    margin-top: clamp(72px, 12vh, 110px);
+  }
+}
+
+/* =====================================================
+   صقور أصيل: «المحاور» بنفس عرض «مسارات البرنامج» في شباب أصيل
+   (شارة الأيقونة، الخط الفاصل، حجم الخط، وشكل المستطيلات)
+   ===================================================== */
+.ap[data-theme="falcons"] .col {
+  border-radius: 3px;
+}
+.ap[data-theme="falcons"] .col h5 {
+  font-size: 1.2rem;
+}
+@media (min-width: 861px) {
+  .ap[data-theme="falcons"] .col {
+    padding: 26px 24px 24px;
+  }
+  .ap[data-theme="falcons"] .col__icon {
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border: 1px solid rgb(var(--gold-rgb) / 0.38);
+    border-radius: 16px;
+    background:
+      radial-gradient(circle at 30% 25%, rgb(var(--gold-rgb) / 0.2), transparent 70%),
+      rgb(var(--gold-rgb) / 0.06);
+    box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb) / 0.05);
+    font-size: 1.5rem;
+  }
+  .ap[data-theme="falcons"] .col h5 {
+    margin: 18px 0 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ap[data-theme="falcons"] .col:hover {
+    border-color: rgb(var(--gold-rgb) / 0.5);
+    box-shadow: 0 16px 36px rgb(var(--shadow-rgb) / 0.3), 0 0 26px rgb(var(--gold-rgb) / 0.1);
+  }
+  .ap[data-theme="falcons"] .col:hover .col__icon {
+    border-color: rgb(var(--gold-rgb) / 0.7);
+    background:
+      radial-gradient(circle at 30% 25%, rgb(var(--gold-rgb) / 0.32), transparent 70%),
+      rgb(var(--gold-rgb) / 0.1);
+  }
+}
+
+/* =====================================================
+   الصفحة الأولى (شباب أصيل + صقور أصيل بنفس الشكل)
+   ===================================================== */
+@media (min-width: 861px) {
+  .ap .ap-hero__title {
+    font-size: clamp(2.2rem, 4.8vw, 3.7rem);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+}
+.ap .ap-hero .sec__lead {
+  max-width: 34rem;
+  margin-top: 20px;
+}
+/* مستطيلات المربعات: الشكل نفسه في القسمين */
+.ap[data-theme="falcons"] .ap-hero .ap-tags li,
+.ap .ap-hero .ap-tags li {
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgb(var(--gold-rgb) / 0.07), transparent),
+    var(--surface);
+  border-color: rgb(var(--bronze-rgb) / 0.55);
+}
+/* الأزرار: الشكل نفسه في القسمين، وأبعد عن الكلام */
+.ap[data-theme="falcons"] .ap-hero .hero__actions .btn-primary,
+.ap[data-theme="falcons"] .ap-hero .hero__actions .btn-ghost,
+.ap .ap-hero .hero__actions .btn-primary,
+.ap .ap-hero .hero__actions .btn-ghost {
+  border-radius: 3px;
+}
+@media (min-width: 861px) {
+  .ap .ap-hero .hero__actions {
+    margin-top: clamp(56px, 10vh, 96px);
+  }
+}
+
+/* شباب أصيل: عرض أجمل للقوس (خط داخلي + هالات حول الأيقونة) */
+.ap[data-theme="youth"] .ap-hero__visual {
+  border-color: rgb(var(--gold-rgb) / 0.45);
+  box-shadow:
+    0 30px 60px rgb(var(--shadow-rgb) / 0.35),
+    0 0 60px rgb(var(--gold-rgb) / 0.08);
+}
+.ap[data-theme="youth"] .ap-hero__visual::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  z-index: 1;
+  border: 1px solid rgb(var(--gold-rgb) / 0.3);
+  border-radius: 126px 126px 4px 4px;
+  pointer-events: none;
+}
+.ap[data-theme="youth"] .ap-hero__ph .icon {
+  width: 0.95em;
+  height: 0.95em;
+  padding: 0.16em;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0.95;
+  box-shadow:
+    0 0 0 16px rgb(var(--gold-rgb) / 0.07),
+    0 0 0 34px rgb(var(--gold-rgb) / 0.035),
+    0 0 40px rgb(var(--gold-rgb) / 0.2);
+}
+
+/* =====================================================
+   من العشّ إلى القمة: بلا ترقيم، بطاقات متساوية
+   ===================================================== */
+.ap .journey__card {
+  height: 100%;
+}
+
+@media (max-width: 760px) {
+  .ap .journey {
+    gap: 14px;
+  }
+  .ap .journey__card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 14px;
+    padding: 14px 16px;
+  }
+  .ap .journey__icon {
+    grid-row: 1 / span 2;
+    width: 42px;
+    height: 42px;
+    font-size: 1.2rem;
+  }
+  .ap .journey__card h5 {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+  .ap .journey__card p {
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+}
+
+/* =====================================================
+   الهاتف: القائمة الرئيسية تنزلق من اليمين وتشغل نصف الشاشة
+   ===================================================== */
+@media (max-width: 760px) {
+  /* backdrop-filter يجعل الترويسة مرجعاً للعناصر الثابتة، فنعطّله هنا */
+  .ap .topbar {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgb(var(--bg-deep-rgb) / 0.94);
+  }
+  .ap .topbar__toggle {
+    position: relative;
+    z-index: 3;
+  }
+  .ap .topbar__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    border: 0;
+    padding: 0;
+    background: rgb(var(--shadow-rgb) / 0.55);
+    cursor: default;
+  }
+  .ap .topbar__nav {
+    position: fixed;
+    inset-block: 0;
+    inset-inline: auto;
+    right: 0;
+    left: auto;
+    top: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    width: max(50vw, 230px);
+    max-width: 100vw;
+    height: 100dvh;
+    overflow-y: auto;
+    padding: 84px 22px 28px;
+    background: var(--bg-2);
+    border-bottom: 0;
+    border-inline-start: 1px solid var(--line);
+    box-shadow: -18px 0 40px rgb(var(--shadow-rgb) / 0.45);
+    transform: translateX(100%);
+    opacity: 1;
+    visibility: hidden;
+    transition:
+      transform 0.35s var(--ease-drawer, cubic-bezier(0.2, 0.7, 0.2, 1)),
+      visibility 0.35s;
+  }
+  .ap .topbar__nav.is-open {
+    transform: none;
+    visibility: visible;
+  }
+}
+@media (min-width: 761px) {
+  .ap .topbar__backdrop {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap .topbar__nav {
+    transition: none;
+  }
+}
+/* ---- سطح المكتب: مستطيلات متساوية وقصيرة ---- */
+@media (min-width: 761px) {
+  #path .journey {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 18px !important;
+    max-width: 1080px !important;
+    margin-inline: auto !important;
+  }
+
+  #path .journey__step {
+    display: flex !important;
+    min-width: 0 !important;
+    transform: none !important;
+    margin: 0 !important;
+  }
+
+  #path .journey__card {
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 18px 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+  }
+
+  #path .journey__icon {
+    margin-bottom: 10px !important;
+  }
+
+  #path .journey__card h5 {
+    margin: 0 0 6px !important;
+  }
+
+  #path .journey__card p {
+    margin: 0 !important;
+    line-height: 1.6 !important;
+  }
+}
+
+/* ---- الجوال: بطاقات مدمجة، منفصلة، ومرتبة لليمين ---- */
+@media (max-width: 760px) {
+  #path .journey {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  #path .journey__step {
+    display: flex !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    translate: none !important;
+  }
+
+  #path .journey__card {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    column-gap: 14px !important;
+    row-gap: 4px !important;
+    width: 100% !important;
+    min-height: 92px !important;
+    padding: 14px 16px !important;
+    box-sizing: border-box !important;
+    text-align: start !important;
+  }
+
+  #path .journey__icon {
+    grid-row: 1 / span 2 !important;
+    width: 42px !important;
+    height: 42px !important;
+    margin: 0 !important;
+    font-size: 1.15rem !important;
+  }
+
+  #path .journey__card h5 {
+    margin: 0 !important;
+    font-size: 1.1rem !important;
+    line-height: 1.35 !important;
+    text-align: start !important;
+  }
+
+  #path .journey__card p {
+    margin: 0 !important;
+    font-size: 0.88rem !important;
+    line-height: 1.65 !important;
+    text-align: start !important;
+  }
+}
+
+/* =====================================================
+   بطاقات الصفحات الداخلية (شباب أصيل + صقور أصيل):
+   نفس حركة بطاقات «الأهداف العامة» — تكبير وارتفاع وتوهج ذهبي
+   الظهور يحتفظ بتأخره المتدرّج، والتكبير فوري
+   ===================================================== */
+.ap .col {
+  position: relative;
+}
+.ap .col[data-reveal] {
+  transition-property:
+    opacity, transform, scale, translate, border-color, box-shadow;
+  transition-duration: 0.9s, var(--motion), 0.18s, 0.18s, 0.25s, 0.3s;
+  transition-timing-function: ease, var(--ease), ease-out, ease-out, ease, ease;
+  transition-delay:
+    calc(var(--i, 0) * 0.12s), calc(var(--i, 0) * 0.12s), 0s, 0s, 0s, 0s;
+}
+.ap .journey__card,
+.ap[data-theme] .journey__card {
+  transition:
+    scale 0.18s ease-out,
+    translate 0.18s ease-out,
+    transform var(--motion) var(--ease),
+    border-color 0.25s ease,
+    box-shadow 0.3s ease;
+}
+.ap[data-theme] .col:hover,
+.ap[data-theme] .col:focus-within,
+.ap .journey__card:hover,
+.ap .journey__card:focus-within {
+  z-index: 2;
+  scale: 1.08;
+  translate: 0 -8px;
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 1px rgb(var(--gold-rgb) / 0.16),
+    0 0 34px rgb(var(--gold-rgb) / 0.32),
+    inset 0 0 28px rgb(var(--gold-rgb) / 0.1),
+    0 22px 34px rgb(var(--shadow-rgb) / 0.45);
+}
+/* لا تكبير عند اللمس على الجوال (يبقى توهج الحدّ) */
+@media (max-width: 760px) {
+  .ap[data-theme] .col:hover,
+  .ap[data-theme] .col:focus-within,
+  .ap .journey__card:hover,
+  .ap .journey__card:focus-within {
+    scale: none;
+    translate: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap .col[data-reveal] {
+    transition: none;
+  }
+  .ap[data-theme] .col:hover,
+  .ap[data-theme] .col:focus-within,
+  .ap .journey__card:hover,
+  .ap .journey__card:focus-within {
+    scale: none;
+    translate: none;
+  }
+}
+
+/* زر «تواصل معنا» في مقدمة شباب أصيل وصقور أصيل بلون #c4b06d */
+body .ap .ap-hero .hero__actions .btn-primary {
+  background: #c4b06d;
+  border-color: #c4b06d;
+  color: var(--accent-ink, #24404b);
+}
+body .ap .ap-hero .hero__actions .btn-primary:hover,
+body .ap .ap-hero .hero__actions .btn-primary:focus-visible {
+  background: #d3c185;
+  border-color: #d3c185;
+  color: var(--accent-ink, #24404b);
+  box-shadow:
+    0 0 22px rgb(196 176 109 / 0.55),
+    0 0 42px rgb(196 176 109 / 0.28);
+}
+
+/* أيقونات شباب أصيل وصقور أصيل بلون #c4b06d كما في خارج الأقسام */
+body .ap .col__icon,
+body .ap .journey__icon,
+body .ap[data-theme] .col__icon,
+body .ap .col__icon .icon,
+body .ap .journey__icon .icon {
+  color: #c4b06d;
+}
+body .ap .journey__icon {
+  border: 1px solid rgb(196 176 109 / 0.45);
+  background: rgb(196 176 109 / 0.08);
+}
+body .ap[data-theme="falcons"] .journey__step .journey__icon {
+  border: 1px solid rgb(196 176 109 / 0.45);
+  background: rgb(196 176 109 / 0.08);
+  color: #c4b06d;
+}
+
+/* الزر الختامي «تواصل معنا» في صقور أصيل: مستطيل مثل شباب أصيل */
+body .ap[data-theme="falcons"] .detail__join {
+  border: 1px solid #c4b06d;
+  border-radius: var(--radius-m);
+  box-shadow: none;
+  font-weight: 400;
+}
+body .ap[data-theme="falcons"] .detail__join:hover,
+body .ap[data-theme="falcons"] .detail__join:active {
+  transform: none;
+  box-shadow: none;
+}
+body .ap[data-theme="falcons"] .detail__join:active {
+  transform: scale(0.97) translateY(1px);
+}
+
+/* زر «تواصل معنا» الختامي في صقور أصيل: مستطيل مثل شباب أصيل (بنفس نصف القطر 3px) */
+body [data-theme="falcons"] .detail__join,
+body .ap[data-theme="falcons"] .detail__join {
+  border: 1px solid #c4b06d;
+  border-radius: 3px !important;
+  box-shadow: none;
+  font-weight: 400;
+}
+
+/* =====================================================
+   الموقع (الحاسوب والتابلت، ≥761px):
+   • بطاقات «مسارات البرنامج» (شباب أصيل) و«أربعة محاور» (صقور أصيل) بمقاس بطاقات
+     «الأهداف العامة للمركز»: نفس العرض والحشوة والزوايا وأحجام الخطوط وخانة الشعار
+   • الشعار بداخلها (وفي «من العشّ إلى القمة») بلا إطار
+   • «من العشّ إلى القمة»: ثلاثة مستطيلات بحجم واحد وبلا حواف ملونة
+   ===================================================== */
+@media (min-width: 761px) {
+  /* ---- مقاس البطاقة ---- */
+  .ap .cols {
+    gap: clamp(14px, 2.4vw, 28px);
+  }
+  .ap[data-theme] .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    padding: clamp(26px, 3.4vw, 34px) clamp(16px, 2vw, 20px) 22px;
+    border-radius: 16px;
+    text-align: center;
+  }
+  .ap[data-theme] .col h5 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .ap[data-theme] .col .col__text,
+  .ap[data-theme] .col ul {
+    align-self: stretch;
+    margin: 0;
+    font-size: clamp(0.88rem, 1.25vw, 0.95rem);
+    line-height: 1.8;
+  }
+  .ap[data-theme] .col ul {
+    text-align: start;
+  }
+
+  /* ---- الشعار بلا إطار (حتى عند المرور) ---- */
+  body .ap .col__icon,
+  body .ap[data-theme] .col__icon,
+  body .ap[data-theme] .col:hover .col__icon,
+  body .ap .journey__icon,
+  body .ap[data-theme] .journey__step .journey__icon {
+    --emb-hi: #efdfa3;
+    display: grid !important;
+    place-items: center !important;
+    flex: none;
+    width: 60px !important;
+    height: 60px !important;
+    margin: 0 0 2px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: #c4b06d !important;
+  }
+  body .ap .col__icon .icon,
+  body .ap .journey__icon .icon {
+    width: 54px;
+    height: 54px;
+    filter: drop-shadow(0 0 12px rgb(196 176 109 / 0.35));
+  }
+
+  /* ---- من العشّ إلى القمة: حجم واحد وبلا حواف ملونة ---- */
+  body .ap #path .journey {
+    align-items: stretch !important;
+    grid-auto-rows: 1fr;
+  }
+  body .ap #path .journey__card,
+  body .ap[data-theme] #path .journey__card,
+  body .ap[data-theme] #path .journey__step:nth-child(n) .journey__card {
+    height: 100% !important;
+    padding: 24px 22px 22px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+    text-align: start;
+  }
+  body .ap #path .journey__card:hover,
+  body .ap #path .journey__card:focus-within {
+    border-color: var(--line) !important;
+    box-shadow: none !important;
+    transform: none;
+  }
+}
+
+/* الشاشات الواسعة: البطاقات بعرض بطاقات الأهداف (290px) وفي المنتصف */
+@media (min-width: 1001px) {
+  .ap .cols[data-count="6"] {
+    grid-template-columns: repeat(3, minmax(0, 290px));
+    justify-content: center;
+  }
+  .ap .cols[data-count="4"] {
+    grid-template-columns: repeat(4, minmax(0, 290px));
+    justify-content: center;
+  }
+}
+
+/* صقور أصيل: الوهج في الصفحة الأولى يخفت قبل حافتها السفلى فلا يظهر خط لوني فاصل قبل الصفحة الثانية */
+.ap[data-theme="falcons"] .ap-hero__glow {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
 }

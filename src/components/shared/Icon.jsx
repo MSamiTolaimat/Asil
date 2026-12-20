@@ -126,6 +126,33 @@ export default function Icon({ name }) {
           <path d="m4 18 5-5 4 4 3-3 4 4" />
         </svg>
       );
+    case "phone":
+      return (
+        <svg {...common}>
+          <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+        </svg>
+      );
+    case "mail":
+      return (
+        <svg {...common}>
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 7 9 6 9-6" />
+        </svg>
+      );
+    case "clock":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+      );
+    case "pin":
+      return (
+        <svg {...common}>
+          <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
+          <circle cx="12" cy="10" r="2.5" />
+        </svg>
+      );
     case "instagram":
       return (
         <svg {...common}>
@@ -145,6 +172,56 @@ export default function Icon({ name }) {
         <svg {...common}>
           <path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5Z" />
           <path d="M8.2 7.8c.3-.3.7-.2.9.1l1 1.5c.2.3.2.6 0 .8l-.6.7c.5 1 1.3 1.8 2.4 2.3l.7-.6c.2-.2.5-.2.8 0l1.5.9c.3.2.4.6.1.9l-.5.6c-.4.5-1.1.7-1.7.5-2.7-.8-4.8-2.8-5.7-5.5-.2-.7 0-1.4.5-1.8l.6-.4Z" />
+        </svg>
+      );
+    case "quran":
+      return (
+        <svg {...common} strokeWidth={1.6}>
+          <path d="M2.5 9.5c3-1.4 6.8-1.2 9.5 1 2.7-2.2 6.5-2.4 9.5-1V21c-3-1.4-6.8-1.2-9.5 1-2.7-2.2-6.5-2.4-9.5-1z" />
+          <path d="M12 10.5V22" />
+          <path d="M14.4 2.4A3.2 3.2 0 1 0 14.4 7.6 2.6 2.6 0 0 1 14.4 2.4z" />
+        </svg>
+      );
+    case "library":
+      return (
+        <svg {...common} strokeWidth={1.6}>
+          <rect x="3" y="4" width="4.5" height="16" rx="1" />
+          <rect x="9.5" y="4" width="4.5" height="16" rx="1" />
+          <path d="M16.2 6.4l3.8-1 3 14.2-3.8 1z" />
+          <path d="M3 8.5h4.5M9.5 8.5H14" />
+        </svg>
+      );
+    case "flag":
+      return (
+        <svg {...common} strokeWidth={1.6}>
+          <path d="M5 21V3" />
+          <path d="M5 4h12l-2.6 3.8L17 11.6H5" />
+          <path d="M3 21h18" />
+        </svg>
+      );
+    case "people":
+      return (
+        <svg {...common} strokeWidth={1.6}>
+          <circle cx="9" cy="8" r="3" />
+          <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+          <circle cx="17" cy="9" r="2.4" />
+          <path d="M16.6 14.2c2.7 0 4.8 1.9 4.9 4.8" />
+        </svg>
+      );
+    case "cap":
+      return (
+        <svg {...common} strokeWidth={1.6}>
+          <path d="M2 9l10-5 10 5-10 5z" />
+          <path d="M6 11.4v4.8c0 1.5 2.7 2.8 6 2.8s6-1.3 6-2.8v-4.8" />
+          <path d="M22 9v6.5" />
+        </svg>
+      );
+    case "ball":
+      return (
+        <svg {...common} strokeWidth={1.6}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 8.5l3 2.2-1.1 3.5h-3.8L9 10.7z" />
+          <path d="M12 8.5V3.2M15 10.7l5-1.6M13.9 14.2l3.1 4.2M10.1 14.2L7 18.4M9 10.7L4 9.1" />
         </svg>
       );
     default:

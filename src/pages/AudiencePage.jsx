@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../components/shared/Icon";
-import { PILLARS, AUDIENCES } from "../data/audience-data";
+import TrackEmblem from "../components/shared/TrackEmblem";
+import { AUDIENCES } from "../data/audience-data";
 import { Gallery } from "../components/audience/Audience";
 import useReveal from "../hooks/useReveal";
 import { NAV_ITEMS, NAV_CTA } from "../data/nav-items";
+import Stats from "../components/stats/Stats";
 import PrivacyModal from "../components/privacy/PrivacyModal";
 import "./Home.css";
 import "../components/audience/Audience.css";
 import "./AudiencePage.css";
 
 /**
- * صفحة مستقلة لكل قسم (/youth و /falcons) بمسار متصفح حقيقي وعناوين مخصصة
+ * صفحة مستقلة للقسم (/youth) بمسار متصفح حقيقي وعناوين مخصصة
  */
 
 const reduced = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -59,7 +61,7 @@ export default function AudiencePage({ audience }) {
 
 
   return (
-    <div className="ap" ref={ref} dir="rtl" lang="ar" data-theme={audience}>
+    <div className="ap" ref={ref} dir="rtl" lang="ar" data-theme={data.theme || audience}>
       <a href="#main-content" className="skip-link">
         تخطَّ إلى المحتوى
       </a>
@@ -100,15 +102,6 @@ export default function AudiencePage({ audience }) {
         <div className="ap-hero__glow" aria-hidden="true" />
         <div className="sec__inner ap-hero__inner">
           <div className="ap-hero__copy">
-            <nav className="crumbs" aria-label="مسار الصفحة">
-              <Link to="/">الرئيسية</Link>
-              <Icon name="arrow-left" />
-              <span aria-current="page">{data.name}</span>
-            </nav>
-
-            <p className="eyebrow rise" style={{ "--i": 0 }}>
-              {data.name} · {data.who}
-            </p>
             <h1 id="ap-title" className="ap-hero__title rise" style={{ "--i": 1 }}>
               {data.title} <span>{data.titleAccent}</span>
             </h1>
@@ -116,19 +109,13 @@ export default function AudiencePage({ audience }) {
               {data.lead}
             </p>
 
-            <ul className="ap-tags rise" style={{ "--i": 3 }} aria-label="أبرز ما يميزنا">
-              {data.highlights.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-
             <div className="hero__actions rise" style={{ "--i": 4 }}>
-              <Link className="btn-primary" to="/#contact">
-                تواصل معنا
-              </Link>
               <a className="btn-ghost" href="#week" onClick={goTo("week")}>
                 جدول الأسبوع
               </a>
+              <Link className="btn-primary" to="/#contact">
+                تواصل معنا
+              </Link>
             </div>
           </div>
 
@@ -137,7 +124,7 @@ export default function AudiencePage({ audience }) {
               <img src={data.heroImage} alt={data.heroCaption} />
             ) : (
               <span className="ap-hero__ph" aria-hidden="true">
-                <Icon name={data.icon} />
+                {data.heroEmblem ? <TrackEmblem name={data.icon} /> : <Icon name={data.icon} />}
               </span>
             )}
             <figcaption>{data.heroCaption}</figcaption>
@@ -145,23 +132,30 @@ export default function AudiencePage({ audience }) {
         </div>
       </section>
 
+      {/* ===== الإحصائيات (بنفس شكل إحصائيات الشاشة الرئيسية) ===== */}
+      <Stats
+        id="ap-stats"
+        items={data.stats}
+        label={`${data.name} بالأرقام`}
+        theme={null}
+      />
+
       {/* ===== ماذا نقدم ===== */}
       <section id="what" className="sec ap-sec ap-sec--alt" aria-labelledby="what-title">
         <div className="sec__inner">
           <header className="sec__head">
-            <p className="eyebrow" data-reveal>ماذا نقدم</p>
             <h2 id="what-title" className="sec__title" data-reveal style={{ "--i": 1 }}>
-              أربعة محاور، <span>بناءٌ واحد.</span>
+              {data.tracksHead.title} <span>{data.tracksHead.accent}</span>
             </h2>
           </header>
-          <div className="cols">
-            {PILLARS.map((p, i) => (
+          <div className="cols" data-count={data.tracks.length}>
+            {data.tracks.map((p, i) => (
               <div key={p.id} className="col" data-reveal style={{ "--i": i }}>
-                <span className="col__icon"><Icon name={p.icon} /></span>
+                <span className="col__icon"><TrackEmblem name={p.icon} /></span>
                 <h5>{p.title}</h5>
-                <p className="col__text">{p.text}</p>
+                {p.text && <p className="col__text">{p.text}</p>}
                 <ul>
-                  {data.pillars[p.id].map((x) => (
+                  {p.items.map((x) => (
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
@@ -171,11 +165,11 @@ export default function AudiencePage({ audience }) {
         </div>
       </section>
 
-      {/* ===== الدرب ===== */}
+      {/* ===== الدرب (لصقور أصيل فقط؛ محذوف من التميز الجامعي والقدوة) ===== */}
+      {data.journey && (
       <section id="path" className="sec ap-sec" aria-labelledby="path-title">
         <div className="sec__inner">
           <header className="sec__head">
-            <p className="eyebrow" data-reveal>الرحلة</p>
             <h2 id="path-title" className="sec__title" data-reveal style={{ "--i": 1 }}>
               {data.journeyTitle}
             </h2>
@@ -184,8 +178,7 @@ export default function AudiencePage({ audience }) {
             {data.journey.map((s, i) => (
               <li key={s.title} className="journey__step" style={{ "--n": i }} data-reveal>
                 <div className="journey__card">
-                  <span className="journey__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="journey__icon"><Icon name={s.icon} /></span>
+                  <span className="journey__icon"><TrackEmblem name={s.icon} /></span>
                   <h5>{s.title}</h5>
                   <p>{s.text}</p>
                 </div>
@@ -194,14 +187,14 @@ export default function AudiencePage({ audience }) {
           </ol>
         </div>
       </section>
+      )}
 
       {/* ===== الصور ===== */}
       <section id="gallery" className="sec ap-sec ap-sec--alt" aria-labelledby="gallery-title">
         <div className="sec__inner">
           <header className="sec__head">
-            <p className="eyebrow" data-reveal>المعرض</p>
             <h2 id="gallery-title" className="sec__title" data-reveal style={{ "--i": 1 }}>
-              لقطات <span>من المكان.</span>
+              لقطات <span>من المكان</span>
             </h2>
           </header>
           <div data-reveal><Gallery items={data.gallery} /></div>

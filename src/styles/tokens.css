@@ -2,51 +2,73 @@
    رموز التصميم (Design Tokens) — نظام واحد بسمتين
    تبديل السمة:  data-theme="base" | "youth" | "falcons"
 
-   لوحة أصيل (الأربعة الأساسية — لا تُستعمل ألوان غيرها):
-     فحمي ملكي    #141416   الخلفيات
-     ذهبي عتيق    #D4AF37   الشعار والأزرار والعناصر البارزة
-     برونزي عميق  #8C7355   الحدود والفواصل والظلال والتجسيم
+   لوحة أصيل (من الشعار) — لا ألوان سوداء في الموقع:
+     تيل ملكي     #3e606c   اللون المرجعي (الشعار)
+     خلفية الموقع #588ea2   خلفية كل الصفحات والأقسام
+     البطاقات     #ffffff   سطح البطاقات، ونصوصها #588ea2 (--card-bg / --card-text)
+     ذهبي أصيل    #C4B06D   الأيقونات والأزرار والشجرة والعناصر البارزة
      سكري فخم     #F4F1EA   النصوص والعناوين
+     برونزي       #8C7355   الظلال والتجسيم
    ===================================================== */
 
 :root,
 [data-theme="base"] {
   /* ---------- اللوحة الأساسية ---------- */
-  --charcoal: #141416;
-  --gold: #d4af37;
+  /* ملاحظة: الأسماء القديمة (--charcoal وإخوتها) بقيت كما هي كي لا ينكسر
+     أي مكوّن يستعملها، لكنها الآن تشير إلى لون البطاقات بدل الأسود */
+  --charcoal: #ffffff;
+  --gold: #c4b06d;
   --bronze: #8c7355;
   --cream: #f4f1ea;
 
   /* نفس الألوان كقنوات RGB لاستعمال الشفافية: rgb(var(--gold-rgb) / 0.3) */
-  --charcoal-rgb: 20 20 22;
-  --gold-rgb: 212 175 55;
+  --charcoal-rgb: 255 255 255;
+  --gold-rgb: 196 176 109;
   --bronze-rgb: 140 115 85;
   --cream-rgb: 244 241 234;
 
-  /* ---------- درجات مشتقة من الأساسية ---------- */
-  --gold-hi: #e4c75f; /* ذهبي أفتح: التمرير والتدرجات */
-  --gold-hi-rgb: 228 199 95;
-  --gold-lo: #a8892b; /* ذهبي أغمق: بداية التدرجات */
-  --charcoal-2: #1b1b1e; /* سطح مرتفع قليلاً */
-  --charcoal-3: #222226; /* بطاقات وأسطح أعلى */
-  --charcoal-3-rgb: 34 34 38;
+  /* ---------- ألوان الموقع من الشعار ---------- */
+  --teal-deep: #3e606c; /* المرجعي */
+  --teal: #588ea2; /* البطاقات */
+  --bg-deep: #588ea2; /* خلفية الموقع كله */
+  --logo-gold: #c0ac6f;
+  --teal-deep-rgb: 62 96 108;
+  --teal-rgb: 88 142 162;
+  --bg-deep-rgb: 88 142 162;
+  --shadow-rgb: 20 36 44; /* تيل شبه داكن للظلال بدل الأسود */
+
+  /* خلفية شاشة الافتتاح: نفس لون الموقع */
+  --splash-bg: #588ea2;
+
+  /* ---------- درجات مشتقة ---------- */
+  --gold-hi: #d8c88e; /* ذهبي أفتح: التمرير والتدرجات */
+  --gold-hi-rgb: 216 200 142;
+  --gold-lo: #a29255; /* ذهبي أغمق: بداية التدرجات */
+  --charcoal-2: #ffffff; /* سطح البطاقات: أبيض */
+  --charcoal-3: #ffffff;
+  --charcoal-3-rgb: 255 255 255;
+
+  /* ---------- البطاقات ---------- */
+  --card-bg: #ffffff;
+  --card-text: #588ea2;
+  --card-text-rgb: 88 142 162;
 
   /* ---------- الأدوار ---------- */
-  --bg: var(--charcoal);
-  --bg-2: var(--charcoal-2);
-  --surface: var(--charcoal-3);
+  --bg: var(--bg-deep); /* خلفية الصفحات */
+  --bg-2: var(--bg-deep); /* خلفية الأقسام: نفس لون الصفحة */
+  --surface: var(--card-bg); /* البطاقات: أبيض */
   --text: var(--cream);
-  --text-dim: rgb(var(--cream-rgb) / 0.7);
+  --text-dim: rgb(var(--cream-rgb) / 0.78);
 
   --accent: var(--gold);
   --accent-hi: var(--gold-hi);
-  --accent-text: var(--gold); /* التمييز حين يكون نصاً فوق الخلفية الداكنة */
-  --accent-ink: var(--charcoal); /* النص الداكن فوق الذهبي (الأزرار) */
+  --accent-text: var(--gold); /* التمييز حين يكون نصاً فوق الخلفية */
+  --accent-ink: #24404b; /* النص الداكن فوق الذهبي (الأزرار): تيل داكن لا أسود */
 
-  --line: rgb(var(--bronze-rgb) / 0.45); /* حدود وفواصل نحيلة */
-  --line-strong: var(--bronze);
+  --line: rgb(var(--cream-rgb) / 0.28); /* حدود وفواصل نحيلة */
+  --line-strong: rgb(var(--cream-rgb) / 0.55);
   --shadow-3d: rgb(var(--bronze-rgb) / 0.65); /* ظل التجسيم المصمت */
-  --header-bg: rgb(var(--charcoal-rgb) / 0.78);
+  --header-bg: rgb(var(--bg-deep-rgb) / 0.88);
 
   /* ---------- الأشكال ---------- */
   --radius-s: 4px;
@@ -55,12 +77,12 @@
 
   /* ---------- الخطوط ---------- */
   /* خطان فقط في الموقع كله:
-     ١) الزخرفي (العناوين والأرقام والأزرار): ثمانية Serif Display
-        (تعريفه في fonts.css، وملفاته في src/assets/fonts)
-        للرجوع إلى Reem Kufi: غيّر الاسم الأول في --font-display فقط.
-     ٢) النصوص: IBM Plex Sans Arabic (واضح في الأحجام الصغيرة) */
-  --font-display: "Thmanyah Serif Display", "IBM Plex Sans Arabic", serif;
-  --font-body: "IBM Plex Sans Arabic", "Noto Sans Arabic", sans-serif;
+     ١) العناوين (والأرقام الكبيرة): El Messiri (من حزمة @fontsource في main.jsx)
+     ٢) النصوص — الفقرات والأزرار والروابط والتسميات وحقول الإدخال:
+        الجزيرة Al-Jazeera-Arabic (تعريفه في fonts.css، وملفاته في src/assets/fonts)
+     القاعدة العامة في آخر هذا الملف تضمن ذلك؛ وشاشة الابتداء شعار مرسوم (SVG) بلا خطوط. */
+  --font-display: "El Messiri", "Al-Jazeera-Arabic", serif;
+  --font-body: "Al-Jazeera-Arabic", "El Messiri", sans-serif;
 
   /* ---------- الحركة ---------- */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -72,9 +94,8 @@
 /* شباب أصيل: ناضج، هادئ، واثق — حواف حادة، حركة بطيئة
    (الألوان نفسها؛ يختلف الشكل والحركة فقط) */
 [data-theme="youth"] {
-  --bg-2: #19191c;
-  --surface: #1e1e22;
-  --line: rgb(var(--bronze-rgb) / 0.5);
+  --bg-2: var(--bg-deep);
+  --surface: var(--card-bg);
 
   --radius-s: 0;
   --radius-m: 3px;
@@ -85,11 +106,10 @@
 }
 
 /* صقور أصيل: مرح، دافئ، مشجّع — زوايا مدوّرة، حركة نطّاطة
-   (الألوان نفسها بدرجة دفء أعلى قليلاً في الأسطح) */
+   (الألوان نفسها؛ يختلف الشكل والحركة فقط) */
 [data-theme="falcons"] {
-  --bg-2: #1b1a19;
-  --surface: #232220;
-  --line: rgb(var(--bronze-rgb) / 0.55);
+  --bg-2: var(--bg-deep);
+  --surface: var(--card-bg);
 
   --radius-s: 16px;
   --radius-m: 22px;
@@ -97,4 +117,79 @@
 
   --ease: cubic-bezier(0.34, 1.56, 0.64, 1); /* spring */
   --motion: 0.6s;
+}
+
+/* =====================================================
+   نطاق البطاقات: داخل أي بطاقة بيضاء تصير النصوص #588ea2
+   (نعيد تعريف متغيرات النص والخطوط فقط، فيتبعها كل ما بداخلها)
+   العناوين خارج البطاقات تبقى بيضاء/ذهبية كما هي.
+   :where() يُبقي التخصيص صفراً فلا يتغلب على أي قاعدة في المكونات.
+   ===================================================== */
+:where(
+  .on-card,
+  .goals__goal,
+  .stats__grid,
+  .about-card,
+  .aud-card,
+  .pillar,
+  .journey__card,
+  .col,
+  .ap-tags li,
+  .ct-card,
+  .thx-card,
+  .thx-dialog,
+  .p-modal,
+  .hero__placeholder,
+  .tl__node
+) {
+  --text: var(--card-text);
+  --text-dim: rgb(var(--card-text-rgb) / 0.85);
+  --accent-text: var(--card-text);
+  --cream-rgb: var(--card-text-rgb);
+  --line: rgb(var(--card-text-rgb) / 0.28);
+  --line-strong: rgb(var(--card-text-rgb) / 0.55);
+  color: var(--card-text);
+}
+
+/* ---------- الخطوط الأساسية (قاعدة عامة) ----------
+   أي عنصر لا يحدد خطاً بنفسه يرثه من هنا:
+   العناوين ← El Messiri ، وكل ما عداها ← الجزيرة. */
+html,
+body {
+  font-family: var(--font-body);
+  /* المؤشر يبقى سهماً فوق النصوص بدل شكل I الافتراضي للمتصفح
+     (التحديد بالماوس ما زال يعمل). */
+  cursor: default;
+}
+
+/* العناصر القابلة للنقر تبقى يد، وحقول الكتابة تبقى مؤشر نص */
+a[href],
+button:not(:disabled),
+summary,
+label[for],
+[role="button"],
+[role="tab"],
+[role="radio"] {
+  cursor: pointer;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+textarea {
+  cursor: text;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }

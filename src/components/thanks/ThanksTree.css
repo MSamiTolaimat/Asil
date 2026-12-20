@@ -13,22 +13,22 @@
 
 /* لون كل وسم: يُستعمل في الورقة والزر والبطاقة */
 .thanks [data-tag="service"] {
-  --leaf-c: #e4c75f;
+  --leaf-c: #d8c88e;
 }
 .thanks [data-tag="mind"] {
   --leaf-c: #f4f1ea;
 }
 .thanks [data-tag="growth"] {
-  --leaf-c: #d4af37;
+  --leaf-c: #c4b06d;
 }
 .thanks [data-tag="sport"] {
-  --leaf-c: #bfa06b;
+  --leaf-c: #a99a5e;
 }
 .thanks [data-tag="people"] {
-  --leaf-c: #d9c8a8;
+  --leaf-c: #e6dcb8;
 }
 .thanks [data-tag="calm"] {
-  --leaf-c: #a89070;
+  --leaf-c: #b9a27c;
 }
 
 /* رأس القسم في المنتصف */
@@ -75,20 +75,24 @@
 }
 
 .thx-ground {
-  stroke: var(--accent);
+  stroke: #c4b06d;
   stroke-opacity: 0.35;
   stroke-width: 1;
   stroke-dasharray: 2 7;
 }
 .thx-root {
   fill: none;
-  stroke: var(--accent);
-  stroke-opacity: 0.3;
+  stroke: #c4b06d;
+  stroke-opacity: 0.55;
   stroke-linecap: round;
 }
 .thx-bud {
-  fill: var(--accent);
-  opacity: 0.22;
+  fill: #c4b06d;
+  opacity: 0.35;
+}
+/* أوراق الشجرة بلون الشجرة نفسه */
+.thx-tree .thx-leaf {
+  --leaf-c: #c4b06d;
 }
 
 /* الفروع تنمو (ترسم نفسها) من الجذع إلى الأطراف */
@@ -183,18 +187,17 @@
 .thx-leaf:hover:not(:disabled) svg {
   --s: 1.28;
 }
+/* توهج ذهبي عند وضع المؤشر على الورقة (وعند التركيز بلوحة المفاتيح) */
+.thx-leaf:hover:not(:disabled) svg,
+.thx-leaf:focus-visible svg {
+  filter: drop-shadow(0 0 6px rgb(var(--gold-hi-rgb) / 0.95))
+    drop-shadow(0 0 16px rgb(var(--gold-rgb) / 0.7));
+}
 
 /* الورقة المحددة */
 .thx-leaf[data-active] svg {
   --s: 1.3;
   filter: drop-shadow(0 0 10px rgb(var(--gold-hi-rgb) / 0.7));
-}
-.thx-leaf[data-active]::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border: 1.5px solid var(--accent-hi);
-  border-radius: 50%;
 }
 
 /* الأحدث: هالة نابضة */
@@ -228,7 +231,7 @@
 }
 
 .thx-card {
-  --plate: color-mix(in srgb, var(--charcoal) 80%, #000);
+  --plate: var(--charcoal);
   position: relative;
   margin: 0;
   padding: 30px 34px 26px;
@@ -265,7 +268,7 @@
 .thx-card__quote {
   margin: 0;
   color: var(--text);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: clamp(1.3rem, 2.3vw, 1.7rem);
   line-height: 1.95;
 }
@@ -298,7 +301,7 @@
   color: var(--leaf-c, var(--gold-hi));
 }
 .thx-card__name {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 1.1rem;
 }
 
@@ -349,15 +352,20 @@
 .thx-add {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 22px 10px 16px;
+  justify-content: center; /* الورقة والكتابة في منتصف الزر */
+  gap: 3px; /* الورقة لصيقة بالكلام */
+  min-width: 8.6rem;
+  padding: 8px 18px;
+  line-height: 1.2;
   border-radius: var(--radius-m);
   background: var(--accent);
   color: var(--accent-ink);
-  font-family: var(--font-display);
-  font-size: 1.02rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
   font-weight: 500;
   text-decoration: none;
+  border: 0;
+  cursor: pointer;
   transition:
     background 0.3s,
     box-shadow 0.3s;
@@ -372,11 +380,34 @@
 }
 .thx-add__leaf {
   display: grid;
-  width: 20px;
-  height: 20px;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-block: -3px; /* لا يطول الزر بسببها */
+  /* نفس لون ورق الشجرة */
+  color: #c4b06d;
 }
 .thx-add__leaf svg {
+  width: 100%;
+  height: 100%;
   rotate: -20deg;
+  /* مظهر ورقة الشجرة: ذهبية بتوهّج، مع حدّ داكن يُبرزها فوق خلفية الزر الذهبية */
+  filter: drop-shadow(0 0 0.8px #24404b) drop-shadow(0 0 0.8px #24404b)
+    drop-shadow(0 0 4px rgb(var(--gold-hi-rgb) / 0.45));
+}
+
+/* عنوان «لوحة اصيل» في المنتصف فوق الخط، مثل «من نحن» */
+.thx-head {
+  margin-inline: auto;
+  text-align: center;
+}
+.thx-head .sec__title,
+.thx-head .sec__lead {
+  margin-inline: auto;
+}
+.thx-head .sec__lead {
+  max-width: 40rem;
 }
 
 .thx-center {
@@ -444,6 +475,212 @@
   opacity: 0.8;
 }
 
+/* ---------- نافذة «اكتب ورقتك» ---------- */
+/* ملاحظة: .sec يقصّ المحتوى (overflow: hidden) لكن النافذة fixed فلا تتأثر */
+.thx-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgb(var(--bg-deep-rgb) / 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: thxFade 0.25s ease backwards;
+}
+.thx-dialog {
+  position: relative;
+  width: min(100%, 460px);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  padding: 34px clamp(20px, 5vw, 34px) 28px;
+  border: 1px solid rgb(var(--gold-rgb) / 0.5);
+  border-radius: var(--radius-l);
+  background:
+    linear-gradient(165deg, rgb(var(--gold-rgb) / 0.1), transparent 55%),
+    var(--charcoal-2, var(--charcoal));
+  box-shadow: 0 30px 80px rgb(var(--shadow-rgb) / 0.55);
+  color: var(--text);
+  font-family: var(--font-body);
+  animation: thxPop 0.4s var(--ease) backwards;
+}
+.thx-dialog::before {
+  content: "";
+  position: absolute;
+  inset-inline: 28px;
+  top: -1px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--gold-lo),
+    var(--gold-hi),
+    var(--gold)
+  );
+  border-radius: 2px;
+}
+@keyframes thxFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes thxPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+.thx-dialog__close {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.thx-dialog__close svg {
+  width: 20px;
+  height: 20px;
+}
+.thx-dialog__close:hover {
+  color: var(--text);
+  background: rgb(var(--cream-rgb) / 0.08);
+}
+.thx-dialog__title {
+  margin: 0;
+  color: var(--accent-text);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.thx-dialog__note {
+  margin: 6px 0 22px;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+.thx-field {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+.thx-field input,
+.thx-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid rgb(var(--cream-rgb) / 0.24);
+  border-radius: var(--radius-m);
+  background: rgb(var(--cream-rgb) / 0.04);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+.thx-field textarea {
+  resize: none;
+  padding-bottom: 28px; /* مكان العدّاد */
+  line-height: 1.8;
+}
+.thx-field input:hover,
+.thx-field textarea:hover {
+  border-color: rgb(var(--cream-rgb) / 0.42);
+}
+.thx-field input:focus-visible,
+.thx-field textarea:focus-visible {
+  outline: 2px solid var(--accent-hi);
+  outline-offset: 2px;
+  border-color: var(--accent);
+  background: rgb(var(--cream-rgb) / 0.08);
+}
+.thx-field__count {
+  position: absolute;
+  inset-inline-end: 12px;
+  bottom: 9px;
+  color: var(--text-dim);
+  font-size: 0.74rem;
+  font-style: normal;
+  pointer-events: none;
+}
+.thx-field.has-error input,
+.thx-field.has-error textarea {
+  border-color: var(--danger, #f0a58f);
+}
+.thx-field__error,
+.thx-dialog__error {
+  color: var(--danger, #f0a58f);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.thx-dialog__error {
+  margin: 0 0 12px;
+}
+.thx-dialog__send {
+  width: 100%;
+  min-height: 48px;
+  padding-block: 11px;
+  border: 0;
+  cursor: pointer;
+}
+.thx-dialog__send:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+/* حقل الفخ: خارج الشاشة (لا display:none كي تملؤه الروبوتات) */
+.thx-trap {
+  position: absolute;
+  inset-inline-start: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.thx-dialog__done {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 8px 0 0;
+  text-align: center;
+}
+.thx-dialog__done h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.thx-dialog__done p {
+  max-width: 22rem;
+  margin: 0 0 8px;
+  color: var(--text-dim);
+  line-height: 1.9;
+}
+.thx-dialog__leaf {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  color: var(--gold-hi);
+  filter: drop-shadow(0 0 10px rgb(var(--gold-hi-rgb) / 0.5));
+}
+.thx-dialog__done .btn-primary {
+  min-width: 140px;
+  border: 0;
+  cursor: pointer;
+}
+
 /* ================= الجوال والأجهزة اللوحية ================= */
 @media (max-width: 920px) {
   .thx-board {
@@ -466,6 +703,8 @@
   .thx-tree[data-grown] .thx-branch,
   .thx-tree[data-grown] .thx-leaf,
   .thx-card,
+  .thx-modal,
+  .thx-dialog,
   .thx-leaf__halo,
   .thx-skeleton {
     animation: none;

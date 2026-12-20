@@ -67,10 +67,10 @@
   box-shadow: 0 0 10px rgb(var(--gold-rgb) / 0.6);
 }
 
-/* ---------- البطاقتان: الرؤية أضيق قليلاً من القيم، بالارتفاع نفسه ---------- */
+/* ---------- البطاقتان: الرؤية والرسالة بالارتفاع نفسه ---------- */
 .about__cards {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(18px, 3vw, 32px);
   max-width: 1040px;
   margin-inline: auto;
@@ -98,7 +98,7 @@
       transparent 70%
     ),
     linear-gradient(180deg, var(--charcoal-3), var(--charcoal-2));
-  box-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
+  box-shadow: 0 18px 40px rgb(var(--shadow-rgb) / 0.35);
   transition:
     border-color 0.4s,
     transform var(--motion) var(--ease),
@@ -118,14 +118,38 @@
   border-color: var(--gold);
   transform: translateY(-4px);
   box-shadow:
-    0 22px 44px rgb(0 0 0 / 0.4),
+    0 22px 44px rgb(var(--shadow-rgb) / 0.4),
     0 0 28px rgb(var(--gold-rgb) / 0.12);
 }
 
 /* ---------- الرؤية ---------- */
+/* حركة بطاقتي الرؤية والرسالة مثل بطاقات «الأهداف العامة»:
+   الظهور يحتفظ بتأخره المتدرّج، والتكبير فوري لحظة وضع المؤشر */
+.about-card--vision[data-reveal] {
+  transition-property:
+    opacity, transform, scale, translate, border-color, box-shadow;
+  transition-duration: 0.9s, var(--motion), 0.18s, 0.18s, 0.25s, 0.3s;
+  transition-timing-function: ease, var(--ease), ease-out, ease-out, ease, ease;
+  transition-delay:
+    calc(var(--i, 0) * 0.12s), calc(var(--i, 0) * 0.12s), 0s, 0s, 0s, 0s;
+}
+.about-card--vision:hover,
+.about-card--vision:focus-within {
+  z-index: 2;
+  transform: none;
+  scale: 1.08;
+  translate: 0 -8px;
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 1px rgb(var(--gold-rgb) / 0.16),
+    0 0 34px rgb(var(--gold-rgb) / 0.32),
+    inset 0 0 28px rgb(var(--gold-rgb) / 0.1),
+    0 22px 34px rgb(var(--shadow-rgb) / 0.45);
+}
 .about-card--vision {
   justify-content: center;
-  gap: 16px;
+  gap: 10px;
+  padding: clamp(16px, 2.2vw, 24px);
 }
 /* علامة مائية: حلقات متحدة المركز في الزاوية */
 .about-card__mark {
@@ -150,9 +174,9 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 88px;
-  height: 88px;
-  margin-bottom: 4px;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 2px;
   color: var(--gold-hi);
   filter: drop-shadow(0 0 16px rgb(var(--gold-rgb) / 0.28));
 }
@@ -190,8 +214,8 @@
 }
 .about-card__glyph {
   position: relative;
-  width: 36px;
-  height: 36px;
+  width: 25px;
+  height: 25px;
 }
 
 .about-card__title {
@@ -203,7 +227,7 @@
   color: var(--accent-text);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  font-size: clamp(1.15rem, 1.9vw, 1.4rem);
   line-height: 1.4;
 }
 .about-card__title::after {
@@ -218,125 +242,9 @@
   position: relative;
   margin: 0;
   color: var(--text);
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2vw, 1.4rem);
-  line-height: 1.95;
-}
-
-/* ---------- القيم: بطاقة كبيرة فيها مربعات 2×2 ---------- */
-.about-card--values {
-  align-items: stretch;
-  justify-content: center;
-  padding: clamp(14px, 2vw, 22px);
-}
-.about-card__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-.about-values {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 1.6vw, 16px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  height: 100%;
-}
-.about-value {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 4px;
-  min-height: 170px;
-  padding: clamp(14px, 1.8vw, 20px);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-m);
-  background: linear-gradient(
-    180deg,
-    rgb(var(--gold-rgb) / 0.05),
-    rgb(var(--charcoal-rgb) / 0.4)
-  );
-  transition:
-    border-color 0.4s,
-    background 0.4s,
-    transform 0.5s var(--ease);
-}
-.about-value:hover {
-  border-color: var(--gold);
-  background: linear-gradient(
-    180deg,
-    rgb(var(--gold-rgb) / 0.11),
-    rgb(var(--charcoal-rgb) / 0.4)
-  );
-  transform: translateY(-3px);
-}
-/* الرقم: خطوط دقيقة في زاوية المربع */
-.about-value__num {
-  position: absolute;
-  top: 10px;
-  inset-inline-end: 14px;
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(var(--bronze-rgb) / 0.75);
-  font-family: var(--font-display);
-  font-size: 1.7rem;
-  line-height: 1;
-  transition: -webkit-text-stroke-color 0.4s;
-}
-.about-value:hover .about-value__num {
-  -webkit-text-stroke-color: rgb(var(--gold-rgb) / 0.8);
-}
-/* الأيقونة داخل مربع مدوّر بحدّ ذهبي وتوهج داخلي */
-.about-value__ico {
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  margin-bottom: auto;
-  border: 1px solid rgb(var(--gold-rgb) / 0.55);
-  border-radius: 16px;
-  color: var(--gold-hi);
-  background:
-    radial-gradient(circle at 50% 25%, rgb(var(--gold-rgb) / 0.24), transparent 70%),
-    var(--charcoal);
-  box-shadow: inset 0 0 14px rgb(var(--gold-rgb) / 0.14);
-  transition: border-color 0.4s, box-shadow 0.4s;
-}
-.about-value:hover .about-value__ico {
-  border-color: var(--gold);
-  box-shadow:
-    inset 0 0 16px rgb(var(--gold-rgb) / 0.25),
-    0 0 20px rgb(var(--gold-rgb) / 0.25);
-}
-.about-value__icon,
-.about-value__ico .icon {
-  width: 38px;
-  height: 38px;
-  filter: drop-shadow(0 0 6px rgb(var(--gold-rgb) / 0.3));
-  transition: transform 0.5s var(--ease);
-}
-.about-value:hover .about-value__icon,
-.about-value:hover .about-value__ico .icon {
-  transform: translateY(-2px) scale(1.08);
-}
-.about-value b {
-  margin-top: 14px;
-  color: var(--text);
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.4;
-}
-.about-value__text {
-  color: var(--text-dim);
-  font-size: 0.9rem;
-  line-height: 1.7;
+  font-family: var(--font-body);
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  line-height: 1.9;
 }
 
 .about__sample {
@@ -358,13 +266,13 @@
 }
 .about__name figcaption {
   color: var(--accent-text);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 0.95rem;
 }
 .about__name blockquote {
   margin: 0;
   color: var(--text);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: clamp(1.1rem, 1.9vw, 1.3rem);
   line-height: 2;
 }
@@ -375,46 +283,178 @@
     max-width: 640px;
   }
 }
-@media (max-width: 420px) {
-  .about-values {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .about-value {
-    min-height: 0;
-  }
-  .about-value b {
-    margin-top: 10px;
-  }
-}
 /* ---------- حركة هادئة ---------- */
 @keyframes aboutSpin {
   to {
     transform: rotate(360deg);
   }
 }
-@keyframes aboutValueIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
+
+@media (max-width: 640px) {
+  .about-card--vision:hover,
+  .about-card--vision:focus-within {
+    scale: none;
+    translate: none;
   }
-}
-/* مربعات القيم تظهر متتابعة بعد ظهور البطاقة */
-.about-card[data-in] .about-value {
-  animation: aboutValueIn 0.8s var(--ease) backwards;
-  animation-delay: calc(0.25s + var(--n, 0) * 0.1s);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .about-card:hover,
-  .about-value:hover {
+  .about-card:hover {
     transform: none;
   }
-  .about-value:hover .about-value__icon,
-  .about-value:hover .about-value__ico .icon {
-    transform: none;
+  .about-card--vision[data-reveal] {
+    transition: none;
   }
-  .about-card__ticks,
-  .about-card[data-in] .about-value {
+  .about-card--vision:hover,
+  .about-card--vision:focus-within {
+    scale: none;
+    translate: none;
+  }
+  .about-card__ticks {
     animation: none;
+  }
+}
+
+/* =====================================================
+   حركات بطاقتي «رؤيتنا» و«رسالتنا» (بجانب الرفع والتكبير الحاليين، دون تغييرهما)
+   ١) لمعة ضوء ذهبية تعبر البطاقة عند المرور
+   ٢) الشارة: موجة نبض تتّسع حولها وأيقونتها ترتفع قليلاً
+   ٣) ظهور متتابع للمحتوى: الشارة ← العنوان ← الخط الزخرفي (يرتسم) ← النص
+   ===================================================== */
+
+/* ١) لمعة الضوء */
+.about-card--vision::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: auto;
+  right: 0; /* تبدأ من اليمين وتعبر نحو اليسار */
+  z-index: 1;
+  width: 42%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgb(var(--gold-rgb) / 0.1) 30%,
+    rgb(239 223 163 / 0.26) 50%,
+    rgb(var(--gold-rgb) / 0.1) 70%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(170%) skewX(18deg);
+}
+.about-card--vision:hover::after,
+.about-card--vision:focus-within::after {
+  animation: aboutShine 1.2s ease-out 1;
+}
+@keyframes aboutShine {
+  0% {
+    opacity: 0;
+    transform: translateX(170%) skewX(18deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-420%) skewX(18deg);
+  }
+}
+
+/* ٢) الشارة تنبض عند المرور */
+.about-card__badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(var(--gold-rgb) / 0.65);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.about-card--vision:hover .about-card__badge::after,
+.about-card--vision:focus-within .about-card__badge::after {
+  animation: aboutRipple 1.6s ease-out infinite;
+}
+@keyframes aboutRipple {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+.about-card__glyph {
+  transition:
+    transform 0.35s var(--ease),
+    filter 0.35s ease;
+}
+.about-card--vision:hover .about-card__glyph,
+.about-card--vision:focus-within .about-card__glyph {
+  transform: translateY(-2px) scale(1.14);
+  filter: drop-shadow(0 0 6px rgb(var(--gold-rgb) / 0.7));
+}
+
+/* ٣) ظهور متتابع للمحتوى عند دخول البطاقة الشاشة */
+.about-card--vision[data-reveal] .about-card__badge,
+.about-card--vision[data-reveal] .about-card__title,
+.about-card--vision[data-reveal] .about-card__vision {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s var(--ease);
+}
+.about-card--vision[data-reveal][data-in] .about-card__badge,
+.about-card--vision[data-reveal][data-in] .about-card__title,
+.about-card--vision[data-reveal][data-in] .about-card__vision {
+  opacity: 1;
+  transform: none;
+}
+.about-card--vision[data-reveal][data-in] .about-card__badge {
+  transition-delay: calc(var(--i, 0) * 0.12s + 0.25s);
+}
+.about-card--vision[data-reveal][data-in] .about-card__title {
+  transition-delay: calc(var(--i, 0) * 0.12s + 0.4s);
+}
+.about-card--vision[data-reveal][data-in] .about-card__vision {
+  transition-delay: calc(var(--i, 0) * 0.12s + 0.6s);
+}
+/* الخط الزخرفي بجانب العنوان يرتسم من العدم */
+.about-card--vision[data-reveal] .about-card__title::after {
+  width: 0;
+  transition: width 0.8s var(--ease);
+}
+.about-card--vision[data-reveal][data-in] .about-card__title::after {
+  width: 44px;
+  transition-delay: calc(var(--i, 0) * 0.12s + 0.8s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-card--vision:hover::after,
+  .about-card--vision:focus-within::after,
+  .about-card--vision:hover .about-card__badge::after,
+  .about-card--vision:focus-within .about-card__badge::after {
+    animation: none;
+  }
+  .about-card--vision:hover .about-card__glyph,
+  .about-card--vision:focus-within .about-card__glyph {
+    transform: none;
+  }
+  .about-card--vision[data-reveal] .about-card__badge,
+  .about-card--vision[data-reveal] .about-card__title,
+  .about-card--vision[data-reveal] .about-card__vision {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .about-card--vision[data-reveal] .about-card__title::after {
+    width: 44px;
+    transition: none;
   }
 }

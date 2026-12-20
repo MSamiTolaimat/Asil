@@ -8,8 +8,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  /* الشريط العلوي لاصق (~84px): القسم يملأ ما يتبقى تحته فيصير معه شاشة واحدة */
-  min-height: calc(100svh - 84px);
+  min-height: 0;
   scroll-margin-top: 84px;
   /* الحشوة العلوية والسفلية من .sec في pages/Home.css (موحّدة مع بقية الأقسام) */
   background:
@@ -85,20 +84,25 @@
   position: relative;
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-l);
+  /* حواف مطابقة لبطاقات «أهداف المركز»: حدّ ذهبي نحيل وتوهج ناعم */
+  border: 1px solid rgb(var(--gold-rgb) / 0.6);
+  border-radius: 16px;
   background:
     radial-gradient(
       ellipse 80% 40% at 50% 0%,
       rgb(var(--gold-rgb) / 0.07),
       transparent 75%
     ),
-    rgb(var(--charcoal-rgb) / 0.7);
-  box-shadow: 0 24px 60px rgb(0 0 0 / 0.28);
+    var(--surface);
+  box-shadow:
+    0 0 0 1px rgb(var(--gold-rgb) / 0.08),
+    0 0 22px rgb(var(--gold-rgb) / 0.18),
+    inset 0 0 24px rgb(var(--gold-rgb) / 0.06),
+    0 18px 30px rgb(var(--shadow-rgb) / 0.4);
 }
-/* خط ذهبي رفيع في أعلى البطاقة */
+/* خط ذهبي رفيع في أعلى البطاقة (مخفي ليتطابق الحدّ مع بطاقات الأهداف) */
 .ct-card::before {
-  content: "";
+  content: none;
   position: absolute;
   inset-inline: 28px;
   top: -1px;
@@ -115,7 +119,8 @@
 /* ---------- النموذج ---------- */
 .ct-form {
   display: grid;
-  align-content: center;
+  /* من الأعلى: لو كان المحتوى في المنتصف لانزاحت الحقول كلما ظهرت رسالة خطأ أو اختفت */
+  align-content: start;
   gap: clamp(10px, 1.7vh, 16px);
   padding: clamp(18px, 2.8vh, 30px) clamp(18px, 3vw, 32px);
   text-align: start;
@@ -144,7 +149,7 @@
   border-radius: calc(var(--radius-m) - 2px);
   background: none;
   color: var(--text-dim);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 0.95rem;
   cursor: pointer;
   transition:
@@ -170,12 +175,16 @@
 .ct-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  /* لا يتمدد الحقل ليساوي ارتفاع جاره حين يظهر خطأ تحت الحقل الآخر */
+  align-items: start;
   gap: clamp(10px, 1.7vh, 16px);
 }
 
 .ct-field {
   position: relative;
+  margin-bottom: 1.1rem; /* مساحة محجوزة دائماً لسطر التحذير */
   display: grid;
+  align-content: start; /* صفوف الحقل (العنوان/الخانة/الخطأ) لا تتمدد فتدفع الخانة للأسفل */
   gap: 6px;
   min-width: 0;
   color: var(--text);
@@ -246,6 +255,11 @@
   border-color: var(--danger, #f0a58f);
 }
 .ct-field__error {
+  /* خارج التدفق: ظهور التحذير أو اختفاؤه لا يغيّر حجم الكرت */
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  margin-top: 2px;
   color: var(--danger, #f0a58f);
   font-size: 0.82rem;
   line-height: 1.5;
@@ -339,7 +353,7 @@
   margin-top: 6px;
   cursor: pointer;
   background: none;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
 }
 
 /* ---------- بطاقة المعلومات ---------- */
@@ -389,7 +403,7 @@
 }
 .ct-item__label {
   color: var(--accent-text);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 0.85rem;
   line-height: 1.6;
 }
@@ -540,7 +554,7 @@
   border-radius: 999px;
   background: var(--accent);
   color: var(--accent-ink);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 0.9rem;
   text-decoration: none;
   transition:
@@ -565,6 +579,39 @@
   display: none;
 }
 
+/* ---------- أزرار البطاقة: بلا تكبير ولا تغيّر لون ---------- */
+.ct-card .ct-topic:active,
+.ct-card .ct-submit:active:not(:disabled),
+.ct-quick__btn:active,
+.ct-map__open:active {
+  transform: none;
+}
+.ct-card .ct-submit,
+.ct-card .ct-topic,
+.ct-card .ct-map__open,
+.ct-quick__btn {
+  transition: none;
+}
+.ct-card .ct-submit:hover,
+.ct-card .ct-submit:focus-visible {
+  background: var(--accent);
+  box-shadow: none;
+}
+.ct-card .ct-topic:hover {
+  color: var(--text-dim);
+}
+.ct-card .ct-topic[aria-checked="true"]:hover {
+  color: var(--accent-ink);
+}
+.ct-map__open:hover,
+.ct-map__open:focus-visible {
+  background: var(--accent);
+  box-shadow: none;
+}
+.ct-quick__btn:hover {
+  filter: none;
+}
+
 /* ---------- الشاشات الأقل ---------- */
 @media (max-width: 920px) {
   .sec.contact {
@@ -575,9 +622,9 @@
     width: min(100%, 560px);
   }
   .ct-quick {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start; /* على اليمين (الصفحة RTL) */
     gap: 10px;
     width: min(100%, 560px);
     margin: 0 auto 18px;
@@ -587,12 +634,13 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 48px;
-    border: 1px solid var(--accent);
+    min-height: 44px;
+    padding-inline: 20px;
+    border: 1px solid #c4b06d;
     border-radius: var(--radius-m);
-    background: rgb(var(--gold-rgb) / 0.08);
-    color: var(--accent-hi);
-    font-family: var(--font-display);
+    background: #c4b06d;
+    color: var(--accent-ink);
+    font-family: var(--font-body);
     font-size: 1rem;
     text-decoration: none;
     transition:
@@ -603,10 +651,17 @@
     transform: scale(0.97);
   }
   .ct-quick__btn:hover {
-    background: rgb(var(--gold-rgb) / 0.16);
+    background: #c4b06d;
+    filter: brightness(1.08);
   }
   .ct-map {
     min-height: 170px;
+  }
+}
+/* الهاتف: تُحذف بطاقة المعلومات (تبقى الأزرار السريعة) */
+@media (max-width: 760px) {
+  .ct-info {
+    display: none;
   }
 }
 @media (max-width: 520px) {
@@ -654,5 +709,89 @@
   .ct-topic:active,
   .ct-quick__btn:active {
     transform: none;
+  }
+}
+
+/* =====================================================
+   الهاتف: العنوان والجملة تحته والكرت كلها في شاشة واحدة
+   ===================================================== */
+@media (max-width: 760px) {
+  .sec.contact {
+    padding-top: 72px;
+    padding-bottom: 18px;
+  }
+  .ct-head {
+    margin-bottom: 10px;
+  }
+  .ct-head .sec__title {
+    font-size: clamp(1.6rem, 7vw, 2rem);
+    line-height: 1.2;
+  }
+  .ct-head .sec__lead {
+    margin-top: 6px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+  .ct-quick {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ct-quick__btn {
+    min-height: 36px;
+    padding-inline: 14px;
+    font-size: 0.9rem;
+  }
+  .ct-form {
+    gap: 6px;
+    padding: 12px 14px;
+  }
+  .ct-topics {
+    padding: 3px;
+  }
+  .ct-topic {
+    min-height: 34px;
+    padding: 4px 8px;
+    font-size: 0.88rem;
+  }
+  .ct-field {
+    gap: 3px;
+    margin-bottom: 0.85rem;
+    font-size: 0.82rem;
+  }
+  .ct-field input,
+  .ct-field textarea {
+    min-height: 38px;
+    padding: 7px 12px;
+    font-size: 0.92rem;
+  }
+  .ct-field textarea {
+    min-height: 58px;
+    padding-bottom: 20px;
+    line-height: 1.6;
+  }
+  .ct-field__error {
+    font-size: 0.74rem;
+  }
+  .ct-submit {
+    min-height: 42px;
+    padding-block: 8px;
+  }
+  .ct-status {
+    margin: -4px 0 0;
+    min-height: 0.9em;
+    font-size: 0.8rem;
+  }
+}
+
+/* جملة العنوان: نصّ مخصّص للهاتف، والنص الأصلي للحاسوب والتابلت */
+.ct-lead-phone {
+  display: none;
+}
+@media (max-width: 760px) {
+  .ct-lead-full {
+    display: none;
+  }
+  .ct-lead-phone {
+    display: inline;
   }
 }

@@ -1,0 +1,218 @@
+/* =====================================================
+   الإحصائيات — شريط تحت الشاشة الرئيسية
+   ثلاث خلايا بحدود برونزية نحيلة وأرقام ذهبية بخط العناوين
+   ===================================================== */
+.stats {
+  position: relative;
+  z-index: 2;
+  margin-block: -24px 32px;
+  padding: 24px clamp(18px, 5vw, 64px);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  scroll-margin-top: 84px;
+}
+
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* بعرض بطاقات «من نحن» تحته (١٠٤٠px) */
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    radial-gradient(
+      ellipse 70% 120% at 50% 0%,
+      rgb(var(--gold-rgb) / 0.09),
+      transparent 75%
+    ),
+    linear-gradient(to bottom, var(--charcoal-3), var(--charcoal));
+  /* بلا overflow:hidden كي لا تُقصّ الخلية عند تكبيرها بالمؤشر */
+}
+
+.stats__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: clamp(22px, 3.4vw, 34px) 14px;
+  text-align: center;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  /* نفس حركة بطاقات «الأهداف العامة»: الظهور يحتفظ بتأخره، والتكبير فوري */
+  transition-property:
+    opacity, transform, scale, translate, border-color, box-shadow, background-color;
+  transition-duration: 0.9s, var(--motion), 0.18s, 0.18s, 0.25s, 0.3s, 0.3s;
+  transition-timing-function: ease, var(--ease), ease-out, ease-out, ease, ease, ease;
+  transition-delay:
+    calc(var(--i, 0) * 0.12s), calc(var(--i, 0) * 0.12s), 0s, 0s, 0s, 0s, 0s;
+}
+.stats__item:hover,
+.stats__item:focus-within {
+  z-index: 2;
+  border-color: var(--gold);
+  background:
+    radial-gradient(
+      ellipse 90% 60% at 50% 0%,
+      rgb(var(--gold-rgb) / 0.12),
+      transparent 75%
+    ),
+    linear-gradient(to bottom, var(--charcoal-3), var(--charcoal));
+  box-shadow:
+    0 0 0 1px rgb(var(--gold-rgb) / 0.16),
+    0 0 34px rgb(var(--gold-rgb) / 0.32),
+    inset 0 0 28px rgb(var(--gold-rgb) / 0.1),
+    0 22px 34px rgb(var(--shadow-rgb) / 0.45);
+}
+/* فاصل عمودي رفيع بين الخلايا */
+.stats__item + .stats__item::before {
+  content: "";
+  position: absolute;
+  inset-block: 10% 10%;
+  inset-inline-start: -1px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(var(--gold-rgb) / 0.85) 30%,
+    rgb(var(--gold-rgb) / 0.85) 70%,
+    transparent
+  );
+  box-shadow: 0 0 10px rgb(var(--gold-rgb) / 0.35);
+  transition: opacity 0.25s ease;
+}
+/* الفاصل يخفت لحظة المرور كي لا يبدو أكبر أو يتداخل مع حدّ الخلية */
+.stats__item:hover::before,
+.stats__item:focus-within::before,
+.stats__item:hover + .stats__item::before,
+.stats__item:focus-within + .stats__item::before {
+  opacity: 0;
+}
+.stats__value {
+  display: inline-flex;
+  direction: ltr;
+  align-items: baseline;
+  gap: 2px;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+  line-height: 1.1;
+  text-shadow: 0 0 22px rgb(var(--gold-rgb) / 0.32);
+  transition:
+    text-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+.stats__suffix {
+  font-size: 0.6em;
+}
+/* توهج الرقم عند مرور المؤشر على خليته (أو التركيز عليها بلوحة المفاتيح) */
+/* توهج الرقم مع حركة عند مرور المؤشر على خليته (أو التركيز عليها بلوحة المفاتيح) */
+.stats__item:hover .stats__value,
+.stats__item:focus-within .stats__value {
+  text-shadow:
+    0 0 12px rgb(var(--gold-rgb) / 0.85),
+    0 0 32px rgb(var(--gold-rgb) / 0.55);
+}
+/* الرقم والنص يكبّرون معاً (بدل تكبير الخلية كلها) */
+.stats__label,
+.stats__note {
+  transform-origin: 50% 60%;
+  transition: transform 0.35s var(--ease);
+}
+.stats__value {
+  transform-origin: 50% 60%;
+}
+.stats__item:hover .stats__value,
+.stats__item:focus-within .stats__value {
+  transform: scale(1.14);
+}
+.stats__item:hover .stats__label,
+.stats__item:focus-within .stats__label,
+.stats__item:hover .stats__note,
+.stats__item:focus-within .stats__note {
+  transform: scale(1.1);
+}
+.stats__label {
+  margin-top: 4px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.5;
+}
+.stats__note {
+  color: var(--text-dim);
+  font-size: clamp(0.8rem, 1.2vw, 0.92rem);
+  line-height: 1.6;
+}
+
+/* ---------- الهاتف: نفس شكل الموقع (إطار واحد بثلاث خانات وفواصل وعدّاد وتكبير عند اللمس) ----------
+   لا تغيير في البنية ولا الميزات؛ فقط تصغير المقاسات كي تتسع الخانات الثلاث على عرض الهاتف. */
+@media (max-width: 720px) {
+  .stats {
+    padding-inline: 16px;
+    padding-bottom: 28px;
+  }
+  .stats__grid {
+    border-radius: 14px;
+  }
+  .stats__item {
+    padding: 18px 6px;
+    border-radius: 13px;
+  }
+  .stats__value {
+    font-size: clamp(1.7rem, 8vw, 2.2rem);
+  }
+  .stats__label {
+    font-size: clamp(0.78rem, 3.4vw, 0.92rem);
+    line-height: 1.4;
+  }
+  .stats__note {
+    font-size: 0.72rem;
+    line-height: 1.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stats__item[data-reveal] {
+    transition: none;
+  }
+  .stats__item:hover .stats__value,
+  .stats__item:hover .stats__label,
+  .stats__item:hover .stats__note,
+  .stats__item:focus-within .stats__value,
+  .stats__item:focus-within .stats__label,
+  .stats__item:focus-within .stats__note {
+    transform: none;
+  }
+}
+
+/* =====================================================
+   الموقع والهاتف: الإحصاءات كتلة واحدة عند مرور المؤشر
+   لا إطار ولا توهج ولا ظل للخلية؛ التكبير على الأرقام والكلام فقط
+   ===================================================== */
+@media all {
+  .stats__item:hover,
+  .stats__item:focus-within {
+    z-index: auto;
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+  }
+  .stats__item:hover::before,
+  .stats__item:focus-within::before,
+  .stats__item:hover + .stats__item::before,
+  .stats__item:focus-within + .stats__item::before {
+    opacity: 1;
+  }
+  .stats__item:hover .stats__value,
+  .stats__item:focus-within .stats__value {
+    text-shadow: 0 0 22px rgb(var(--gold-rgb) / 0.32);
+  }
+}

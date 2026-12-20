@@ -1,16 +1,21 @@
-/* ========== رموز التصميم (Design Tokens) لصفحة الافتتاح ========== */
+/* ========== شاشة الابتداء ==========
+   الخلفية: #588ea2 (سادة)
+   التسلسل (التوقيتات تُحسب في Intro.jsx وتصل كمتغيّرات:
+   --draw-end = انتهاء رسم الخط ، --slide-at = بدء الانزلاق):
+     0.50 تُرسم «أصيل» في الوسط بخط أبيض رفيع مساراً بعد مسار (أ ← ص ي ل ← النقطتان)
+     draw-end-0.3 تمتلئ بالأبيض مع توهج، ويتلاشى الخط
+     slide-at      تنزلق إلى اليمين
+     slide-at+0.45 الخط الفاصل
+     slide-at+0.60 شعار «منحة التميز الجامعي» («منحة» بالذهبي #C4B06D والباقي بالأبيض) معاً بالحركة نفسها (تنتهي ≈ +1.9)
+     seqEnd = slide-at+2.2
+   كل الكلام بتوهج أبيض خفيف كامل.
+   ================================== */
 .intro {
-  --ink: #141416;
-  --ink-2: #1b1b1e;
-  --gold: #d4af37;
-  --gold-hi: #e4c75f;
-  --ivory: #f4f1ea;
-  --green: #222226; /* سطح مرتفع (كان أخضر) */
-  --amber: #d4af37; /* زر صقور: ذهبي الهوية بدل البرتقالي */
-
-  --font-display: "Thmanyah Serif Display", "IBM Plex Sans Arabic", serif;
-  --font-body: "IBM Plex Sans Arabic", "Noto Sans Arabic", sans-serif;
-  --font-play: var(--font-display);
+  --splash: #588ea2;
+  --glow-color: #fff; /* لون توهج الكلام: أبيض */
+  --lk-white: #fff;
+  --lk-gold: #c4b06d; /* التشكيل والجملة */
+  --lk-line: #c4b06d; /* الخط الفاصل (كما في الصورة المرجعية) */
 
   position: fixed;
   inset: 0;
@@ -19,8 +24,7 @@
   place-items: center;
   min-height: 100dvh;
   overflow: hidden;
-  color: var(--ivory);
-  font-family: var(--font-body);
+  background: transparent;
 }
 
 /* طبقة الخلفية: تتلاشى عند الانتقال فتظهر الرئيسية من تحتها */
@@ -28,325 +32,189 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 38%, var(--ink-2) 0%, var(--ink) 70%);
+  background: var(--splash);
   transition: opacity 0.9s ease;
 }
 
-/* ========== الخلفية ========== */
-.intro__glow {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 70% 40% at 50% 108%, rgb(var(--gold-rgb) / 0.42), transparent 70%),
-    radial-gradient(ellipse 40% 25% at 50% 100%, rgb(var(--gold-rgb) / 0.25), transparent 70%);
-  opacity: 0;
-  transform: translateY(18%);
-  transition: opacity 2.4s ease, transform 3s cubic-bezier(0.2, 0.7, 0.2, 1);
-  pointer-events: none;
-}
-
-.intro:not([data-phase="draw"]) .intro__glow {
-  opacity: 1;
-  transform: none;
-}
-
-.intro__pattern {
-  position: absolute;
-  inset: -10%;
-  width: 120%;
-  height: 120%;
-  opacity: 0.07;
-  -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 68%);
-  mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 68%);
-  animation: introDrift 60s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes introDrift {
-  to {
-    transform: translate(-64px, 88px);
-  }
-}
-
-/* ========== المسرح ========== */
-.intro__stage {
+/* ========== الشعار الكامل ========== */
+.intro__lockup {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(14px, 2.6vh, 26px);
-  width: min(92vw, 560px);
-  padding: 24px 0;
-  text-align: center;
-  transition: transform 0.7s cubic-bezier(0.5, 0, 0.2, 1);
-}
-
-/* ========== الشعار ========== */
-.intro__logo {
-  position: relative;
-  width: min(68vw, 340px, 42vh);
-  aspect-ratio: 800 / 860;
-  user-select: none;
-}
-
-.intro__logo-fill,
-.intro__logo-line {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.intro__logo-fill {
-  object-fit: contain;
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* نفس القاعدة لمرحلتي fill وready كي لا تُعاد الحركة عند تغيّر المرحلة */
-.intro__logo-fill {
-  animation: introFill 1.4s ease 0s both paused;
-}
-.intro[data-phase="fill"] .intro__logo-fill,
-.intro[data-phase="ready"] .intro__logo-fill {
-  animation-play-state: running;
-}
-
-@keyframes introFill {
-  0% {
-    opacity: 0;
-    filter: drop-shadow(0 0 0 rgb(var(--gold-hi-rgb) / 0));
-  }
-  60% {
-    opacity: 1;
-    filter: drop-shadow(0 0 26px rgb(var(--gold-hi-rgb) / 0.55));
-  }
-  100% {
-    opacity: 1;
-    filter: drop-shadow(0 0 14px rgb(var(--gold-hi-rgb) / 0.25));
-  }
-}
-
-.intro__logo-line {
+  width: min(88vw, 920px);
+  height: auto;
   overflow: visible;
-  filter: drop-shadow(0 0 3px rgb(var(--gold-hi-rgb) / 0.75));
-  transition: opacity 1.2s ease 0.3s;
+  user-select: none;
+  /* توهج أبيض خفيف يغلّف الكلام كله (الحروف والتشكيل والجملة) */
+  filter: drop-shadow(0 0 1.5px rgb(255 255 255 / 0.4))
+    drop-shadow(0 0 6px rgb(255 255 255 / 0.28))
+    drop-shadow(0 0 16px rgb(255 255 255 / 0.18))
+    drop-shadow(0 0 34px rgb(255 255 255 / 0.1));
 }
 
-.intro:not([data-phase="draw"]) .intro__logo-line {
-  opacity: 0;
+.lk__white {
+  fill: var(--lk-white);
+}
+.lk__gold {
+  fill: var(--lk-gold);
+}
+.lk__line {
+  fill: var(--lk-line);
+}
+/* ضربة الفرشاة خلف الحروف: كريمية خافتة فوق الخلفية الزرقاء */
+.lk__brush {
+  opacity: 0.42;
 }
 
-.intro__logo-line path {
+/* كل عنصر يبدأ مخفياً (both) ثم يظهر في دوره */
+.lk__word,
+.lk__line,
+.lk__tagline {
+  animation-fill-mode: both;
+}
+
+/* 1) «أصيل» تُرسم في الوسط بخط ثم تمتلئ، ثم 2) تنزلق إلى اليمين */
+.lk__word {
+  animation: lkWordSlide 0.6s cubic-bezier(0.65, 0, 0.2, 1) var(--slide-at) both;
+}
+@keyframes lkWordSlide {
+  from {
+    transform: translateX(var(--slide-x));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* الخط الأبيض الذي يرسم الكلمة (كل مسار بتأخيره ومدته الخاصين) */
+.lk__stroke {
+  animation: lkStrokeOut 1.2s ease var(--draw-end) both;
+}
+@keyframes lkStrokeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.lk__stroke path {
   fill: none;
-  stroke: var(--gold-hi);
-  stroke-width: 1.6;
+  stroke: var(--lk-white);
+  stroke-width: 1.4;
   stroke-linejoin: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: introDraw var(--dur) cubic-bezier(0.55, 0.1, 0.25, 1) var(--delay) forwards;
+  animation: lkDraw var(--dur) cubic-bezier(0.55, 0.1, 0.25, 1) var(--delay) forwards;
 }
-
-@keyframes introDraw {
+@keyframes lkDraw {
   to {
     stroke-dashoffset: 0;
   }
 }
 
-/* ========== النص والأزرار ========== */
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-  transition-delay: calc(var(--i, 0) * 0.12s);
+/* امتلاء الكلمة بالأبيض بعد اكتمال الرسم */
+.lk__fill {
+  animation: lkFill 1.4s ease calc(var(--draw-end) - 0.3s) both;
+}
+@keyframes lkFill {
+  from {
+    opacity: 0;
+  }
+  60%,
+  to {
+    opacity: 1;
+  }
 }
 
-.intro[data-phase="ready"] .reveal {
-  opacity: 1;
-  transform: none;
+/* 3) الخط الفاصل ينمو من وسطه */
+.lk__line {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lkLine 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--slide-at) + 0.45s) both;
+}
+@keyframes lkLine {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
 }
 
-.intro__tagline {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 3.6vw, 1.55rem);
-  letter-spacing: 0;
-  color: var(--gold-hi);
+/* 4) «مركز أصيل» مع تشكيلها: مجموعة واحدة تظهر معاً بالحركة نفسها
+   (تلاشٍ طويل وانزلاق صغير بمنحنى تباطؤ لطيف) — لا حركة منفصلة للتشكيل */
+.lk__markaz {
+  animation: lkMarkaz 1.3s cubic-bezier(0.22, 0.61, 0.36, 1)
+    calc(var(--slide-at) + 0.6s) both;
+}
+@keyframes lkMarkaz {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
-.intro__actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
+/* 5) الجملة تحتها */
+.lk__tagline {
+  animation: lkTagline 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--slide-at) + 1s) both;
 }
-
-.intro__or {
-  margin: 6px 0 0;
-  font-size: 0.85rem;
-  font-weight: 300;
-  color: rgb(var(--cream-rgb) / 0.6);
+@keyframes lkTagline {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-
-.intro__paths {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
-
-.btn {
-  position: relative;
-  cursor: pointer;
-  font: inherit;
-  color: var(--ivory);
-  -webkit-tap-highlight-color: transparent;
-}
-
-.btn:focus-visible {
-  outline: 2px solid var(--gold-hi);
-  outline-offset: 3px;
-}
-
-/* الزر الرئيسي: الهوية المشتركة */
-.btn--main {
-  padding: 14px 52px;
-  border: 1px solid var(--gold);
-  border-radius: 6px;
-  background: transparent;
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  letter-spacing: 0;
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
-    background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
-}
-.btn--main:hover {
-  background: var(--gold);
-  color: var(--ink-2);
-  box-shadow: 0 0 28px rgb(var(--gold-rgb) / 0.35);
-}
-.btn--main:active {
-  transform: scale(0.96) translateY(2px);
-}
-
-/* شباب أصيل: حواف حادة، خط ذهبي ينمو */
-.btn--youth {
-  padding: 10px 26px;
-  border: 1px solid rgb(var(--gold-rgb) / 0.45);
-  border-radius: 3px;
-  background: rgb(var(--charcoal-3-rgb) / 0.6);
-  font-family: var(--font-display);
-  font-size: 1rem;
-  overflow: hidden;
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-color 0.3s ease, background 0.3s ease;
-}
-.btn--youth::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.btn--youth:hover {
-  border-color: var(--gold);
-  background: var(--green);
-}
-.btn--youth:hover::after {
-  transform: scaleX(1);
-}
-
-/* صقور أصيل: مدوّر ودافئ، ونطّة خفيفة */
-.btn--falcons {
-  padding: 10px 28px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--amber);
-  color: var(--ink);
-  font-family: var(--font-play);
-  font-size: 1.05rem;
-  font-weight: 700;
-  box-shadow: 0 6px 0 rgb(var(--bronze-rgb) / 0.55);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.25s ease, background 0.25s ease;
-}
-.intro[data-phase="ready"] .btn--falcons:hover {
-  transform: translateY(-4px) rotate(-1.5deg);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease,
-    background 0.25s ease;
-  background: var(--gold-hi);
-  box-shadow: 0 10px 0 rgb(var(--bronze-rgb) / 0.55);
-}
-.intro[data-phase="ready"] .btn--falcons:active {
-  transform: translateY(2px);
-  box-shadow: 0 3px 0 rgb(var(--bronze-rgb) / 0.55);
-}
-
-
 
 /* ========== الانتقال إلى الشريط العلوي ========== */
 .intro[data-phase="fly"],
 .intro[data-phase="reveal"] {
   pointer-events: none;
 }
+
+/* الباقي (الخط ومركز أصيل والجملة) يتلاشى، وتبقى «أصيل» لتطير */
+.lk__rest {
+  transition: opacity 0.6s ease;
+}
+.intro[data-phase="fly"] .lk__rest,
+.intro[data-phase="reveal"] .lk__rest {
+  opacity: 0;
+}
+
 /* أثناء الطيران تبقى الخلفية معتمة؛ الرئيسية لا تظهر إلا بعد وصول الشعار */
 .intro[data-phase="reveal"]::before {
   opacity: 0;
 }
-.intro[data-phase="fly"] .intro__glow,
-.intro[data-phase="fly"] .intro__pattern,
-.intro[data-phase="fly"] .reveal,
-.intro[data-phase="reveal"] .intro__glow,
-.intro[data-phase="reveal"] .intro__pattern,
-.intro[data-phase="reveal"] .reveal {
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-.intro[data-phase="fly"] .intro__stage,
-.intro[data-phase="reveal"] .intro__stage {
-  transition: none;
-}
 
-/* الشعار يطير إلى موضع شعار الشريط ويصغر بنفس المسار */
-.intro__logo {
-  transform-origin: 50% 50%;
+/* كلمة «أصيل» تطير إلى موضع شعار الشريط وتصغر بنفس المسار */
+.lk__fly {
+  transform-box: fill-box;
+  transform-origin: center;
 }
-.intro[data-flight="to-nav"] .intro__logo {
+.intro[data-flight="to-nav"] .lk__fly {
   transform: translate(var(--fly-x), var(--fly-y)) scale(var(--fly-s));
   transition: transform 1.3s cubic-bezier(0.65, 0, 0.2, 1);
 }
-.intro[data-flight="to-nav"] .intro__logo-fill {
-  opacity: 1;
-  animation: introUnglow 1.3s ease forwards;
+/* التوهج يخفت مع وصولها */
+.intro__lockup {
+  transition: filter 1.3s ease;
 }
-@keyframes introUnglow {
-  from {
-    opacity: 1;
-    filter: drop-shadow(0 0 14px rgb(var(--gold-hi-rgb) / 0.25));
-  }
-  to {
-    opacity: 1;
-    filter: drop-shadow(0 0 0 rgb(var(--gold-hi-rgb) / 0));
-  }
+.intro[data-flight="to-nav"] .intro__lockup {
+  filter: drop-shadow(0 0 0 transparent) drop-shadow(0 0 0 transparent)
+    drop-shadow(0 0 0 transparent) drop-shadow(0 0 0 transparent);
 }
 /* بلا موضع هدف: يتلاشى الشعار مع الخلفية */
-.intro[data-flight="fade"][data-phase="reveal"] .intro__logo {
+.intro[data-flight="fade"][data-phase="reveal"] .intro__lockup {
   opacity: 0;
   transition: opacity 0.7s ease;
-}
-
-/* ========== شاشات قصيرة ========== */
-@media (max-height: 640px) {
-  .intro__logo {
-    width: min(50vw, 240px, 36vh);
-  }
-  .intro__or {
-    display: none;
-  }
 }
 
 /* ========== تقليل الحركة ========== */
@@ -357,18 +225,7 @@
     animation: none !important;
     transition: none !important;
   }
-  .intro__logo-fill {
-    opacity: 1;
-  }
-  .intro__logo-line {
+  .lk__stroke {
     display: none;
-  }
-  .intro__glow {
-    opacity: 1;
-    transform: none;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
   }
 }

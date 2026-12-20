@@ -16,7 +16,7 @@ export default function NotFound() {
   return (
     <div className="not-found" dir="rtl" lang="ar">
       <div className="not-found__glow" aria-hidden="true" />
-      <ArchPattern id="nf-arch" className="not-found__pattern" stroke="#d4af37" />
+      <ArchPattern id="nf-arch" className="not-found__pattern" stroke="#c4b06d" />
 
       <main className="not-found__inner" id="main-content">
         <div className="not-found__visual">
@@ -38,10 +38,7 @@ export default function NotFound() {
             العودة إلى الرئيسية
           </Link>
           <Link to="/youth" className="btn-ghost">
-            شباب أصيل
-          </Link>
-          <Link to="/falcons" className="btn-ghost">
-            صقور أصيل
+            التميز الجامعي
           </Link>
         </div>
       </main>

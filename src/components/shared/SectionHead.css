@@ -8,6 +8,10 @@
 
 .sec-head--alive .sec__title {
   text-wrap: balance;
+  /* يقتصر التفاعل على مساحة النص نفسها لا عرض الصفّ كاملاً */
+  width: fit-content;
+  max-width: 100%;
+  transform-origin: 50% 60%;
   transition:
     transform 0.38s var(--ease),
     text-shadow 0.38s ease;
@@ -31,8 +35,16 @@
 }
 .sec-head--alive[data-in] .sec__title:hover,
 .sec-head--alive[data-in] .sec__title:focus-visible {
-  transform: translateY(-0.14em);
+  transform: scale(1.1);
   text-shadow: 0 8px 22px rgb(var(--gold-rgb) / 0.35);
+}
+/* الخط الذهبي يكبر مع العنوان */
+.sec-head--alive .sec-title__rule {
+  transition: transform 0.38s var(--ease);
+}
+.sec-head--alive[data-in]:has(.sec__title:hover) .sec-title__rule,
+.sec-head--alive[data-in]:has(.sec__title:focus-visible) .sec-title__rule {
+  transform: scale(1.1);
 }
 @keyframes titleWordIn {
   from {
@@ -131,5 +143,9 @@
   .sec-head--alive[data-in] .sec__title:focus-visible {
     transform: none;
     text-shadow: none;
+  }
+  .sec-head--alive[data-in]:has(.sec__title:hover) .sec-title__rule,
+  .sec-head--alive[data-in]:has(.sec__title:focus-visible) .sec-title__rule {
+    transform: none;
   }
 }

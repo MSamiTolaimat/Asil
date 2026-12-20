@@ -1,35 +1,9 @@
 import { useState } from "react";
-import {
-  CONTACT,
-  CONTACT_FORM_ENDPOINT,
-  USE_SAMPLE_WHEN_EMPTY,
-} from "../../config/config";
+import { CONTACT_FORM_ENDPOINT } from "../../config/config";
+import { getContactInfo } from "../../config/contactInfo";
 import { ArchPattern } from "../shared/ArchMotif";
 import SectionHead from "../shared/SectionHead";
 import "./Contact.css";
-
-/** بيانات تجريبية للمعاينة فقط، تظهر حين تكون إعدادات CONTACT فارغة كلها */
-const SAMPLE = {
-  phone: "+963 000 000 000",
-  whatsapp: "",
-  email: "hello@example.com",
-  address: "العنوان .......",
-  mapUrl: "",
-  mapEmbedUrl: "",
-  hours: [
-    { days: "السبت - الخميس", time: "٩ صباحاً - ١٠ مساءً" },
-    { days: "الجمعة", time: "٤ عصراً - ١٠ مساءً" },
-  ],
-};
-
-const isEmpty = (c) =>
-  !c.phone &&
-  !c.whatsapp &&
-  !c.email &&
-  !c.address &&
-  !c.mapUrl &&
-  !c.mapEmbedUrl &&
-  !c.hours?.length;
 
 const TOPICS = ["استفسار", "اقتراح", "ملاحظة"];
 const MAX_MESSAGE = 600;
@@ -96,14 +70,9 @@ function validate(field, value) {
   }
   if (field === "contact") {
     if (!v)
-      return "يرجى إدخال رقم الهاتف أو البريد الإلكتروني لنتمكن من الرد عليك.";
+      return "يرجى إدخال بريد إلكتروني صحيح";
     const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-    const digits = v.replace(/\D/g, "");
-    const isPhone =
-      /^[\d\s\-+().]+$/.test(v) && digits.length >= 7 && digits.length <= 15;
-    if (!isEmail && !isPhone) {
-      return "يرجى إدخال بريد إلكتروني صحيح (مثال: name@example.com) أو رقم هاتف صالح.";
-    }
+    if (!isEmail) return "يرجى إدخال بريد إلكتروني صحيح";
     return "";
   }
   if (field === "message") {
@@ -134,8 +103,7 @@ function Row({ icon, label, children }) {
  * لا طلبات انضمام ولا تسجيل عبر هذا النموذج.
  */
 export default function Contact() {
-  const sample = USE_SAMPLE_WHEN_EMPTY && isEmpty(CONTACT);
-  const info = sample ? SAMPLE : CONTACT;
+  const info = getContactInfo();
 
   const [values, setValues] = useState(INITIAL);
   const [topic, setTopic] = useState(TOPICS[0]);
@@ -261,7 +229,7 @@ export default function Contact() {
       id="contact"
       className="sec contact"
       data-theme="base"
-      style={{ "--prev-bg": "#141416" }}
+      style={{ "--prev-bg": "var(--bg-deep)" }}
       aria-labelledby="contact-title"
     >
       <ArchPattern id="contact-arch" className="ct-pattern" variant="round" />
@@ -271,20 +239,21 @@ export default function Contact() {
           id="contact-title"
           className="ct-head"
           title="تواصل معنا"
-          lead="لأي سؤال أو اقتراح، اكتب لنا أو مرّ علينا في المكان. يسعدنا أن نسمع منك."
+          lead={
+            <>
+              <span className="ct-lead-full">
+                لأي سؤال أو اقتراح، اكتب لنا أو مرّ علينا في المكان. يسعدنا أن نسمع منك.
+              </span>
+              <span className="ct-lead-phone">
+                اكتبوا لنا أو شرفونا بالزيارة؛ فلكل سؤالٍ إجابة، ولكل فكرةٍ مكانٌ يرحّب بها
+              </span>
+            </>
+          }
         />
 
         {/* أزرار سريعة: تظهر على الجوال فقط */}
-        {(info.phone || info.whatsapp || info.mapUrl) && (
+        {(info.whatsapp || info.mapUrl) && (
           <div className="ct-quick" data-reveal style={{ "--i": 2 }}>
-            {info.phone && (
-              <a
-                className="ct-quick__btn"
-                href={`tel:${info.phone.replace(/\s/g, "")}`}
-              >
-                <PhoneIcon /> اتصال
-              </a>
-            )}
             {info.whatsapp && (
               <a
                 className="ct-quick__btn"
@@ -392,7 +361,7 @@ export default function Contact() {
                     className={`ct-field${field("contact")}`}
                     htmlFor="ct-contact"
                   >
-                    <span className="ct-field__label">هاتف أو بريد</span>
+                    <span className="ct-field__label">البريد الإلكتروني</span>
                     <input
                       id="ct-contact"
                       type="text"

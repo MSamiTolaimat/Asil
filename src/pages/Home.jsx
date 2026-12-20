@@ -2,27 +2,80 @@ import { useEffect, useRef, useState } from "react";
 import useReveal from "../hooks/useReveal";
 import { NAV_ITEMS, NAV_CTA } from "../data/nav-items";
 import Icon from "../components/shared/Icon";
-import Audience, { Offer } from "../components/audience/Audience";
+import { Offer } from "../components/audience/Audience";
 import About from "../components/about/About";
-import Goals from "../components/goals/Goals";
-import { GOALS } from "../data/audience-data";
+import Stats from "../components/stats/Stats";
+import Tracks from "../components/tracks/Tracks";
+import { AUDIENCES } from "../data/audience-data";
 import ThanksTree from "../components/thanks/ThanksTree";
 import Contact from "../components/contact/Contact";
+import { getContactInfo } from "../config/contactInfo";
 import PrivacyModal from "../components/privacy/PrivacyModal";
 import { ArchEmblem, ArchPattern } from "../components/shared/ArchMotif";
 import "./Home.css";
 
 /**
- * الصفحة الرئيسية الواحدة: رحلة بالتمرير
- * المكان ← من نحن ← ما أهدافنا ← ماذا نقدم ← من نستهدف (شباب / صقور، كل قسم له صفحته) ← لوحة أصيل ← تواصل معنا
+ * رسم طور القمر بـ SVG بدقة هندسية عالية
+ * phase: 0 = هلال رشيق وواضح  |  0.5 = نصف قمر  |  1 = بدر مكتمل
  */
+function MoonPhase({ phase }) {
+  const SIZE = 24;
+  const R = 9.5;
+  const cx = SIZE / 2;
+  const cy = SIZE / 2;
+  const topY = cy - R;
+  const botY = cy + R;
+
+  // بدر كامل
+  if (phase >= 0.96) {
+    return (
+      <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true" className="moon-svg">
+        <circle cx={cx} cy={cy} r={R} fill="currentColor" />
+      </svg>
+    );
+  }
+
+  // عرض الجزء المنير عند خط الاستواء (من 3.2px في أول هلال إلى 19px في البدر)
+  const w = 3.2 + (2 * R - 3.2) * phase;
+
+  let terminator;
+  if (w <= R) {
+    // هلال: الفاصل ينحني لليمين (sweep=0) بسمك وضوح الهلال
+    const rx = Math.max(0.5, R - w);
+    terminator = `A ${rx.toFixed(2)} ${R} 0 0 0 ${cx} ${topY}`;
+  } else {
+    // قمر محدب (أحدب): الفاصل ينحني لليسار (sweep=1)
+    const rx = Math.max(0.5, w - R);
+    terminator = `A ${rx.toFixed(2)} ${R} 0 0 1 ${cx} ${topY}`;
+  }
+
+  // القوس الخارجي الأيمن (sweep=1) ثم فاصل الطور
+  const d = [
+    `M ${cx} ${topY}`,
+    `A ${R} ${R} 0 0 1 ${cx} ${botY}`,
+    terminator,
+    "Z",
+  ].join(" ");
+
+  return (
+    <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true" className="moon-svg">
+      <path d={d} fill="currentColor" />
+    </svg>
+  );
+}
+
+/**
+ * الصفحة الرئيسية الواحدة: رحلة بالتمرير
+ * التميز الجامعي ← من نحن ← مسارات البرنامج ← ماذا نقدم ← لوحة أصيل ← تواصل معنا
+ */
+
+const YOUTH = AUDIENCES.youth;
 
 const SECTIONS = [
   { id: "place", theme: "base", label: "المكان" },
   { id: "about", theme: "base", label: "من نحن" },
-  { id: "goals", theme: "base", label: "أهدافنا" },
+  { id: "tracks", theme: "base", label: "مسارات البرنامج" },
   { id: "offer", theme: "base", label: "ماذا نقدم" },
-  { id: "audience", theme: "base", label: "أقسامنا" },
   { id: "thanks", theme: "base", label: "لوحة أصيل" },
   { id: "contact", theme: "base", label: "تواصل" },
 ];
@@ -88,6 +141,7 @@ function useJourney(homeRef) {
 export default function Home({ introActive = false, forms = { thanks: "#" } }) {
   const homeRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const contact = getContactInfo();
   const [showPrivacy, setShowPrivacy] = useState(
     () => window.location.hash === "#privacy",
   );
@@ -100,7 +154,7 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
     if (metaDesc) {
       metaDesc.setAttribute(
         "content",
-        "أصيل مكان للطلاب في حمص، يعمّق فهم الطالب بواقعه المعاصر، ويرسّخ انتماءه لحضارة الأمة، ويبني شخصيته بناءً متوازناً. شباب أصيل للجامعيين، وصقور أصيل للأطفال.",
+        "أصيل مكان للطلاب في حمص، يعمّق فهم الطالب بواقعه المعاصر، ويرسّخ انتماءه لحضارة الأمة، ويبني شخصيته بناءً متوازناً. التميز الجامعي للطلبة الجامعيين.",
       );
     }
   }, []);
@@ -205,21 +259,37 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
 
       {/* ===== شريط الرحلة الجانبي ===== */}
       <nav className="rail" aria-label="محطات الصفحة">
-        <ol>
-          {SECTIONS.map((s, i) => (
-            <li key={s.id}>
-              <a
-                href={`#${s.id}`}
-                onClick={scrollTo(s.id)}
-                className="rail__dot"
-                data-active={i === active || undefined}
-                aria-label={s.label}
-                aria-current={i === active ? "true" : undefined}
-              >
-                <span className="rail__label">{s.label}</span>
-              </a>
-            </li>
-          ))}
+        <ol className="rail__list">
+          {SECTIONS.map((s, i) => {
+            /*
+             * phase: 0 (هلال رشيق واضح) → 1 (بدر مكتمل)
+             * lit: 1 = منير (مرّ عليه أو نشط) | 0 = خامد
+             */
+            const phase = i / (SECTIONS.length - 1);
+            const lit   = i <= active ? "1" : "0";
+            return (
+              <li key={s.id} className="rail__item">
+                <a
+                  href={`#${s.id}`}
+                  onClick={scrollTo(s.id)}
+                  className="rail__dot"
+                  data-active={i === active || undefined}
+                  aria-label={s.label}
+                  aria-current={i === active ? "true" : undefined}
+                  style={{ "--phase": phase.toFixed(3), "--lit": lit }}
+                >
+                  <MoonPhase phase={phase} />
+                </a>
+                {i < SECTIONS.length - 1 && (
+                  <div
+                    className="rail__line"
+                    data-lit={i < active ? "true" : undefined}
+                    aria-hidden="true"
+                  />
+                )}
+              </li>
+            );
+          })}
         </ol>
       </nav>
 
@@ -242,39 +312,25 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
                 className="hero__title rise"
                 style={{ "--i": 1 }}
               >
-                بناء ثقافي
-                <span> بهوية اسلامية </span>
+                {YOUTH.title}
+                <span> {YOUTH.titleAccent} </span>
               </h1>
 
               <p className="hero__lead rise" style={{ "--i": 2 }}>
-                بهويتنا الإسلامية، نرافق الطالب ليكون أصيلاً في فكره وانتمائه
-                وشخصيته.
+                {YOUTH.lead}
               </p>
 
-              <ul
-                className="chips rise"
-                style={{ "--i": 3 }}
-                aria-label="أهدافنا"
-              >
-                {GOALS.map((b) => (
-                  <li key={b.icon}>
-                    <Icon name={b.icon} />
-                    {b.label}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="hero__actions rise" style={{ "--i": 4 }}>
+              <div className="hero__actions rise" style={{ "--i": 3 }}>
                 <a
-                  href="#offer"
-                  className="btn-primary"
-                  onClick={scrollTo("offer")}
+                  href="#about"
+                  className="btn-ghost"
+                  onClick={scrollTo("about")}
                 >
                   ابدأ الرحلة
                 </a>
                 <a
                   href="#contact"
-                  className="btn-ghost"
+                  className="btn-primary"
                   onClick={scrollTo("contact")}
                 >
                   تواصل معنا
@@ -317,17 +373,17 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
           </div>
         </section>
 
+        {/* ===== الإحصائيات — تحت الشاشة الرئيسية ===== */}
+        <Stats />
+
         {/* ===== ٢) من نحن — التعريف وبطاقتا الرؤية والقيم ===== */}
         <About />
 
-        {/* ما أهدافنا — ثلاثة أقواس */}
-        <Goals />
+        {/* مسارات البرنامج (التميز الجامعي) — بدل الأهداف العامة */}
+        <Tracks />
 
         {/* ===== ٣) ماذا نقدم — ميزات المنحة ===== */}
         <Offer />
-
-        {/* ===== ٣) من نستهدف — بطاقتان تفتحان صفحتي #/youth و #/falcons ===== */}
-        <Audience />
 
         {/* ===== ٤) لوحة أصيل — شجرة الشكر، تقرأ من Google Sheet ===== */}
         <ThanksTree formUrl={forms.thanks} />
@@ -345,6 +401,32 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
             <p>
               مساحة تربوية وثقافية للطلاب، نبني فيها فكراً أصيلاً وشخصية متوازنة.
             </p>
+            {(contact.hours?.length > 0 || contact.address) && (
+              <ul className="site-foot__info" aria-label="الدوام والعنوان">
+                {contact.hours?.length > 0 && (
+                  <li>
+                    <Icon name="clock" />
+                    <div>
+                      <b>أوقات الدوام</b>
+                      {contact.hours.map((h) => (
+                        <span key={h.days}>
+                          {h.days}: {h.time}
+                        </span>
+                      ))}
+                    </div>
+                  </li>
+                )}
+                {contact.address && (
+                  <li>
+                    <Icon name="pin" />
+                    <div>
+                      <b>العنوان</b>
+                      <span>{contact.address}</span>
+                    </div>
+                  </li>
+                )}
+              </ul>
+            )}
           </div>
 
           <nav className="site-foot__nav" aria-label="روابط التذييل">
@@ -365,24 +447,62 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
           </nav>
 
           <div className="site-foot__social">
-            <h2>تابعنا</h2>
-            <div className="site-foot__socials" aria-label="حسابات التواصل الاجتماعي">
-              {[
-                ["instagram", "إنستغرام"],
-                ["facebook", "فيسبوك"],
-                ["whatsapp", "واتساب"],
-              ].map(([icon, label]) => (
+            {/* مجموعة التواصل المباشر: اتصال ← بريد ← واتساب */}
+            <div className="site-foot__group">
+              <h2>تواصل معنا</h2>
+              <div className="site-foot__socials" aria-label="وسائل الاتصال">
+                {contact.phone && (
+                  <a
+                    href={`tel:${contact.phone.replace(/\s/g, "")}`}
+                    className="site-foot__social-link"
+                    aria-label="اتصل معنا"
+                  >
+                    <Icon name="phone" />
+                    <span>اتصل معنا</span>
+                  </a>
+                )}
+                {contact.email && (
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="site-foot__social-link"
+                    aria-label="البريد الإلكتروني"
+                  >
+                    <Icon name="mail" />
+                    <span>البريد</span>
+                  </a>
+                )}
                 <a
-                  key={icon}
                   href="#"
                   className="site-foot__social-link"
-                  aria-label={`${label} — رابط مؤقت`}
+                  aria-label="واتساب — رابط مؤقت"
                   onClick={(event) => event.preventDefault()}
                 >
-                  <Icon name={icon} />
-                  <span>{label}</span>
+                  <Icon name="whatsapp" />
+                  <span>واتساب</span>
                 </a>
-              ))}
+              </div>
+            </div>
+
+            {/* مجموعة وسائل التواصل الاجتماعي */}
+            <div className="site-foot__group">
+              <h2>تابعنا</h2>
+              <div className="site-foot__socials" aria-label="حسابات التواصل الاجتماعي">
+                {[
+                  ["instagram", "إنستغرام"],
+                  ["facebook", "فيسبوك"],
+                ].map(([icon, label]) => (
+                  <a
+                    key={icon}
+                    href="#"
+                    className="site-foot__social-link"
+                    aria-label={`${label} — رابط مؤقت`}
+                    onClick={(event) => event.preventDefault()}
+                  >
+                    <Icon name={icon} />
+                    <span>{label}</span>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>

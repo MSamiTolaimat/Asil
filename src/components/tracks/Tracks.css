@@ -1,0 +1,47 @@
+/* =====================================================
+   مسارات البرنامج (بديل «الأهداف العامة»): يستعمل أصناف Goals.css نفسها،
+   وهنا قائمة البنود داخل البطاقة فقط
+   ===================================================== */
+.tracks__list {
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+  text-align: start;
+  color: var(--text-dim);
+  font-size: clamp(0.84rem, 1.15vw, 0.92rem);
+  line-height: 1.6;
+}
+.tracks__list li {
+  position: relative;
+  padding-inline-start: 1.05em;
+}
+.tracks__list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* الهاتف: بطاقتان جنباً إلى جنب كما في الأهداف سابقاً */
+@media (max-width: 760px) {
+  .tracks__list {
+    gap: 3px;
+    font-size: 0.74rem;
+    line-height: 1.5;
+  }
+  .tracks__list li {
+    padding-inline-start: 0.9em;
+  }
+  .tracks__list li::before {
+    top: 0.6em;
+    width: 4px;
+    height: 4px;
+  }
+}

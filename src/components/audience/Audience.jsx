@@ -4,24 +4,22 @@ import SectionHead from "../shared/SectionHead";
 import { ArchPattern } from "../shared/ArchMotif";
 import {
   BENEFITS,
-  PILLARS,
   AUDIENCES,
   AUDIENCE_KEYS,
 } from "../../data/audience-data";
 import youthArt from "../../assets/audience/youth.svg";
-import falconsArt from "../../assets/audience/falcons.svg";
 import "./Audience.css";
 
 /* رسمة كل بطاقة (يسار البطاقة) ونص زرّها.
    لاستبدال الرسمة بصورة أخرى: ضع الملف في src/assets/audience وغيّر الاستيراد أعلاه. */
-const CARD_ART = { youth: youthArt, falcons: falconsArt };
+const CARD_ART = { youth: youthArt };
 /* أسطر البطاقة: قصيرة عمداً (٣ كحدٍّ أقصى). عدّلها هنا؛ وإن حذفت اسم القسم منها
    يعود النص إلى cardLines في audience-data.js. */
 const CARD_LINES = {
-  youth: ["مكان هادئ للدراسة.", "برامج بناء فكري وبدني.", "درب واضح للتطور."],
-  falcons: ["مساحة آمنة ومحفزة.", "أنشطة لعب وتعلم.", "رحلة نحو القمة."],
+  youth: ["بيئة تفاعلية داعمة.", "تأصيل شرعي ومنهج وسطي.", "ستة مسارات متكاملة."],
 };
-const CARD_CTA = { youth: "اكتشف مسار الشباب", falcons: "اكتشف مسار الصقور" };
+/* زر البطاقات الثلاث واحد: «اكتشف المسار» */
+const CARD_CTA = { youth: "اكتشف المسار" };
 
 /* =====================================================
    ٢) ماذا نقدم — خط زمني أفقي (رأسي على الجوال)
@@ -86,7 +84,7 @@ export function Offer() {
       id="offer"
       className="sec offer"
       data-theme="base"
-      style={{ "--prev-bg": "#141416" }}
+      style={{ "--prev-bg": "var(--bg-deep)" }}
       aria-labelledby="offer-title"
     >
       <ArchPattern id="offer-arch" className="offer__pattern" />
@@ -136,9 +134,6 @@ export function Offer() {
                 )}
               </span>
               <div className="tl__body">
-                <span className="tl__num" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <h3>{b.text}</h3>
                 {b.desc && <p>{b.desc}</p>}
               </div>
@@ -165,7 +160,6 @@ export function Gallery({ items }) {
               <Icon name="image" />
             </span>
           )}
-          <span className="gallery__cap">{g.caption}</span>
         </li>
       ))}
     </ul>
@@ -173,7 +167,7 @@ export function Gallery({ items }) {
 }
 
 /* =====================================================
-   ٣) من نستهدف — بطاقتان، كل واحدة تفتح صفحة القسم المستقلة
+   ٣) من نستهدف — ثلاث بطاقات، كل واحدة تفتح صفحة القسم المستقلة
    ===================================================== */
 export default function Audience() {
   return (
@@ -187,7 +181,7 @@ export default function Audience() {
         <SectionHead
           id="audience-title"
           title="أقسامنا"
-          lead="قسمان، لكل منهما روحه وبرنامجه. افتح صفحة القسم لتجد التفاصيل"
+          lead="افتح صفحة القسم لتجد تفاصيل برنامجه ومساراته ومعرض صوره"
         />
 
         <div className="aud-cards">
@@ -198,7 +192,7 @@ export default function Audience() {
                 key={k}
                 id={`card-${k}`}
                 className="aud-card"
-                data-theme={k}
+                data-theme={a.theme || k}
                 data-reveal
                 style={{ "--i": i + 1 }}
               >
@@ -222,7 +216,6 @@ export default function Audience() {
                   </ol>
                   <Link className="aud-card__btn" to={`/${k}`}>
                     {CARD_CTA[k] || `افتح صفحة ${a.name}`}
-                    <Icon name="arrow-left" />
                   </Link>
                 </div>
               </div>

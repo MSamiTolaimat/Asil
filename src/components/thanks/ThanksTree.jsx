@@ -1,22 +1,27 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fetchThanks } from "../../data/thanks-data";
 import {
   CENTER_THANKS,
+  THANKS_FORM_ENDPOINT,
   THANKS_LEAD,
   THANKS_MAX_LEAVES,
+  THANKS_TEXT_MAX,
+  USE_SAMPLE_WHEN_EMPTY,
 } from "../../config/config";
 import { TREE, TREE_VIEW as V, placeLeaves } from "../../data/tree-layout";
 import { ArchIcon } from "../shared/ArchMotif";
 import SectionHead from "../shared/SectionHead";
 import "./ThanksTree.css";
 
+/* الشجرة كلها بلون واحد: #c4b06d */
+const TREE_COLOR = "#c4b06d";
 const DEPTH_COLORS = [
-  "#8c7355",
-  "#a58a48",
-  "#bf9e3e",
-  "#d4af37",
-  "#e2c45c",
-  "#f0d98a",
+  TREE_COLOR,
+  TREE_COLOR,
+  TREE_COLOR,
+  TREE_COLOR,
+  TREE_COLOR,
+  TREE_COLOR,
 ];
 
 function LeafIcon() {
@@ -29,9 +34,17 @@ function LeafIcon() {
       <path
         d="M5 19C9 14 13 10 18 6"
         fill="none"
-        stroke="#141416"
-        strokeOpacity=".55"
-        strokeWidth="1"
+        stroke="#24404b"
+        strokeOpacity=".75"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M9.6 14.6l-.2-3.4M12.4 11.8l-.1-3.1M12.2 12.2l3.4.1M9.4 14.8l3.1.3"
+        fill="none"
+        stroke="#24404b"
+        strokeOpacity=".5"
+        strokeWidth=".9"
         strokeLinecap="round"
       />
     </svg>
@@ -80,16 +93,247 @@ function useSeen(ref, threshold = 0.25) {
   return seen;
 }
 
+const NAME_MAX = 24;
+
+/**
+ * نافذة «اكتب ورقتك» في وسط الشاشة: حقلان فقط (الاسم والسبب).
+ * الإرسال إلى THANKS_FORM_ENDPOINT (Apps Script) بلا انتقال من الموقع.
+ * الرسالة لا تظهر على الشجرة إلا بعد موافقة المشرف في الجدول.
+ */
+function ThanksDialog({ onClose, fallbackUrl }) {
+  const [name, setName] = useState("");
+  const [text, setText] = useState("");
+  const [trap, setTrap] = useState(""); // حقل فخ مخفي للروبوتات
+  const [errors, setErrors] = useState({});
+  const [state, setState] = useState("idle"); // idle | sending | done | demo | error
+  const nameRef = useRef(null);
+  const textRef = useRef(null);
+  const dialogRef = useRef(null);
+
+  // تركيز أول حقل، وإغلاق بـ Esc، ومنع تمرير الصفحة خلف النافذة
+  useEffect(() => {
+    const prevFocus = document.activeElement;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    nameRef.current?.focus();
+
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+      if (e.key !== "Tab") return;
+      // حبس التركيز داخل النافذة
+      const items = dialogRef.current?.querySelectorAll(
+        "button:not([disabled]), input:not([tabindex='-1']), textarea, a[href]",
+      );
+      if (!items?.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      prevFocus?.focus?.();
+    };
+  }, [onClose]);
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (state === "sending") return;
+    const n = name.trim();
+    const t = text.trim();
+    const next = {};
+    if (!n) next.name = "اكتب اسمك الأول.";
+    if (!t) next.text = "اكتب سبب شكرك.";
+    setErrors(next);
+    if (next.name || next.text) {
+      (next.name ? nameRef : textRef).current?.focus();
+      return;
+    }
+    if (trap) {
+      setState("done"); // روبوت: نُظهر النجاح ولا نرسل
+      return;
+    }
+
+    if (!THANKS_FORM_ENDPOINT) {
+      // لا رابط استقبال بعد
+      if (fallbackUrl && fallbackUrl !== "#") {
+        window.open(fallbackUrl, "_blank", "noopener,noreferrer");
+        onClose();
+        return;
+      }
+      setState(USE_SAMPLE_WHEN_EMPTY ? "demo" : "error");
+      return;
+    }
+
+    setState("sending");
+    try {
+      // Apps Script لا يرد برؤوس CORS: نرسل بـ no-cors وتُعدّ الاستجابة المعتَّمة نجاحاً
+      await fetch(THANKS_FORM_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        body: new URLSearchParams({ name: n, text: t, website: "" }),
+      });
+      setState("done");
+    } catch {
+      setState("error");
+    }
+  };
+
+  const finished = state === "done" || state === "demo";
+
+  return (
+    <div
+      className="thx-modal"
+      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+    >
+      <div
+        className="thx-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="thx-dialog-title"
+        ref={dialogRef}
+      >
+        <button
+          type="button"
+          className="thx-dialog__close"
+          onClick={onClose}
+          aria-label="إغلاق"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M6 6l12 12M18 6L6 18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+          </svg>
+        </button>
+
+        {finished ? (
+          <div className="thx-dialog__done" role="status">
+            <span className="thx-dialog__leaf" aria-hidden="true">
+              <LeafIcon />
+            </span>
+            <h3 id="thx-dialog-title">
+              {state === "demo" ? "هذه معاينة فقط" : "وصلتنا ورقتك"}
+            </h3>
+            <p>
+              {state === "demo"
+                ? "لم يُربط الإرسال بعد، فلم تُحفظ رسالتك. اربط THANKS_FORM_ENDPOINT في config.js."
+                : "شكراً لك. تُراجَع كل رسالة قبل نشرها، ثم تظهر ورقةً على الشجرة."}
+            </p>
+            <button type="button" className="btn-primary" onClick={onClose}>
+              تم
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={submit} noValidate>
+            <h3 id="thx-dialog-title" className="thx-dialog__title">
+              اكتب ورقتك
+            </h3>
+            <p className="thx-dialog__note">
+              نكتفي بالاسم الأول، وتُراجَع كل رسالة قبل نشرها.
+            </p>
+
+            <label className={`thx-field${errors.name ? " has-error" : ""}`}>
+              <span>الاسم الأول</span>
+              <input
+                ref={nameRef}
+                value={name}
+                maxLength={NAME_MAX}
+                autoComplete="given-name"
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? "thx-err-name" : undefined}
+                onChange={(e) => setName(e.target.value)}
+              />
+              {errors.name && (
+                <small
+                  id="thx-err-name"
+                  className="thx-field__error"
+                  role="alert"
+                >
+                  {errors.name}
+                </small>
+              )}
+            </label>
+
+            <label className={`thx-field${errors.text ? " has-error" : ""}`}>
+              <span>{THANKS_LEAD ? `${THANKS_LEAD}…` : "سبب شكرك"}</span>
+              <textarea
+                ref={textRef}
+                rows={4}
+                value={text}
+                maxLength={THANKS_TEXT_MAX}
+                aria-invalid={!!errors.text}
+                aria-describedby={errors.text ? "thx-err-text" : undefined}
+                onChange={(e) => setText(e.target.value)}
+              />
+              <em className="thx-field__count" aria-hidden="true">
+                {text.length}/{THANKS_TEXT_MAX}
+              </em>
+              {errors.text && (
+                <small
+                  id="thx-err-text"
+                  className="thx-field__error"
+                  role="alert"
+                >
+                  {errors.text}
+                </small>
+              )}
+            </label>
+
+            {/* حقل فخ: يخفى عن البشر ويملؤه الروبوتات */}
+            <input
+              className="thx-trap"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={trap}
+              onChange={(e) => setTrap(e.target.value)}
+              name="website"
+            />
+
+            {state === "error" && (
+              <p className="thx-dialog__error" role="alert">
+                تعذّر الإرسال الآن. حاول مرة أخرى بعد قليل.
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="btn-primary thx-dialog__send"
+              disabled={state === "sending"}
+            >
+              {state === "sending" ? "جارٍ الإرسال…" : "إرسال"}
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /**
  * لوحة أصيل: شجرة الشكر.
  * كل رسالة معتمدة ورقة على الشجرة، والأحدث في القمة. اضغط ورقة لقراءة رسالتها.
- * formUrl: رابط Google Form لكتابة رسالة شكر.
+ * زر «اكتب ورقتك» يفتح نافذة في وسط الشاشة (الاسم والسبب) تُرسل إلى THANKS_FORM_ENDPOINT.
+ * formUrl: رابط Google Form احتياطي يُستعمل فقط إن لم يُضبط THANKS_FORM_ENDPOINT.
  */
 export default function ThanksTree({ formUrl = "#" }) {
   const [status, setStatus] = useState("loading"); // loading | ready | error
   const [notes, setNotes] = useState([]);
   const [isSample, setIsSample] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const closeDialog = useCallback(() => setDialogOpen(false), []);
   const treeRef = useRef(null);
   const grown = useSeen(treeRef);
 
@@ -115,10 +359,7 @@ export default function ThanksTree({ formUrl = "#" }) {
 
   // توزيع الأوراق على الشجرة، والبراعم لما بقي من مواضع فارغة
   const { leaves, buds } = useMemo(() => {
-    const onTree = notes.slice(
-      0,
-      Math.min(THANKS_MAX_LEAVES, TREE.capacity),
-    );
+    const onTree = notes.slice(0, Math.min(THANKS_MAX_LEAVES, TREE.capacity));
     const { spots, buds } = placeLeaves(TREE.pool, onTree.length);
     return {
       leaves: onTree.map((note, i) => ({ note, spot: spots[i] })),
@@ -140,14 +381,15 @@ export default function ThanksTree({ formUrl = "#" }) {
       id="thanks"
       className="sec thanks"
       data-theme="base"
-      style={{ "--prev-bg": "#141416" }}
+      style={{ "--prev-bg": "var(--bg-deep)" }}
       aria-labelledby="thanks-title"
     >
       <div className="sec__inner">
         <SectionHead
           id="thanks-title"
+          className="thx-head"
           title="لوحة اصيل"
-          lead="هذه شهادات طلبتنا بكلماتهم. كل ورقة رسالة شكرك كتبت لتنمو شجرة اصيل ويمتد الاثر باكبر قدر"
+          lead="سجل امتنان تنبته حروف طلبتنا، لتبقى شجرة أصيل شاهدة على أثر لا يشيخ."
         />
 
         <div className="thx-board">
@@ -220,17 +462,17 @@ export default function ThanksTree({ formUrl = "#" }) {
               ) : (
                 <span />
               )}
-              <a
+              <button
+                type="button"
                 className="thx-add"
-                href={formUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                aria-haspopup="dialog"
+                onClick={() => setDialogOpen(true)}
               >
                 <span className="thx-add__leaf" aria-hidden="true">
                   <LeafIcon />
                 </span>
                 اكتب ورقتك
-              </a>
+              </button>
             </div>
           </div>
 
@@ -280,8 +522,7 @@ export default function ThanksTree({ formUrl = "#" }) {
 
               <ul className="thx-leaves" aria-label="رسائل الشكر">
                 {leaves.map(({ note, spot }, i) => {
-                  const active = note.id === current?.id;
-                  return (
+                   const active = selectedId !== null && note.id === selectedId;                  return (
                     <li
                       key={note.id}
                       style={{ left: left(spot.x), top: top(spot.y) }}
@@ -296,8 +537,8 @@ export default function ThanksTree({ formUrl = "#" }) {
                         aria-label={`رسالة شكر من ${note.name}`}
                         onClick={() => setSelectedId(note.id)}
                       >
-                        {i === 0 && (
-                          <span className="thx-leaf__halo" aria-hidden="true" />
+                        {active && (
+                         <span className="thx-leaf__halo" aria-hidden="true" />
                         )}
                         <LeafIcon />
                       </button>
@@ -309,6 +550,10 @@ export default function ThanksTree({ formUrl = "#" }) {
           </div>
         </div>
       </div>
+
+      {dialogOpen && (
+        <ThanksDialog onClose={closeDialog} fallbackUrl={formUrl} />
+      )}
     </section>
   );
 }

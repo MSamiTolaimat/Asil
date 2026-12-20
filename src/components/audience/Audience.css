@@ -46,7 +46,8 @@
 .tl {
   --med: 88px; /* قطر الميدالية */
   --amp: 26px; /* ارتفاع التعرّج: الميدالية الفردية أعلى والزوجية أسفل بمقدار 2×amp */
-  --text-h: 136px; /* ارتفاع منطقة النص فوق الخط وتحته */
+  --text-h: 156px; /* ارتفاع منطقة النص فوق الخط وتحته */
+  --text-gap: 24px; /* المسافة بين الكلام والدوائر */
   --band: calc(var(--med) + var(--amp) * 2);
   position: relative;
   display: grid;
@@ -109,6 +110,7 @@
 }
 .tl__body {
   padding-block: 4px;
+  /* مسافة إضافية بين النص والميدالية */
   /* يتحرك النص مع الميدالية بالمدة والمنحنى نفسيهما فيبقيان كتلة واحدة */
   transition: transform var(--motion) var(--ease);
 }
@@ -119,6 +121,7 @@
 .tl__item:nth-of-type(odd) .tl__body {
   grid-row: 1;
   align-self: end;
+  padding-bottom: var(--text-gap);
 }
 /* الزوجية: ميدالية في أسفل الحزمة والنص تحتها */
 .tl__item:nth-of-type(even) .tl__node {
@@ -127,6 +130,7 @@
 .tl__item:nth-of-type(even) .tl__body {
   grid-row: 3;
   align-self: start;
+  padding-top: var(--text-gap);
 }
 
 .tl__num {
@@ -256,7 +260,7 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 18px;
+    gap: 28px;
     grid-row: auto;
     padding-inline: 0;
     text-align: start;
@@ -269,6 +273,7 @@
   .tl__item:nth-of-type(odd) .tl__body,
   .tl__item:nth-of-type(even) .tl__body {
     align-self: center;
+    padding-block: 4px;
   }
   .tl__num {
     display: none;
@@ -344,7 +349,7 @@
 /* ================= من نستهدف: البطاقتان ================= */
 .audience {
   background:
-    linear-gradient(180deg, transparent 70%, rgba(0, 0, 0, 0.18)), var(--bg);
+    linear-gradient(180deg, transparent 70%, rgb(var(--shadow-rgb) / 0.18)), var(--bg);
 }
 
 /* يشارك هذا الحد مع الحشوة السفلية لقسم ماذا نقدم، فلا تتضاعف المسافة بينهما */
@@ -405,12 +410,12 @@
 .aud-card:hover,
 .aud-card[data-open] {
   border-color: var(--accent);
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 22px 50px rgb(var(--shadow-rgb) / 0.32);
 }
 .aud-card[data-open] {
   box-shadow:
     0 0 0 2px var(--accent),
-    0 22px 50px rgba(0, 0, 0, 0.32);
+    0 22px 50px rgb(var(--shadow-rgb) / 0.32);
 }
 
 .aud-card__art {
@@ -568,7 +573,7 @@
   border-radius: var(--radius-m);
   background: none;
   color: var(--text-dim);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 1.05rem;
   cursor: pointer;
   transition:
@@ -672,8 +677,12 @@
   background: var(--surface);
 }
 /* شباب: درج صاعد */
+/* شباب: ثلاث بطاقات متساوية الحجم على صف واحد */
+[data-theme="youth"] .journey {
+  align-items: stretch;
+}
 [data-theme="youth"] .journey__step {
-  margin-bottom: calc(var(--n, 0) * 30px);
+  margin-bottom: 0;
 }
 /* صقور: بطاقات بظلّ ملوّن ومائلة قليلاً عند المرور */
 [data-theme="falcons"] .journey__card {
@@ -724,7 +733,7 @@
 }
 [data-theme="falcons"] .journey__step:nth-child(3) .journey__icon {
   background: var(--cream);
-  color: var(--charcoal);
+  color: var(--accent-ink);
 }
 .journey__card h5 {
   margin: 16px 0 6px;
@@ -743,6 +752,10 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
+}
+/* ستة مسارات: ثلاثة أعمدة بصفين (يسبق قواعد الشاشات الصغيرة أدناه) */
+.cols[data-count="6"] {
+  grid-template-columns: repeat(3, 1fr);
 }
 .col {
   padding: 22px 20px;
@@ -839,7 +852,7 @@
   padding: 22px 14px 10px;
   background: linear-gradient(
     to top,
-    rgb(var(--charcoal-rgb) / 0.78),
+    rgb(var(--bg-deep-rgb) / 0.78),
     transparent
   );
   color: var(--text);
@@ -890,7 +903,7 @@
   border-radius: var(--radius-m);
   background: var(--accent);
   color: var(--accent-ink);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 1.15rem;
   text-decoration: none;
   transition:
@@ -923,7 +936,8 @@
 /* ================= الجوال والأجهزة اللوحية ================= */
 @media (max-width: 1000px) {
   .pillars,
-  .cols {
+  .cols,
+  .cols[data-count="6"] {
     grid-template-columns: repeat(2, 1fr);
   }
   .gallery {
@@ -962,7 +976,8 @@
 
 @media (max-width: 520px) {
   .pillars,
-  .cols {
+  .cols,
+  .cols[data-count="6"] {
     grid-template-columns: 1fr;
   }
 }
@@ -996,7 +1011,7 @@
   border-radius: var(--radius-m);
   background: var(--accent);
   color: var(--accent-ink);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 1.05rem;
   text-decoration: none;
   transition:
@@ -1050,4 +1065,413 @@ a.ap-other:active {
   .aud-card__body {
     padding: 28px 22px 24px;
   }
+}
+
+/* توحيد شكل الزر في البطاقتين */
+.aud-card[data-theme="youth"] .aud-card__btn,
+.aud-card[data-theme="falcons"] .aud-card__btn {
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 5px 0 rgb(var(--bronze-rgb) / 0.55);
+  font-weight: 700 !important;
+}
+.aud-card__art {
+  display: none !important;
+}
+.aud-card[data-theme="youth"] .aud-card__btn:hover {
+  transform: translateY(-3px) rotate(-1deg);
+}
+
+.aud-card[data-theme="youth"] .aud-card__btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+@media (max-width: 560px) {
+  .aud-card {
+    min-height: 340px;
+  }
+  .aud-card__body {
+    padding: 28px 22px 24px;
+  }
+}
+
+/* توحيد شكل بطاقتي «شباب أصيل» و«صقور أصيل» */
+.aud-card[data-theme="youth"],
+.aud-card[data-theme="falcons"] {
+  border-radius: 24px !important;
+  border: 2px solid var(--line) !important;
+  box-shadow: 0 8px 0 rgb(var(--bronze-rgb) / 0.5) !important;
+}
+
+.aud-card[data-theme="youth"]:hover,
+.aud-card[data-theme="youth"][data-open],
+.aud-card[data-theme="falcons"]:hover,
+.aud-card[data-theme="falcons"][data-open] {
+  border-color: var(--accent) !important;
+  box-shadow: 0 10px 0 rgb(var(--bronze-rgb) / 0.7) !important;
+}
+
+.aud-card__art {
+  display: none !important;
+}
+
+/* توحيد شكل الزر في البطاقتين */
+.aud-card[data-theme="youth"] .aud-card__btn,
+.aud-card[data-theme="falcons"] .aud-card__btn {
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 5px 0 rgb(var(--bronze-rgb) / 0.55) !important;
+  font-weight: 700 !important;
+}
+
+.aud-card[data-theme="youth"] .aud-card__btn:hover {
+  transform: translateY(-3px) rotate(-1deg);
+}
+
+.aud-card[data-theme="youth"] .aud-card__btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* قائمة الجوال الجانبية من اليمين بدون أسهم تمرير */
+@media (max-width: 760px) {
+  .topbar__nav,
+  .ap .topbar__nav {
+    position: fixed !important;
+    top: 12px !important;
+    bottom: auto !important;
+    right: 12px !important;
+    left: auto !important;
+    width: auto !important;
+    min-width: 170px !important;
+    max-width: calc(100vw - 24px) !important;
+    height: auto !important;
+    max-height: calc(100dvh - 24px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    padding: 14px 12px !important;
+    border-radius: 16px !important;
+    border: 1px solid var(--line) !important;
+    background: var(--bg-2, #2f4b56) !important;
+    box-shadow: -10px 10px 30px rgb(var(--shadow-rgb) / 0.5) !important;
+    overflow: visible !important;
+    transform: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 999 !important;
+  }
+
+  .topbar__nav:not(.is-open):not([data-open="true"]),
+  .ap .topbar__nav:not(.is-open):not([data-open="true"]) {
+    display: none !important;
+  }
+
+  .topbar__nav a,
+  .topbar__nav button,
+  .ap .topbar__nav a,
+  .ap .topbar__nav button {
+    width: 100% !important;
+    padding: 7px 10px !important;
+    font-size: 0.9rem !important;
+    line-height: 1.4 !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+}
+/* تصغير بطاقات «أقسامنا» على الجوال */
+@media (max-width: 760px) {
+  .aud-card {
+    min-height: 245px !important;
+  }
+
+  .aud-card__body {
+    padding: 20px 16px 18px !important;
+  }
+
+  .aud-card__name {
+    margin: 0 0 12px !important;
+    font-size: 1.55rem !important;
+  }
+
+  .aud-card__list {
+    gap: 6px !important;
+    margin: 0 0 14px !important;
+    font-size: 0.88rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .aud-card__list li::before {
+    width: 19px !important;
+    height: 19px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .aud-card__btn {
+    padding: 8px 18px !important;
+    min-width: min(100%, 13.5rem) !important;
+    font-size: 0.92rem !important;
+  }
+}
+
+/* أزرار «اكتشف مسار الشباب» و«اكتشف مسار الصقور»: بلا أي حركة (تبقى ألوانها كما هي) */
+.aud-card .aud-card__btn,
+.aud-card[data-theme="youth"] .aud-card__btn,
+.aud-card[data-theme="falcons"] .aud-card__btn {
+  transition: background 0.3s, box-shadow 0.3s !important;
+}
+.aud-card .aud-card__btn:hover,
+.aud-card .aud-card__btn:active,
+.aud-card .aud-card__btn:focus-visible,
+.aud-card[data-theme="youth"] .aud-card__btn:hover,
+.aud-card[data-theme="youth"] .aud-card__btn:active,
+.aud-card[data-theme="falcons"] .aud-card__btn:hover,
+.aud-card[data-theme="falcons"] .aud-card__btn:active {
+  transform: none !important;
+}
+.aud-card .aud-card__btn .icon,
+.aud-card .aud-card__btn:hover .icon {
+  transform: none !important;
+  transition: none !important;
+}
+
+/* زر «تواصل معنا» الختامي بلون #c4b06d في كل السمات */
+.detail__join,
+[data-theme="youth"] .detail__join,
+[data-theme="falcons"] .detail__join {
+  background: #c4b06d;
+  border-color: #c4b06d;
+  color: var(--accent-ink, #24404b);
+}
+.detail__join:hover,
+[data-theme="youth"] .detail__join:hover,
+[data-theme="falcons"] .detail__join:hover {
+  background: #d3c185;
+  border-color: #d3c185;
+}
+
+/* =====================================================
+   «ماذا نقدم»: حركة الدوائر عند المرور (بلا تكبير)
+   - قوس ذهبي يدور حول الدائرة كهالة ملكية
+   - حلقة منقّطة تدور بعكس اتجاهه
+   - الأيقونة تدور دورة كاملة على محورها كقطعة نقد، ثم تتوهج
+   - الدائرة تتوهج وتعلو قليلاً، ولون العنوان يتحول للذهبي الفاتح
+   ===================================================== */
+.tl__node::before,
+.tl__node::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  animation-play-state: paused;
+}
+/* القوس الدوّار */
+.tl__node::before {
+  inset: -13px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 52%,
+    rgb(var(--gold-rgb) / 0.35) 66%,
+    var(--gold) 84%,
+    var(--gold-hi, #d8c88e) 94%,
+    transparent 100%
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 3px),
+    #000 calc(100% - 2.5px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 3px),
+    #000 calc(100% - 2.5px)
+  );
+  filter: drop-shadow(0 0 6px rgb(var(--gold-rgb) / 0.7));
+  animation: tlOrbit 2.6s linear infinite;
+}
+/* الحلقة المنقّطة */
+.tl__node::after {
+  inset: -22px;
+  border: 1px dashed rgb(var(--gold-rgb) / 0.55);
+  animation: tlOrbit 9s linear infinite reverse;
+}
+.tl__item:hover .tl__node::before,
+.tl__item:hover .tl__node::after,
+.tl__item:focus-within .tl__node::before,
+.tl__item:focus-within .tl__node::after {
+  opacity: 1;
+  animation-play-state: running;
+}
+@keyframes tlOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* الأيقونة: دورة على المحور ثم توهج */
+.tl__item:hover .tl__art,
+.tl__item:hover .tl__node .icon {
+  animation: tlFlip 0.95s var(--ease) 1;
+  filter:
+    drop-shadow(0 0 10px rgb(var(--gold-rgb) / 0.85))
+    drop-shadow(0 0 22px rgb(var(--gold-rgb) / 0.45));
+}
+@keyframes tlFlip {
+  from {
+    transform: perspective(320px) rotateY(0deg);
+  }
+  to {
+    transform: perspective(320px) rotateY(360deg);
+  }
+}
+.tl__art,
+.tl__node .icon {
+  transition: filter 0.45s ease;
+}
+.tl__item:hover .tl__node {
+  border-color: var(--gold-hi, #d8c88e);
+  box-shadow:
+    0 0 0 6px var(--bg),
+    0 0 0 7px rgb(var(--gold-rgb) / 0.55),
+    0 0 44px rgb(var(--gold-rgb) / 0.5),
+    inset 0 0 26px rgb(var(--gold-rgb) / 0.3);
+}
+.tl__body h3 {
+  transition: color 0.4s ease;
+}
+.tl__item:hover .tl__body h3 {
+  color: var(--gold-hi, #d8c88e);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl__node::before,
+  .tl__node::after,
+  .tl__item:hover .tl__art,
+  .tl__item:hover .tl__node .icon {
+    animation: none;
+  }
+}
+
+/* =====================================================
+   حركة بطاقتي «شباب أصيل» و«صقور أصيل» (بدل التكبير):
+   • رفع بسيط للبطاقة
+   • شعاع ذهبي يجري حول إطارها كأن الضوء يتتبّع حدّها (يظهر بنعومة عند المرور فقط)
+   تستعمل خاصية translate المستقلة فلا تتعارض مع حركة الظهور
+   ===================================================== */
+@property --aud-ang {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.aud-card[data-theme][data-reveal] {
+  transition-property: opacity, transform, translate, border-color, box-shadow;
+  transition-duration: 0.9s, var(--motion), 0.35s, 0.3s, 0.4s;
+  transition-timing-function: ease, var(--ease), var(--ease), ease, ease;
+  transition-delay: calc(var(--i, 0) * 0.12s), calc(var(--i, 0) * 0.12s), 0s, 0s, 0s;
+}
+.aud-card[data-theme]:hover,
+.aud-card[data-theme]:focus-within {
+  translate: 0 -6px;
+}
+
+/* الشعاع: حلقة رفيعة عند الحدّ يضيء منها قوس واحد يدور */
+.aud-card[data-theme]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 2px;
+  border-radius: 22px;
+  background: conic-gradient(
+    from var(--aud-ang),
+    transparent 0deg,
+    transparent 250deg,
+    rgb(var(--gold-rgb) / 0.35) 290deg,
+    rgb(239 223 163 / 0.95) 335deg,
+    rgb(var(--gold-rgb) / 0.35) 355deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+.aud-card[data-theme]:hover::after,
+.aud-card[data-theme]:focus-within::after {
+  opacity: 1;
+  animation: audOrbit 3.2s linear infinite;
+}
+@keyframes audOrbit {
+  to {
+    --aud-ang: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aud-card[data-theme][data-reveal] {
+    transition: none;
+  }
+  .aud-card[data-theme]:hover,
+  .aud-card[data-theme]:focus-within {
+    translate: none;
+  }
+  .aud-card[data-theme]:hover::after,
+  .aud-card[data-theme]:focus-within::after {
+    animation: none;
+  }
+}
+
+/* =====================================================
+   بطاقتا «شباب أصيل» و«صقور أصيل»: بلا ظل ملوّن
+   ===================================================== */
+.aud-card[data-theme="youth"],
+.aud-card[data-theme="falcons"],
+.aud-card[data-theme="youth"]:hover,
+.aud-card[data-theme="youth"][data-open],
+.aud-card[data-theme="falcons"]:hover,
+.aud-card[data-theme="falcons"][data-open] {
+  box-shadow: none !important;
+}
+
+/* =====================================================
+   «أقسامنا»: ثلاث بطاقات (التميز الجامعي · صقور أصيل · القدوة)
+   - الحاسوب: ثلاثة أعمدة متساوية
+   - اللوحي: عمودان والبطاقة الثالثة في الوسط
+   - الهاتف: عمود واحد (القواعد المصغّرة أعلاه كما هي)
+   ===================================================== */
+@media (min-width: 1000px) {
+  .aud-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .aud-card__name {
+    font-size: clamp(1.7rem, 2.4vw, 2.2rem);
+  }
+  .aud-card__btn {
+    min-width: min(100%, 14rem);
+  }
+}
+@media (min-width: 761px) and (max-width: 999px) {
+  .aud-cards > .aud-card:nth-child(3):last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 11px);
+  }
+}
+
+/* بعد حذف صقور أصيل والقدوة: بطاقة التميز الجامعي وحدها في الوسط */
+.aud-cards > .aud-card:only-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 520px);
 }
