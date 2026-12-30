@@ -1,16 +1,16 @@
 /* =====================================================
-   كل قسم في الصفحة الرئيسية بطول شاشة كاملة، بمسافات موحّدة
-   يُستورد آخراً في main.jsx. للتعديل غيّر المتغيرين فقط.
+   Each home page section fills the viewport with unified spacing
+   Imported last in main.jsx. Edit only the two variables to adjust.
    ===================================================== */
 .home {
-  --sec-space: clamp(32px, 7svh, 80px); /* المسافة أعلى وأسفل كل قسم */
-  --head-space: clamp(20px, 4svh, 44px); /* بين عنوان القسم ومحتواه */
+  --sec-space: clamp(32px, 7svh, 80px); /* Top and bottom spacing for each section */
+  --head-space: clamp(20px, 4svh, 44px); /* Spacing between section title and content */
 }
 
 #main-content > .sec,
 #main-content > .landing {
   box-sizing: border-box;
-  /* min-height وليس height: المحتوى الأطول من الشاشة لا يُقصّ */
+  /* min-height, not height: content taller than the viewport is not clipped */
   min-height: calc(100vh - var(--top-h, 69px));
   min-height: calc(100svh - var(--top-h, 69px));
   scroll-margin-top: var(--top-h, 69px);
@@ -27,7 +27,7 @@
   margin-bottom: var(--head-space);
 }
 
-/* صور «من أيام أصيل» تتبع ارتفاع الشاشة كي يبقى القسم ضمنها */
+/* "Days of Asil" photos scale with viewport height so the section fits */
 #main-content .days__grid {
   grid-auto-rows: clamp(140px, 24svh, 230px);
 }

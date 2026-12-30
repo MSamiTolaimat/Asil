@@ -1,10 +1,10 @@
-/* ========== من أيام أصيل: صورة كبيرة وحولها صور أصغر ========== */
+/* ========== Asil Days Gallery: one large photo surrounded by smaller photos ========== */
 .days .sec__head {
   margin-inline: auto;
   text-align: center;
 }
 .days .sec__title {
-  margin-inline: auto; /* العنوان بعرض نصّه فنوسّطه بالهامش */
+  margin-inline: auto; /* Title shrinks to content width, so center via auto margins */
 }
 .days__item {
   min-height: 0;
@@ -22,7 +22,7 @@
   grid-column: span 2;
   grid-row: span 2;
 }
-/* بعد «كل الصور»: صورة وحيدة في آخر صف تأخذ العرض كله */
+/* After expanding all photos: let a lone photo in the last row fill the width */
 .days__item:nth-child(4n + 6):last-child {
   grid-column: 1 / -1;
 }
@@ -44,7 +44,7 @@
   background: none;
 }
 .days__item img {
-  position: absolute; /* كي لا يمطّ ارتفاع الصورة صفَّ الشبكة */
+  position: absolute; /* Prevent image height from stretching the grid row */
   inset: 0;
   width: 100%;
   height: 100%;

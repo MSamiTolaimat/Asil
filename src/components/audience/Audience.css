@@ -1,10 +1,10 @@
 /* =====================================================
-   ماذا نقدم  ·  من نستهدف  ·  لوحة التفاصيل
-   الأقسام الخارجية بالسمة المشتركة (base)، أما البطاقات واللوحة
-   فتحمل data-theme="youth" أو "falcons" على نفسها فقط.
+   What We Offer · Who We Serve · Detail Panel
+   Outer sections use the shared theme (base); cards and the panel
+   apply data-theme="youth" or "falcons" on themselves.
    ===================================================== */
 
-/* ================= ماذا نقدم: خط زمني متعرّج (رأسي تحت 900px) ================= */
+/* ================= What We Offer: zigzag timeline (vertical below 900px) ================= */
 .offer {
   background: var(--bg);
 }
@@ -36,25 +36,25 @@
   margin-inline: auto;
 }
 
-/* ---------- الخط الزمني ---------- */
+/* ---------- Timeline ---------- */
 .tl {
-  --med: 88px; /* قطر الميدالية */
-  --amp: 26px; /* ارتفاع التعرّج: الميدالية الفردية أعلى والزوجية أسفل بمقدار 2×amp */
-  --text-h: 156px; /* ارتفاع منطقة النص فوق الخط وتحته */
-  --text-gap: 24px; /* المسافة بين الكلام والدوائر */
+  --med: 88px; /* Medallion diameter */
+  --amp: 26px; /* Zigzag amplitude: odd medallions sit higher, even lower by 2x amp */
+  --text-h: 156px; /* Height of text area above and below the wave */
+  --text-gap: 24px; /* Gap between text and medallions */
   --band: calc(var(--med) + var(--amp) * 2);
   position: relative;
   display: grid;
   grid-template-columns: repeat(
     5,
     minmax(0, 1fr)
-  ); /* بلا فراغ بين الأعمدة: مراكزها على 10% و30% و50% و70% و90% */
+  ); /* No column gap: centers fall at 10%, 30%, 50%, 70%, 90% */
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* الخط المتعرّج: قاعدة برونزية + خط ذهبي يظهر من اليمين إلى اليسار */
+/* Zigzag wave: bronze base + gold line revealed from right to left */
 .tl__wave {
   position: absolute;
   top: var(--text-h);
@@ -80,14 +80,14 @@
 .tl__wave-gold[data-reveal] {
   opacity: 1;
   transform: none;
-  clip-path: inset(-10px 0 -10px 100%); /* مخفي بالكامل؛ يكشف من اليمين */
+  clip-path: inset(-10px 0 -10px 100%); /* Fully hidden; reveals from the right */
   transition: clip-path 2s var(--ease) 0.3s;
 }
 .tl__wave-gold[data-reveal][data-in] {
   clip-path: inset(-10px 0 -10px 0);
 }
 .tl__line {
-  display: none; /* خاص بالجوال */
+  display: none; /* Mobile only */
 }
 
 .tl__item {
@@ -104,11 +104,11 @@
 }
 .tl__body {
   padding-block: 4px;
-  /* مسافة إضافية بين النص والميدالية */
-  /* يتحرك النص مع الميدالية بالمدة والمنحنى نفسيهما فيبقيان كتلة واحدة */
+  /* Extra spacing between text and medallion */
+  /* Matches medallion timing and easing so both move as one unit */
   transition: transform var(--motion) var(--ease);
 }
-/* الفردية: ميدالية في أعلى الحزمة والنص فوقها */
+/* Odd items: medallion at top of band, text above it */
 .tl__item:nth-of-type(odd) .tl__node {
   align-self: start;
 }
@@ -117,7 +117,7 @@
   align-self: end;
   padding-bottom: var(--text-gap);
 }
-/* الزوجية: ميدالية في أسفل الحزمة والنص تحتها */
+/* Even items: medallion at bottom of band, text below it */
 .tl__item:nth-of-type(even) .tl__node {
   align-self: end;
 }
@@ -140,7 +140,7 @@
   color: var(--gold);
 }
 
-/* الميدالية: تغطي الخط خلفها بخلفية مصمتة */
+/* Medallion: solid background masks the line behind it */
 .tl__node {
   position: relative;
   z-index: 2;
@@ -182,7 +182,7 @@
     inset 0 0 20px rgb(var(--gold-rgb) / 0.22);
 }
 
-/* عند المرور: الميدالية + رقمها + اسمها ووصفها ترتفع معاً */
+/* On hover: medallion, number, title, and description lift together */
 .tl__item:hover .tl__body {
   transform: translateY(-5px);
 }
@@ -202,7 +202,7 @@
   line-height: 1.8;
 }
 
-/* ---------- الجوال: خط رأسي مستقيم ---------- */
+/* ---------- Mobile: straight vertical line ---------- */
 @media (max-width: 899px) {
   .tl {
     --med: 72px;
@@ -340,18 +340,18 @@
   font-size: 0.97rem;
 }
 
-/* ================= من نستهدف: البطاقتان ================= */
+/* ================= Who We Serve: cards ================= */
 .audience {
   background:
     linear-gradient(180deg, transparent 70%, rgb(var(--shadow-rgb) / 0.18)), var(--bg);
 }
 
-/* يشارك هذا الحد مع الحشوة السفلية لقسم ماذا نقدم، فلا تتضاعف المسافة بينهما */
+/* Shares boundary with What We Offer bottom padding to avoid doubled spacing */
 .offer + .audience {
   padding-top: 0;
 }
 
-/* ترويسة القسم: الكتلة نفسها في وسط الصفحة (لا النص وحده داخل كتلة يمينية) */
+/* Section header: center the block itself, not just text inside a right-aligned block */
 .audience .sec__head {
   display: flex;
   flex-direction: column;
@@ -365,7 +365,7 @@
 .audience .sec__title,
 .audience .sec__lead {
   margin-inline: auto;
-  text-wrap: balance; /* يوازن أسطر الفقرة فلا تبقى كلمة يتيمة في آخرها */
+  text-wrap: balance; /* Balances line lengths to avoid trailing orphan words */
 }
 
 .aud-cards {
@@ -374,7 +374,7 @@
   gap: 22px;
 }
 
-/* بطاقة القسم: نص على اليمين ورسمة على اليسار تتلاشى نحو النص */
+/* Section card: text on the right and illustration on the left fading toward the text */
 .aud-card {
   position: relative;
   display: flex;
@@ -418,7 +418,7 @@
   z-index: -2;
   width: 100%;
   height: 100%;
-  object-fit: contain; /* الرسمة كاملة، في وسط البطاقة خلف النص */
+  object-fit: contain; /* Full illustration centered behind the text */
   object-position: center;
   opacity: 0.34;
   filter: saturate(0.75) brightness(0.85);
@@ -432,7 +432,7 @@
   opacity: 0.4;
   transform: scale(1.03);
 }
-/* تعتيم ناعم في وسط البطاقة ليبقى النص هو أول ما تراه العين */
+/* Soft center vignette so text stays prominent */
 .aud-card::before {
   content: "";
   position: absolute;
@@ -463,7 +463,7 @@
   line-height: 1.2;
 }
 
-/* ثلاثة أسطر مرقّمة بدوائر */
+/* Three lines numbered with circular badges */
 .aud-card__list {
   display: flex;
   flex-direction: column;
@@ -500,7 +500,7 @@
   transform: translateY(2px);
 }
 
-/* لمسة كل سمة: الصقور مدوّرة بظل برونزي مصمت */
+/* Theme accent: Falcons card has rounded corners with a solid bronze shadow */
 .aud-card[data-theme="falcons"] {
   border: 2px solid var(--line);
   box-shadow: 0 8px 0 rgb(var(--bronze-rgb) / 0.5);
@@ -510,7 +510,7 @@
   box-shadow: 0 10px 0 rgb(var(--bronze-rgb) / 0.7);
 }
 
-/* ================= لوحة التفاصيل ================= */
+/* ================= Detail Panel ================= */
 .aud-panel {
   margin-top: clamp(26px, 5vh, 44px);
   scroll-margin-top: 84px;
@@ -652,7 +652,7 @@
   font-weight: 500;
 }
 
-/* ---- الدرب / من العشّ إلى القمة ---- */
+/* ---- Journey / Path stages ---- */
 .journey {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -670,15 +670,14 @@
   border-radius: var(--radius-l);
   background: var(--surface);
 }
-/* شباب: درج صاعد */
-/* شباب: ثلاث بطاقات متساوية الحجم على صف واحد */
+/* Youth: three equal-sized cards on one row */
 [data-theme="youth"] .journey {
   align-items: stretch;
 }
 [data-theme="youth"] .journey__step {
   margin-bottom: 0;
 }
-/* صقور: بطاقات بظلّ ملوّن ومائلة قليلاً عند المرور */
+/* Falcons: cards with colored offset shadow and subtle tilt on hover */
 [data-theme="falcons"] .journey__card {
   border: 0;
   box-shadow: 0 8px 0 rgb(var(--bronze-rgb) / 0.5);
@@ -741,13 +740,13 @@
   line-height: 1.85;
 }
 
-/* ---- الدروس بحسب الجوانب الأربعة ---- */
+/* ---- Lessons grouped by pillars ---- */
 .cols {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
 }
-/* ستة مسارات: ثلاثة أعمدة بصفين (يسبق قواعد الشاشات الصغيرة أدناه) */
+/* Six tracks: three columns across two rows (before responsive overrides below) */
 .cols[data-count="6"] {
   grid-template-columns: repeat(3, 1fr);
 }
@@ -779,7 +778,7 @@
   color: var(--accent);
 }
 
-/* ---- المعرض ---- */
+/* ---- Gallery ---- */
 .gallery {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -853,7 +852,7 @@
   font-size: 0.92rem;
 }
 
-/* ---- ملاحظة لأولياء الأمور ---- */
+/* ---- Note for parents ---- */
 .notes {
   display: flex;
   align-items: flex-start;
@@ -885,7 +884,7 @@
   line-height: 2;
 }
 
-/* ---- زر الانضمام ---- */
+/* ---- Join button ---- */
 .detail__cta {
   display: flex;
   justify-content: center;
@@ -927,7 +926,7 @@
   box-shadow: 0 2px 0 rgb(var(--bronze-rgb) / 0.55);
 }
 
-/* ================= الجوال والأجهزة اللوحية ================= */
+/* ================= Mobile & Tablets ================= */
 @media (max-width: 1000px) {
   .pillars,
   .cols,
@@ -976,7 +975,7 @@
   }
 }
 
-/* ================= تقليل الحركة ================= */
+/* ================= Reduced Motion ================= */
 @media (prefers-reduced-motion: reduce) {
   .aud-panel,
   .detail {
@@ -994,7 +993,7 @@
   }
 }
 
-/* زر الانتقال إلى صفحة القسم داخل البطاقة */
+/* Section page link button inside the card */
 .aud-card__btn {
   display: inline-flex;
   align-items: center;
@@ -1040,7 +1039,7 @@ a.ap-other:active {
   transform: scale(0.985);
 }
 
-/* الزر في وسط البطاقة وملاصق للأسفل */
+/* Button centered and pinned to bottom of card */
 .aud-card__btn {
   align-self: center;
   justify-content: center;
@@ -1048,7 +1047,7 @@ a.ap-other:active {
   margin-top: auto;
 }
 
-/* الجوال: الرسمة خلفية خافتة والنص بعرض البطاقة */
+/* Mobile: muted background artwork with full-width text */
 @media (max-width: 560px) {
   .aud-card {
     min-height: 340px;
@@ -1061,7 +1060,7 @@ a.ap-other:active {
   }
 }
 
-/* توحيد شكل الزر في البطاقتين */
+/* Unify button styling across both cards */
 .aud-card[data-theme="youth"] .aud-card__btn,
 .aud-card[data-theme="falcons"] .aud-card__btn {
   border: 0 !important;
@@ -1088,7 +1087,7 @@ a.ap-other:active {
   }
 }
 
-/* توحيد شكل بطاقتي «شباب أصيل» و«صقور أصيل» */
+/* Unify Youth and Falcons card styling */
 .aud-card[data-theme="youth"],
 .aud-card[data-theme="falcons"] {
   border-radius: 24px !important;
@@ -1108,7 +1107,7 @@ a.ap-other:active {
   display: none !important;
 }
 
-/* توحيد شكل الزر في البطاقتين */
+/* Unify button styling across both cards */
 .aud-card[data-theme="youth"] .aud-card__btn,
 .aud-card[data-theme="falcons"] .aud-card__btn {
   border: 0 !important;
@@ -1125,7 +1124,7 @@ a.ap-other:active {
   transform: translateY(1px) scale(0.98);
 }
 
-/* قائمة الجوال الجانبية من اليمين بدون أسهم تمرير */
+/* Mobile side drawer from the right without scroll arrows */
 @media (max-width: 760px) {
   .topbar__nav,
   .ap .topbar__nav {
@@ -1174,7 +1173,7 @@ a.ap-other:active {
     box-sizing: border-box !important;
   }
 }
-/* تصغير بطاقات «أقسامنا» على الجوال */
+/* Compact Our Sections cards on mobile */
 @media (max-width: 760px) {
   .aud-card {
     min-height: 245px !important;
@@ -1209,7 +1208,7 @@ a.ap-other:active {
   }
 }
 
-/* أزرار «اكتشف مسار الشباب» و«اكتشف مسار الصقور»: بلا أي حركة (تبقى ألوانها كما هي) */
+/* Disable transform animations on Youth and Falcons CTA buttons */
 .aud-card .aud-card__btn,
 .aud-card[data-theme="youth"] .aud-card__btn,
 .aud-card[data-theme="falcons"] .aud-card__btn {
@@ -1230,7 +1229,7 @@ a.ap-other:active {
   transition: none !important;
 }
 
-/* زر «تواصل معنا» الختامي بلون #c4b06d في كل السمات */
+/* Final Contact Us button uses #c4b06d across all themes */
 .detail__join,
 [data-theme="youth"] .detail__join,
 [data-theme="falcons"] .detail__join {
@@ -1246,11 +1245,11 @@ a.ap-other:active {
 }
 
 /* =====================================================
-   «ماذا نقدم»: حركة الدوائر عند المرور (بلا تكبير)
-   - قوس ذهبي يدور حول الدائرة كهالة ملكية
-   - حلقة منقّطة تدور بعكس اتجاهه
-   - الأيقونة تدور دورة كاملة على محورها كقطعة نقد، ثم تتوهج
-   - الدائرة تتوهج وتعلو قليلاً، ولون العنوان يتحول للذهبي الفاتح
+   What We Offer: medallion hover animation (without scaling)
+   - Gold arc orbits around the medallion
+   - Dashed ring counter-rotates outside it
+   - Icon performs a single coin-flip rotation and glows
+   - Medallion glows and lifts slightly; title shifts to light gold
    ===================================================== */
 .tl__node::before,
 .tl__node::after {
@@ -1262,7 +1261,7 @@ a.ap-other:active {
   transition: opacity 0.45s ease;
   animation-play-state: paused;
 }
-/* القوس الدوّار */
+/* Orbiting arc */
 .tl__node::before {
   inset: -13px;
   background: conic-gradient(
@@ -1286,7 +1285,7 @@ a.ap-other:active {
   filter: drop-shadow(0 0 6px rgb(var(--gold-rgb) / 0.7));
   animation: tlOrbit 2.6s linear infinite;
 }
-/* الحلقة المنقّطة */
+/* Dashed ring */
 .tl__node::after {
   inset: -22px;
   border: 1px dashed rgb(var(--gold-rgb) / 0.55);
@@ -1305,7 +1304,7 @@ a.ap-other:active {
   }
 }
 
-/* الأيقونة: دورة على المحور ثم توهج */
+/* Icon: axial flip followed by glow */
 .tl__item:hover .tl__art,
 .tl__item:hover .tl__node .icon {
   animation: tlFlip 0.95s var(--ease) 1;
@@ -1350,10 +1349,10 @@ a.ap-other:active {
 }
 
 /* =====================================================
-   حركة بطاقتي «شباب أصيل» و«صقور أصيل» (بدل التكبير):
-   • رفع بسيط للبطاقة
-   • شعاع ذهبي يجري حول إطارها كأن الضوء يتتبّع حدّها (يظهر بنعومة عند المرور فقط)
-   تستعمل خاصية translate المستقلة فلا تتعارض مع حركة الظهور
+   Youth & Falcons card hover effect (instead of scaling):
+   - Slight upward lift
+   - Gold light beam traces the card border on hover
+   Uses standalone `translate` so it does not conflict with reveal animation
    ===================================================== */
 @property --aud-ang {
   syntax: "<angle>";
@@ -1372,7 +1371,7 @@ a.ap-other:active {
   translate: 0 -6px;
 }
 
-/* الشعاع: حلقة رفيعة عند الحدّ يضيء منها قوس واحد يدور */
+/* Beam: thin ring along the border with one glowing rotating arc */
 .aud-card[data-theme]::after {
   content: "";
   position: absolute;
@@ -1426,7 +1425,7 @@ a.ap-other:active {
 }
 
 /* =====================================================
-   بطاقتا «شباب أصيل» و«صقور أصيل»: بلا ظل ملوّن
+   Youth & Falcons cards: remove colored drop shadow
    ===================================================== */
 .aud-card[data-theme="youth"],
 .aud-card[data-theme="falcons"],
@@ -1438,10 +1437,10 @@ a.ap-other:active {
 }
 
 /* =====================================================
-   «أقسامنا»: ثلاث بطاقات (التميز الجامعي · صقور أصيل · القدوة)
-   - الحاسوب: ثلاثة أعمدة متساوية
-   - اللوحي: عمودان والبطاقة الثالثة في الوسط
-   - الهاتف: عمود واحد (القواعد المصغّرة أعلاه كما هي)
+   Our Sections: three cards (University Excellence · Falcons · Role Model)
+   - Desktop: three equal columns
+   - Tablet: two columns with the third card centered
+   - Mobile: single column (compact rules above apply)
    ===================================================== */
 @media (min-width: 1000px) {
   .aud-cards {
@@ -1463,7 +1462,7 @@ a.ap-other:active {
   }
 }
 
-/* بعد حذف صقور أصيل والقدوة: بطاقة التميز الجامعي وحدها في الوسط */
+/* After removing Falcons and Role Model: center the single University Excellence card */
 .aud-cards > .aud-card:only-child {
   grid-column: 1 / -1;
   justify-self: center;

@@ -1,8 +1,8 @@
 /**
- * شعارات «مسارات البرنامج» (التميز الجامعي) و«من العشّ إلى القمة» (صقور أصيل).
- * أيقونات مزدوجة النبرة (خط + تعبئة شفافة + لمسة مضيئة) بلون currentColor،
- * أكثر هيبةً وتعبيراً من الأيقونات الخطّية العامة. لا تُستخدم إلا في هذين القسمين،
- * وتبقى Icon.jsx كما هي لبقية الموقع.
+ * Emblems for "Program Tracks" (Al-Tamayyuz Al-Jami'i) and "From Nest to Summit" (Suqoor Asil).
+ * Duotone icons (stroke + translucent fill + bright accent) using currentColor,
+ * giving more visual presence than generic line icons. Used only in these two sections;
+ * Icon.jsx remains in use across the rest of the site.
  */
 import Icon from "./Icon";
 
@@ -23,7 +23,7 @@ export default function TrackEmblem({ name }) {
   };
 
   switch (name) {
-    /* الإيماني والتزكوي: مصحف مفتوح على رحلة، وهلال فوقه */
+    /* Faith & Purification: open Quran on a stand with a crescent above */
     case "quran":
       return (
         <svg {...common}>
@@ -37,7 +37,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* الفكري والثقافي: فكرة مضيئة فوق مجلّدات المعرفة */
+    /* Intellectual & Cultural: glowing idea above stacked volumes */
     case "library":
       return (
         <svg {...common}>
@@ -51,7 +51,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* المهاري والقيادي: راية مغروسة على قمة */
+    /* Skills & Leadership: flag planted on a peak */
     case "flag":
       return (
         <svg {...common}>
@@ -62,7 +62,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* الاجتماعي والمبادرات: جماعة تتوسطها قائدة */
+    /* Social & Initiatives: group centered around a leader */
     case "people":
       return (
         <svg {...common}>
@@ -77,7 +77,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* الأكاديمي: قبعة التخرّج بشرّابة وتاج غار */
+    /* Academic: graduation cap with tassel and laurel arc */
     case "cap":
       return (
         <svg {...common}>
@@ -89,7 +89,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* الأنشطة والترفيه: قفّاز الملاكمة وخطوط الاندفاع */
+    /* Activities & Recreation: boxing glove with motion lines */
     case "ball":
       return (
         <svg {...common}>
@@ -105,7 +105,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* العشّ: عشّ بخيوطه وبيضتان، إحداهما تتشقّق */
+    /* Nest: woven nest with two eggs, one hatching */
     case "nest":
       return (
         <svg {...common}>
@@ -119,7 +119,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* الغصن: غصن يمتدّ صاعداً بأوراق تنمو */
+    /* Branch: upward-reaching branch with growing leaves */
     case "branch":
       return (
         <svg {...common}>
@@ -131,7 +131,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* القمة: صقر محلّق فوق قمة جبلية */
+    /* Summit: falcon soaring above a mountain peak */
     case "summit":
       return (
         <svg {...common}>
@@ -144,7 +144,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* الروحي: قبّة ومئذنتان بهلال */
+    /* Spiritual: dome and twin minarets with a crescent */
     case "moon":
       return (
         <svg {...common}>
@@ -158,7 +158,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* النفسي والتنموي: قلب يحتضنه كفّان وتنبت منه براعم */
+    /* Psychological & Personal Growth: heart cradled by hands with sprouting leaves */
     case "heart":
       return (
         <svg {...common}>
@@ -171,7 +171,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* العقلي: دماغ متناظر تتألق فيه شرارة فكرة */
+    /* Mental: symmetrical brain with a bright spark of thought */
     case "mind":
       return (
         <svg {...common}>
@@ -185,7 +185,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* الرياضي: عدّاء منطلق بخطوط سرعة وكأس صغيرة */
+    /* Sports: sprinting runner with speed lines and a spark */
     case "sport":
       return (
         <svg {...common}>
@@ -199,9 +199,9 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* ——— شعارات «القدوة»: أكثر هيبةً (قبة، ميزان، رحل المصحف، مخطوطة، مشكاة، نجمة ثمانية) ——— */
+    /* ——— "Al-Qudwah" emblems: more stately (dome, scales, Quran stand, scroll, lamp, 8-point star) ——— */
 
-    /* العقدي والإيماني: قبة بهلالها ومنارتان */
+    /* Creed & Faith: dome with crescent and twin minarets */
     case "dome":
       return (
         <svg {...common}>
@@ -219,7 +219,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* الفقهي والأصولي: ميزان العدل */
+    /* Jurisprudence & Foundations: scales of justice */
     case "scales":
       return (
         <svg {...common}>
@@ -233,7 +233,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* القرآني: مصحف مفتوح على رحل يشعّ نوراً */
+    /* Quranic: open Quran on a wooden stand radiating light */
     case "rehal":
       return (
         <svg {...common}>
@@ -247,7 +247,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* الحديث والسيرة: مخطوطة ملفوفة بختم */
+    /* Hadith & Biography: rolled manuscript with wax seal */
     case "scroll":
       return (
         <svg {...common}>
@@ -261,7 +261,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* المنهجي والبحثي: مشكاة معلّقة بشعلة العلم */
+    /* Methodology & Research: hanging lamp with the flame of knowledge */
     case "lamp":
       return (
         <svg {...common}>
@@ -274,7 +274,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* التطبيق والقدوة: نجمة ثمانية مهيبة */
+    /* Practice & Role Model: stately eight-pointed star */
     case "star8":
       return (
         <svg {...common}>
@@ -286,7 +286,7 @@ export default function TrackEmblem({ name }) {
         </svg>
       );
 
-    /* أي اسم آخر (مثل مسارات صقور أصيل) يبقى بأيقونته العادية */
+    /* Any other name (e.g. Suqoor Asil tracks) falls back to its standard icon */
     default:
       return <Icon name={name} />;
   }

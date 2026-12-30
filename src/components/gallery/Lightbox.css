@@ -1,4 +1,4 @@
-/* ========== عارض الصور ========== */
+/* ========== Lightbox ========== */
 .lb {
   position: fixed;
   inset: 0;
@@ -41,7 +41,7 @@
   max-width: min(100%, 1200px);
   max-height: 72vh;
   border-radius: 16px;
-  opacity: 0; /* تظهر بعد التحميل */
+  opacity: 0; /* Revealed after image loads */
 }
 .lb figcaption {
   display: grid;

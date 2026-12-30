@@ -1,6 +1,6 @@
 import { CONTACT, USE_SAMPLE_WHEN_EMPTY } from "./config";
 
-/** بيانات تجريبية للمعاينة فقط، تظهر حين تكون إعدادات CONTACT فارغة كلها */
+/** Sample data for preview only; shown when all CONTACT fields are empty */
 export const CONTACT_SAMPLE = {
   phone: "+963 000 000 000",
   whatsapp: "",
@@ -14,7 +14,7 @@ export const CONTACT_SAMPLE = {
   ],
 };
 
-/** استخدم القيم الفعلية عند توفرها مع إبقاء بيانات المعاينة للحقول الفارغة */
+/** Use actual values when available, keeping preview data for empty fields */
 export const getContactInfo = () => {
   if (!USE_SAMPLE_WHEN_EMPTY) return CONTACT;
 

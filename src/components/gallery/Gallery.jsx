@@ -15,7 +15,7 @@ export default function Gallery() {
 
   useEffect(() => {
     const ctrl = new AbortController();
-    // عند تعذّر قراءة الجدول تبقى الصور المرفقة
+    // Keep bundled photos if fetching the sheet fails
     fetchPhotos(ctrl.signal).then(setPhotos).catch(() => {});
     return () => ctrl.abort();
   }, []);

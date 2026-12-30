@@ -1,0 +1,33 @@
+/* =====================================================
+   Reduce load on mobile. Desktop is unaffected.
+   ===================================================== */
+@media (max-width: 760px) {
+  /* Ambient particles and light beam */
+  .ambient {
+    display: none;
+  }
+
+  /* Tree leaves sway/shimmer (initial entrance animation remains) */
+  .thx-tree[data-grown] .thx-leaves li {
+    animation: none;
+  }
+
+  /* Repeating shimmer on the thanks card */
+  .thx-card::after {
+    animation: none;
+  }
+
+  /* drop-shadow glow */
+  .goals__icon,
+  .about-card__badge,
+  .thx-leaf svg,
+  body .ap .col__icon .icon,
+  body .ap #path .journey__icon .icon {
+    filter: none !important;
+  }
+
+  /* Keep the active leaf highlighted */
+  .thx-leaf[data-active] svg {
+    filter: drop-shadow(0 0 8px rgb(var(--gold-hi-rgb) / 0.8)) !important;
+  }
+}

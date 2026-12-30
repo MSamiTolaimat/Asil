@@ -1,16 +1,16 @@
 /* =====================================================
-   قسم التواصل — بقدر شاشة واحدة على الحاسوب
-   عمودان: بطاقة النموذج + بطاقة معلومات واحدة (صفوف ثم لوحة الخريطة).
-   النص محاذٍ للبداية (قراءة أسرع في النماذج)، والأزرار والحقول بأهداف لمس ≥ 44px.
+   Contact section — fits one desktop viewport
+   Two columns: form card + info card (rows followed by map panel).
+   Text is start-aligned for faster form scanning, with touch targets >= 44px.
    ===================================================== */
 .sec.contact {
-  box-sizing: border-box; /* ليشمل min-height الحشو فيبقى القسم بقدر الشاشة تماماً */
+  box-sizing: border-box; /* Include padding in min-height so the section matches viewport height */
   display: flex;
   flex-direction: column;
   justify-content: center;
   min-height: 0;
   scroll-margin-top: 84px;
-  /* الحشوة العلوية والسفلية من .sec في pages/Home.css (موحّدة مع بقية الأقسام) */
+  /* Top and bottom padding come from .sec in pages/Home.css (shared across sections) */
   background: var(--bg-2);
 }
 .ct-pattern {
@@ -37,7 +37,7 @@
   width: 100%;
 }
 
-/* ---------- الترويسة (في الوسط مثل بقية الأقسام) ---------- */
+/* ---------- Header (centered like other sections) ---------- */
 .ct-head {
   display: flex;
   flex-direction: column;
@@ -60,7 +60,7 @@
   text-wrap: balance;
 }
 
-/* ---------- الشبكة ---------- */
+/* ---------- Grid ---------- */
 .ct-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
@@ -73,12 +73,12 @@
   display: flex;
 }
 
-/* ---------- البطاقة المشتركة ---------- */
+/* ---------- Shared Card ---------- */
 .ct-card {
   position: relative;
   width: 100%;
   box-sizing: border-box;
-  /* حواف مطابقة لبطاقات «أهداف المركز»: حدّ ذهبي نحيل وتوهج ناعم */
+  /* Border matches Center Goals cards: thin gold outline and soft glow */
   border: 1px solid rgb(var(--gold-rgb) / 0.6);
   border-radius: 16px;
   background:
@@ -94,7 +94,7 @@
     inset 0 0 24px rgb(var(--gold-rgb) / 0.06),
     0 18px 30px rgb(var(--shadow-rgb) / 0.4);
 }
-/* خط ذهبي رفيع في أعلى البطاقة (مخفي ليتطابق الحدّ مع بطاقات الأهداف) */
+/* Thin top gold line (hidden to match the Goals card borders) */
 .ct-card::before {
   content: none;
   position: absolute;
@@ -110,10 +110,10 @@
   border-radius: 2px;
 }
 
-/* ---------- النموذج ---------- */
+/* ---------- Form ---------- */
 .ct-form {
   display: grid;
-  /* من الأعلى: لو كان المحتوى في المنتصف لانزاحت الحقول كلما ظهرت رسالة خطأ أو اختفت */
+  /* Align from top so error messages appearing/disappearing do not shift fields */
   align-content: start;
   gap: clamp(10px, 1.7vh, 16px);
   padding: clamp(18px, 2.8vh, 30px) clamp(18px, 3vw, 32px);
@@ -126,7 +126,7 @@
   font-weight: 500;
 }
 
-/* اختيار الموضوع: مفتاح من ثلاثة خيارات */
+/* Topic selector: three-option segmented control */
 .ct-topics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -169,16 +169,16 @@
 .ct-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  /* لا يتمدد الحقل ليساوي ارتفاع جاره حين يظهر خطأ تحت الحقل الآخر */
+  /* Do not stretch sibling field height when an error shows under the other field */
   align-items: start;
   gap: clamp(10px, 1.7vh, 16px);
 }
 
 .ct-field {
   position: relative;
-  margin-bottom: 1.1rem; /* مساحة محجوزة دائماً لسطر التحذير */
+  margin-bottom: 1.1rem; /* Reserved space for error message line */
   display: grid;
-  align-content: start; /* صفوف الحقل (العنوان/الخانة/الخطأ) لا تتمدد فتدفع الخانة للأسفل */
+  align-content: start; /* Keep label/input/error rows packed at the top */
   gap: 6px;
   min-width: 0;
   color: var(--text);
@@ -209,7 +209,7 @@
 .ct-field textarea {
   resize: none;
   min-height: 92px;
-  padding-bottom: 26px; /* مكان العدّاد */
+  padding-bottom: 26px; /* Space for character counter */
   line-height: 1.8;
 }
 .ct-field input::placeholder {
@@ -237,7 +237,7 @@
   pointer-events: none;
 }
 
-/* حالة الخطأ (لون وظيفي خارج الهوية عمداً ليبقى الخطأ مميّزاً) */
+/* Error state (distinct functional color outside brand palette) */
 .ct-field.has-error input,
 .ct-field.has-error textarea {
   border-color: var(--danger, #f0a58f);
@@ -249,7 +249,7 @@
   border-color: var(--danger, #f0a58f);
 }
 .ct-field__error {
-  /* خارج التدفق: ظهور التحذير أو اختفاؤه لا يغيّر حجم الكرت */
+  /* Out of flow so showing/hiding errors does not resize the card */
   position: absolute;
   inset-inline: 0;
   top: 100%;
@@ -308,7 +308,7 @@
   line-height: 1.7;
 }
 
-/* بعد الإرسال */
+/* After submission */
 .ct-done {
   display: grid;
   align-content: center;
@@ -350,7 +350,7 @@
   font-family: var(--font-body);
 }
 
-/* ---------- بطاقة المعلومات ---------- */
+/* ---------- Info Card ---------- */
 .ct-info {
   display: flex;
   flex-direction: column;
@@ -440,7 +440,7 @@
   height: 16px;
 }
 .ct-maplink {
-  display: none; /* يظهر فقط على الشاشات القصيرة */
+  display: none; /* Shown only on short screens */
 }
 
 .ct-hours {
@@ -463,7 +463,7 @@
   font-weight: 500;
 }
 
-/* ---------- لوحة الخريطة: ارتفاع محدود لا يتمدد بتمدد النموذج ---------- */
+/* ---------- Map panel: capped height so it does not stretch with the form ---------- */
 .ct-map {
   position: relative;
   flex: 1 1 auto;
@@ -490,7 +490,7 @@
   height: calc(100% + 44px);
   border: 0;
   filter: saturate(0.95) brightness(0.92);
-  pointer-events: none; /* تمرير الصفحة يبقى سلساً، والضغط ينقل للرابط مباشرة */
+  pointer-events: none; /* Keep page scrolling smooth; clicking opens the map link */
 }
 .ct-map--embed {
   transition:
@@ -560,7 +560,8 @@
 .ct-map--link:hover,
 .ct-map--link:focus-visible {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px rgb(var(--gold-rgb) / 0.35),
+  box-shadow:
+    0 0 0 1px rgb(var(--gold-rgb) / 0.35),
     0 10px 24px rgb(var(--shadow-rgb) / 0.35);
   transform: translateY(-2px);
 }
@@ -626,12 +627,12 @@
   text-align: center;
 }
 
-/* ---------- أزرار سريعة (الجوال فقط) ---------- */
+/* ---------- Quick buttons (mobile only) ---------- */
 .ct-quick {
   display: none;
 }
 
-/* ---------- أزرار البطاقة: بلا تكبير ولا تغيّر لون ---------- */
+/* ---------- Card buttons: no scale or color shift ---------- */
 .ct-card .ct-topic:active,
 .ct-card .ct-submit:active:not(:disabled),
 .ct-quick__btn:active,
@@ -664,10 +665,10 @@
   filter: none;
 }
 
-/* ---------- الشاشات الأقل ---------- */
+/* ---------- Smaller screens ---------- */
 @media (max-width: 920px) {
   .sec.contact {
-    min-height: 0; /* على الجوال المحتوى أطول من شاشة، فلا نفرض ارتفاعاً */
+    min-height: 0; /* Allow natural height on mobile since content exceeds one screen */
   }
   .ct-grid {
     grid-template-columns: 1fr;
@@ -676,7 +677,7 @@
   .ct-quick {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-start; /* على اليمين (الصفحة RTL) */
+    justify-content: flex-start; /* Right-aligned in RTL layout */
     gap: 10px;
     width: min(100%, 560px);
     margin: 0 auto 18px;
@@ -710,7 +711,7 @@
     min-height: 170px;
   }
 }
-/* الهاتف: تُحذف بطاقة المعلومات (تبقى الأزرار السريعة) */
+/* Phone: hide info card (quick buttons remain) */
 @media (max-width: 760px) {
   .ct-info {
     display: none;
@@ -722,7 +723,7 @@
   }
 }
 
-/* لابتوب قصير: نضغط المسافات، ونخفي الفقرة ولوحة الخريطة (يبقى رابط «افتح الخريطة» في صف العنوان) ليظهر القسم كله دون تمرير */
+/* Short laptop screens: tighten spacing and hide lead paragraph so the whole section fits without scrolling */
 @media (max-height: 820px) and (min-width: 921px) {
   .ct-head {
     margin-bottom: 20px;
@@ -767,7 +768,7 @@
 }
 
 /* =====================================================
-   الهاتف: العنوان والجملة تحته والكرت كلها في شاشة واحدة
+   Phone: heading, subtitle, and card fit in one screen
    ===================================================== */
 @media (max-width: 760px) {
   .sec.contact {
@@ -837,7 +838,7 @@
   }
 }
 
-/* جملة العنوان: نصّ مخصّص للهاتف، والنص الأصلي للحاسوب والتابلت */
+/* Subtitle: dedicated copy for phone, original copy for desktop and tablet */
 .ct-lead-phone {
   display: none;
 }

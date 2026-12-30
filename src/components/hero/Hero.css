@@ -1,8 +1,8 @@
 /* =====================================================
-   الشاشة الرئيسية — كل تنسيقها في هذا الملف
+   Hero section — all styles scoped to this file
    ===================================================== */
 .home {
-  /* ألوان الموقع من tokens.css */
+  /* Site palette from tokens.css */
   --night: var(--teal-deep);
   --sand: var(--gold);
   --sand-hi: var(--gold-hi);
@@ -82,7 +82,7 @@
   transform: rotate(45deg);
 }
 
-/* الصورة تصعد خلف النص: خلفية الصورة (الجدار) تذوب في الليل والناس تحت الزر */
+/* Photo rises behind the text: background wall blends into the dark tone, people sit below the copy */
 .landing__photo {
   position: relative;
   z-index: 1;
@@ -90,7 +90,7 @@
   width: 100%;
   --photo-h: min(41.8vw, 62svh);
   margin: auto 0 0;
-  /* الناس يشغلون أسفل الصورة (≈23vw)، وما فوقهم من الجدار يصعد خلف النص */
+  /* People occupy the bottom (~23vw); the wall above rises behind the text */
   margin-top: min(0px, calc(23vw - var(--photo-h)));
   padding: 0;
   border: 0;
@@ -108,7 +108,7 @@
   mask-image: linear-gradient(transparent 4%, rgb(0 0 0 / 0.12) 20%, rgb(0 0 0 / 0.42) 34%, #000 48%, #000 74%, transparent);
 }
 
-/* شريط الإحصاءات: فوق أسفل الصورة وقبل زر النزول */
+/* Stats bar: overlaps the bottom of the photo before the scroll arrow */
 .landing__stats {
   position: relative;
   z-index: 3;
@@ -157,7 +157,7 @@
   stroke-width: 1.5;
 }
 
-/* القوسان الذهبيان عند الانتقال إلى «من نحن» (خلف شريط الإحصاءات) */
+/* Dual golden arcs transitioning into "About Us" (behind the stats bar) */
 .landing__base {
   position: relative;
   z-index: 2;
@@ -174,7 +174,7 @@
 .landing .landing__wave path { fill: var(--sand); stroke: none; }
 .landing .landing__wave .echo { opacity: 0.4; }
 
-/* ===== سرب الطيور: خلف النص كي لا يحجب القراءة ===== */
+/* ===== Bird flock: behind text so it never obscures reading ===== */
 .landing__sky {
   position: absolute;
   inset: 0;
@@ -183,7 +183,7 @@
   pointer-events: none;
   direction: ltr;
 }
-/* الحركة كلها في Birds.jsx */
+/* All motion is driven in Birds.jsx */
 .landing .bird {
   position: absolute;
   top: 0;
@@ -199,7 +199,7 @@
 }
 .home--intro .landing .rise { animation-play-state: paused; }
 
-/* ================= الشاشات القصيرة (اللابتوب) ================= */
+/* ================= Short viewports (laptops) ================= */
 @media (min-width: 761px) and (max-height: 820px) {
   .landing__crest { height: 26px; }
   .landing__divider { margin: 10px 0; }
@@ -209,7 +209,7 @@
   .landing__label { font-size: 0.95rem; }
 }
 
-/* ================= الهاتف ================= */
+/* ================= Mobile ================= */
 @media (max-width: 760px) {
   .landing { min-height: 0; }
   .landing__copy { padding-top: 20px; }

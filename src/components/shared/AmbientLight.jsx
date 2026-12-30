@@ -2,12 +2,12 @@ import { useEffect, useRef } from "react";
 import "./AmbientLight.css";
 
 /**
- * ضوء الغروب: شعاع ذهبي عريض خافت يعبر خلف المحتوى ببطء كل دقيقة تقريباً،
- * فيكسر ثبات الخلفية دون أن يشتّت القراءة.
- * يُركَّب مرة واحدة في App فيغطي كل الصفحات (الرئيسية، القسمان، الخصوصية، 404).
+ * Sunset light: a wide, faint golden beam that slowly sweeps behind the content
+ * roughly once a minute to keep the background alive without distracting from reading.
+ * Mounted once in App to cover all pages (home, two tracks, privacy, 404).
  *
- * طبقة ثابتة (fixed) فوق خلفيات الأقسام وتحت محتواها (.sec__inner له z-index: 2)،
- * وحركتها transform فقط، وتتوقف حين يُخفى التبويب، وتُلغى مع «تقليل الحركة».
+ * Fixed layer above section backgrounds and below content (.sec__inner has z-index: 2).
+ * Uses transform-only animation, pauses when the tab is hidden, and disables with reduced motion.
  */
 const MOTES = Array.from({ length: 10 }, (_, i) => i);
 

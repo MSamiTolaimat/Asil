@@ -7,13 +7,14 @@ import { AUDIENCES } from "../data/audience-data";
 import { Gallery } from "../components/audience/Audience";
 import useReveal from "../hooks/useReveal";
 import { NAV_ITEMS, NAV_CTA } from "../data/nav-items";
+import { getContactInfo } from "../config/contactInfo";
 import Stats from "../components/stats/Stats";
 import "./Home.css";
 import "../components/audience/Audience.css";
 import "./AudiencePage.css";
 
 /**
- * صفحة مستقلة للقسم (/youth) بمسار متصفح حقيقي وعناوين مخصصة
+ * Standalone section page (/youth) with its own route and custom titles
  */
 
 const reduced = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -22,13 +23,28 @@ export default function AudiencePage({ audience }) {
   const data = AUDIENCES[audience];
   const ref = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const contact = getContactInfo();
   useReveal(ref);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    const onKey = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const prev = document.title;
     document.title = `${data.name} — ${data.title} | أصيل`;
 
-    // تحديث وصف الصفحة للمشاركة والفهرسة
+    // Update page description for sharing and SEO
     const metaDesc = document.querySelector('meta[name="description"]');
     const prevDesc = metaDesc?.getAttribute("content");
     if (metaDesc && data.lead) {
@@ -62,21 +78,87 @@ export default function AudiencePage({ audience }) {
   return (
     <div className="ap" ref={ref} dir="rtl" lang="ar" data-theme={data.theme || audience}>
 
-      {/* ===== الترويسة ===== */}
+      {/* ===== Header ===== */}
       <header className="topbar">
         <Link className="topbar__brand" to="/" aria-label="أصيل — الصفحة الرئيسية">
           <Wordmark />
         </Link>
 
+        <div
+          className={`topbar__backdrop${menuOpen ? " is-open" : ""}`}
+          onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
+        />
+
         <nav id="ap-nav" className={`topbar__nav${menuOpen ? " is-open" : ""}`} aria-label="التنقل">
-          {NAV_ITEMS.map((n) => (
-            <Link key={n.id} to={`/#${n.id}`} className="topbar__link">
+          <div className="drawer__head" aria-hidden="true">
+            <Wordmark />
+          </div>
+          {NAV_ITEMS.map((n, idx) => (
+            <Link
+              key={n.id}
+              to={`/#${n.id}`}
+              className="topbar__link"
+              style={{ "--d": idx }}
+              onClick={() => setMenuOpen(false)}
+            >
               {n.label}
             </Link>
           ))}
-          <Link to={`/#${NAV_CTA.id}`} className="topbar__cta">
+          <Link
+            to={`/#${NAV_CTA.id}`}
+            className="topbar__cta"
+            style={{ "--d": NAV_ITEMS.length }}
+            onClick={() => setMenuOpen(false)}
+          >
             {NAV_CTA.label}
           </Link>
+          <div className="drawer__socials" aria-label="روابط سريعة">
+            {contact.phone && (
+              <a
+                href={`tel:${contact.phone.replace(/\s/g, "")}`}
+                aria-label="اتصل معنا"
+              >
+                <Icon name="phone" />
+              </a>
+            )}
+            {contact.whatsapp && (
+              <a
+                href={`https://wa.me/${contact.whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="واتساب"
+              >
+                <Icon name="whatsapp" />
+              </a>
+            )}
+            {contact.mapUrl && (
+              <a
+                href={contact.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="الموقع على الخريطة"
+              >
+                <Icon name="pin" />
+              </a>
+            )}
+            <a
+              href="https://www.instagram.com/asilclub.official?bqrl=MXJiM2dnbThid25rOQ=="
+              target="_blank"
+              rel="noreferrer"
+              aria-label="إنستغرام"
+            >
+              <Icon name="instagram" />
+            </a>
+            <a
+              href="https://www.facebook.com/share/1HpZs8uZqM/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="فيسبوك"
+            >
+              <Icon name="facebook" />
+            </a>
+          </div>
         </nav>
 
         <button
@@ -91,9 +173,9 @@ export default function AudiencePage({ audience }) {
         </button>
       </header>
 
-      {/* ===== المحتوى الرئيسي ===== */}
+      {/* ===== Main content ===== */}
       <main id="main-content" tabIndex="-1">
-        {/* ===== المقدمة ===== */}
+        {/* ===== Hero ===== */}
         <section className="sec ap-hero" aria-labelledby="ap-title">
         <div className="ap-hero__glow" aria-hidden="true" />
         <div className="sec__inner ap-hero__inner">
@@ -128,7 +210,7 @@ export default function AudiencePage({ audience }) {
         </div>
       </section>
 
-      {/* ===== الإحصائيات (بنفس شكل إحصائيات الشاشة الرئيسية) ===== */}
+      {/* ===== Stats (matches home page stats layout) ===== */}
       <Stats
         id="ap-stats"
         items={data.stats}
@@ -136,7 +218,7 @@ export default function AudiencePage({ audience }) {
         theme={null}
       />
 
-      {/* ===== ماذا نقدم ===== */}
+      {/* ===== What we offer ===== */}
       <section id="what" className="sec ap-sec ap-sec--alt" aria-labelledby="what-title">
         <div className="sec__inner">
           <header className="sec__head">
@@ -161,7 +243,7 @@ export default function AudiencePage({ audience }) {
         </div>
       </section>
 
-      {/* ===== الدرب (لصقور أصيل فقط؛ محذوف من التميز الجامعي والقدوة) ===== */}
+      {/* ===== Journey (Falcons only; removed from University Excellence and Role Model) ===== */}
       {data.journey && (
       <section id="path" className="sec ap-sec" aria-labelledby="path-title">
         <div className="sec__inner">
@@ -185,7 +267,7 @@ export default function AudiencePage({ audience }) {
       </section>
       )}
 
-      {/* ===== الصور ===== */}
+      {/* ===== Gallery ===== */}
       <section id="gallery" className="sec ap-sec ap-sec--alt" aria-labelledby="gallery-title">
         <div className="sec__inner">
           <header className="sec__head">
@@ -197,7 +279,7 @@ export default function AudiencePage({ audience }) {
         </div>
       </section>
 
-      {/* ===== الزر الختامي ===== */}
+      {/* ===== Closing CTA ===== */}
       <section className="sec ap-sec ap-sec--alt ap-join" aria-label="التواصل">
         <div className="sec__inner ap-join__inner">
           <div className="detail__cta" data-reveal style={{ "--i": 2 }}>

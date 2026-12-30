@@ -1,4 +1,4 @@
-/* رأس حيّ: العنوان لا يختفي ككتلة، والحركة على الكلمات والخط والوصف */
+/* Animated header: title stays visible as a block; words, rule, and lead animate individually */
 .sec-head--alive[data-reveal],
 .sec-head--alive[data-reveal][data-in] {
   opacity: 1;
@@ -8,7 +8,7 @@
 
 .sec-head--alive .sec__title {
   text-wrap: balance;
-  /* يقتصر التفاعل على مساحة النص نفسها لا عرض الصفّ كاملاً */
+  /* Restrict hover interaction to the text bounds rather than the full row width */
   width: fit-content;
   max-width: 100%;
   transform-origin: 50% 60%;
@@ -38,7 +38,7 @@
   transform: scale(1.1);
   text-shadow: 0 8px 22px rgb(var(--gold-rgb) / 0.35);
 }
-/* الخط الذهبي يكبر مع العنوان */
+/* Golden rule scales together with the title */
 .sec-head--alive .sec-title__rule {
   transition: transform 0.38s var(--ease);
 }
@@ -57,7 +57,7 @@
   }
 }
 
-/* خط ذهبي يُرسم من اليمين، يتوسّطه معيّن */
+/* Golden rule draws in from the right with a centered diamond */
 .sec-title__rule {
   position: relative;
   display: block;

@@ -1,4 +1,4 @@
-/* ---------- قراءة CSV (يدعم الحقول المقتبسة والأسطر المتعددة) ---------- */
+/* ---------- CSV parser (supports quoted fields and multiline values) ---------- */
 export function parseCSV(input) {
   const text = input.replace(/^\uFEFF/, "");
   const rows = [];

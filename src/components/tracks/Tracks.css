@@ -1,6 +1,6 @@
 /* =====================================================
-   مسارات البرنامج (بديل «الأهداف العامة»): يستعمل أصناف Goals.css نفسها،
-   وهنا قائمة البنود داخل البطاقة فقط
+   Program Tracks (replaces "General Goals"): reuses Goals.css classes;
+   this file only styles the item list inside each card
    ===================================================== */
 .tracks__list {
   align-self: stretch;
@@ -29,7 +29,7 @@
   background: var(--gold);
 }
 
-/* الهاتف: بطاقتان جنباً إلى جنب كما في الأهداف سابقاً */
+/* Mobile: two cards side by side, matching the previous Goals layout */
 @media (max-width: 760px) {
   .tracks__list {
     gap: 3px;

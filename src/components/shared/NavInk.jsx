@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 
 /**
- * خط ذهبي واحد ينزلق بين روابط الناف (سطح المكتب).
- * يتبع القسم الحالي، وينتقل مؤقتاً إلى الرابط تحت المؤشر أو تركيز لوحة المفاتيح.
+ * Single golden underline that slides between desktop nav links.
+ * Tracks the active section and temporarily follows pointer hover or keyboard focus.
  */
 export default function NavInk({ activeId }) {
   const inkRef = useRef(null);
@@ -18,13 +18,13 @@ export default function NavInk({ activeId }) {
       const target =
         hovered || focused || links.find((l) => l.dataset.id === activeId);
 
-      // لا رابط للقسم الحالي (الافتتاحية / التواصل): يتلاشى الخط في مكانه
+      // No link for the active section (hero / contact): fade the underline out in place
       if (!target) {
         ink.classList.remove("is-visible");
         return;
       }
 
-      // عند الظهور من الاختفاء يوضع مباشرة دون انزلاق من موضع قديم
+      // When appearing from hidden, snap into place without sliding from the old position
       const appearing = !ink.classList.contains("is-visible");
       if (appearing) ink.style.transition = "none";
 
@@ -34,7 +34,7 @@ export default function NavInk({ activeId }) {
       }px)`;
 
       if (appearing) {
-        void ink.offsetWidth; // تثبيت الموضع قبل إعادة الحركة
+        void ink.offsetWidth; // Force reflow before re-enabling transition
         ink.style.transition = "";
         ink.classList.add("is-visible");
       }
@@ -63,7 +63,7 @@ export default function NavInk({ activeId }) {
     nav.addEventListener("focusin", onFocus);
     nav.addEventListener("focusout", onBlur);
 
-    // يعيد القياس عند تغيّر العرض أو اكتمال تحميل الخط
+    // Re-measure on viewport resize or after webfont loads
     const ro = new ResizeObserver(place);
     [nav, ...links].forEach((el) => ro.observe(el));
     place();

@@ -3,12 +3,12 @@ import groupPhoto from "../../assets/hero/group.webp";
 import { CountUp, STATS } from "../stats/Stats";
 import "./Hero.css";
 
-/* نصوص الشاشة الرئيسية: عدّلها من هنا */
+/* Hero copy: edit here */
 const TITLE = "نرسّخ هويتنا";
 const TITLE_ACCENT = "بالوحي";
 const SUBTITLE = "دروس شرعية وبرامج قرآنية";
 
-/* أيقونات الإحصاءات بترتيب STATS: طلاب، مواد ولقاءات، رحلات ونشاطات */
+/* Stat icons ordered to match STATS: students, courses & sessions, trips & activities */
 const STAT_ICONS = [
   "M2 8l10-4 10 4-10 4zM22 8v5M8 11v2a4 4 0 0 0 8 0v-2M4 21c1-4 4-4.500 8-4.500s7 .5 8 4.500",
   "M9 4H6v17h12V4h-3M9 3h6v3H9zM9 11h6M9 15h4",
@@ -18,7 +18,7 @@ const STAT_ICONS = [
 export default function Hero({ onPhoto, photoRef, intro = false }) {
   return (
     <section id="place" className="landing" aria-labelledby="place-title">
-      {/* طيور */}
+      {/* Birds */}
       <Birds paused={intro} />
       <div className="landing__copy">
         <svg className="landing__crest rise" style={{ "--i": 0 }} viewBox="0 0 420 44" aria-hidden="true">
@@ -57,7 +57,7 @@ export default function Hero({ onPhoto, photoRef, intro = false }) {
         ))}
       </ul>
 
-      {/* الوصل مع «من نحن»: قوسان ذهبيان فوق الخلفية نفسها، بلا أي تعبئة تفصل القسمين */}
+      {/* Transition to "About Us": dual golden arcs over the same background with no separating fill */}
       <div className="landing__base" aria-hidden="true">
         <svg className="landing__wave" viewBox="0 0 1600 220" preserveAspectRatio="none">
           <path d="M0 24C220 104 470 182 860 200C470 196 200 128 0 50Z" />

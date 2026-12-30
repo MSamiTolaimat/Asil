@@ -1,100 +1,100 @@
 /* =====================================================
-   رموز التصميم (Design Tokens) — نظام واحد بسمتين
-   تبديل السمة:  data-theme="base" | "youth" | "falcons"
+   Design Tokens — One system with two themes
+   Switch theme: data-theme="base" | "youth" | "falcons"
 
-   لوحة أصيل (من الشعار) — لا ألوان سوداء في الموقع:
-     تيل ملكي     #3e606c   اللون المرجعي (الشعار)
-     خلفية الموقع تدرج #3e606c ← #588ea2 لكل الصفحات والأقسام
-     البطاقات     #ffffff   سطح البطاقات، ونصوصها #588ea2 (--card-bg / --card-text)
-     ذهبي أصيل    #C4B06D   الأيقونات والأزرار والشجرة والعناصر البارزة
-     سكري فخم     #F4F1EA   النصوص والعناوين
-     برونزي       #8C7355   الظلال والتجسيم
+   Asil Palette (from logo) — no black colors on the site:
+     Royal Teal     #3e606c   Reference color (logo)
+     Site BG        #3e606c -> #588ea2 gradient across all pages and sections
+     Cards          #ffffff   Card surface, with #588ea2 text (--card-bg / --card-text)
+     Asil Gold      #C4B06D   Icons, buttons, tree, and highlights
+     Warm Cream     #F4F1EA   Body text and headings
+     Bronze         #8C7355   Shadows and depth
    ===================================================== */
 
 :root,
 [data-theme="base"] {
-  /* ---------- اللوحة الأساسية ---------- */
-  /* ملاحظة: الأسماء القديمة (--charcoal وإخوتها) بقيت كما هي كي لا ينكسر
-     أي مكوّن يستعملها، لكنها الآن تشير إلى لون البطاقات بدل الأسود */
+  /* ---------- Base Palette ---------- */
+  /* Note: Legacy names (--charcoal and siblings) are kept to avoid breaking
+     existing components, but now point to card color instead of black */
   --charcoal: #ffffff;
   --gold: #c4b06d;
   --bronze: #8c7355;
   --cream: #f4f1ea;
 
-  /* نفس الألوان كقنوات RGB لاستعمال الشفافية: rgb(var(--gold-rgb) / 0.3) */
+  /* Same colors as RGB channels for alpha transparency: rgb(var(--gold-rgb) / 0.3) */
   --charcoal-rgb: 255 255 255;
   --gold-rgb: 196 176 109;
   --bronze-rgb: 140 115 85;
   --cream-rgb: 244 241 234;
 
-  /* ---------- ألوان الموقع من الشعار ---------- */
-  --teal-deep: #3e606c; /* المرجعي */
-  --teal: #588ea2; /* البطاقات */
-  --bg-deep: #4b7788; /* خلفية الموقع كله */
+  /* ---------- Brand Colors (from logo) ---------- */
+  --teal-deep: #3e606c; /* Reference */
+  --teal: #588ea2; /* Cards */
+  --bg-deep: #4b7788; /* Site-wide background */
   --logo-gold: #c0ac6f;
   --teal-deep-rgb: 62 96 108;
   --teal-rgb: 88 142 162;
   --bg-deep-rgb: 75 119 136;
-  --shadow-rgb: 20 36 44; /* تيل شبه داكن للظلال بدل الأسود */
+  --shadow-rgb: 20 36 44; /* Deep teal for shadows instead of black */
 
-  /* خلفية شاشة الافتتاح: نفس لون الموقع */
+  /* Splash screen background: matches site gradient */
   --splash-bg: linear-gradient(90deg, #3e606c, #588ea2);
 
-  /* ---------- درجات مشتقة ---------- */
-  --gold-hi: #d8c88e; /* ذهبي أفتح: التمرير والتدرجات */
+  /* ---------- Derived Shades ---------- */
+  --gold-hi: #d8c88e; /* Lighter gold: hover states and gradients */
   --gold-hi-rgb: 216 200 142;
-  --gold-lo: #a29255; /* ذهبي أغمق: بداية التدرجات */
-  --charcoal-2: #ffffff; /* سطح البطاقات: أبيض */
+  --gold-lo: #a29255; /* Darker gold: gradient starts */
+  --charcoal-2: #ffffff; /* Card surface: white */
   --charcoal-3: #ffffff;
   --charcoal-3-rgb: 255 255 255;
 
-  /* ---------- البطاقات ---------- */
+  /* ---------- Cards ---------- */
   --card-bg: #ffffff;
   --card-text: #588ea2;
   --card-text-rgb: 88 142 162;
 
-  /* ---------- الأدوار ---------- */
-  /* تدرج الهوية (من ملف الشعار): غامق يساراً ← فاتح يميناً */
-  --page-gradient: linear-gradient(90deg, #3e606c, #588ea2) fixed;
-  --bg: var(--page-gradient); /* خلفية الصفحات */
-  --bg-2: var(--page-gradient); /* خلفية الأقسام: نفس تدرج الصفحة */
-  --surface: var(--card-bg); /* البطاقات: أبيض */
+  /* ---------- Semantic Roles ---------- */
+  /* Brand gradient (from logo): dark left -> light right */
+  --page-gradient: linear-gradient(90deg, #3e606c, #588ea2);
+  --bg: var(--page-gradient); /* Page background */
+  --bg-2: var(--page-gradient); /* Section background: matches page gradient */
+  --surface: var(--card-bg); /* Cards: white */
   --text: var(--cream);
   --text-dim: rgb(var(--cream-rgb) / 0.78);
 
   --accent: var(--gold);
   --accent-hi: var(--gold-hi);
-  --accent-text: var(--gold); /* التمييز حين يكون نصاً فوق الخلفية */
-  --accent-ink: #24404b; /* النص الداكن فوق الذهبي (الأزرار): تيل داكن لا أسود */
+  --accent-text: var(--gold); /* Accent used as text over background */
+  --accent-ink: #24404b; /* Dark text on gold (buttons): deep teal, not black */
 
-  --line: rgb(var(--cream-rgb) / 0.28); /* حدود وفواصل نحيلة */
+  --line: rgb(var(--cream-rgb) / 0.28); /* Hairline borders and dividers */
   --line-strong: rgb(var(--cream-rgb) / 0.55);
-  --shadow-3d: rgb(var(--bronze-rgb) / 0.65); /* ظل التجسيم المصمت */
+  --shadow-3d: rgb(var(--bronze-rgb) / 0.65); /* Solid 3D depth shadow */
   --header-bg: linear-gradient(90deg, rgb(62 96 108 / 0.9), rgb(88 142 162 / 0.9));
 
-  /* ---------- الأشكال ---------- */
+  /* ---------- Shapes ---------- */
   --radius-s: 4px;
   --radius-m: 6px;
   --radius-l: 10px;
 
-  /* ---------- الخطوط ---------- */
-  /* خطان فقط في الموقع كله:
-     ١) العناوين (والأرقام الكبيرة): El Messiri (من حزمة @fontsource في main.jsx)
-     ٢) النصوص — الفقرات والأزرار والروابط والتسميات وحقول الإدخال:
-        الجزيرة Al-Jazeera-Arabic (تعريفه في fonts.css، وملفاته في src/assets/fonts)
-     القاعدة العامة في آخر هذا الملف تضمن ذلك؛ وشاشة الابتداء شعار مرسوم (SVG) بلا خطوط. */
+  /* ---------- Typography ---------- */
+  /* Only two font families site-wide:
+     1) Headings (and large numbers): El Messiri (via @fontsource in main.jsx)
+     2) Body — paragraphs, buttons, links, labels, and inputs:
+        Al-Jazeera-Arabic (declared in fonts.css, files in src/assets/fonts)
+     The global rule at the bottom enforces this; the splash screen is pure SVG. */
   --font-display: "El Messiri", "Al-Jazeera-Arabic", serif;
   --font-body: "Al-Jazeera-Arabic", "El Messiri", sans-serif;
 
-  /* ---------- الحركة ---------- */
+  /* ---------- Motion ---------- */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --motion: 0.9s;
 
   font-variant-numeric: tabular-nums;
 }
 
-/* شباب أصيل: ناضج، هادئ، واثق — حواف حادة، حركة بطيئة
-   (الألوان نفسها؛ يختلف الشكل والحركة فقط) */
+/* Youth theme: mature, calm, confident — sharp edges, slow motion
+   (Same colors; only shape and motion differ) */
 [data-theme="youth"] {
   --bg-2: var(--page-gradient);
   --surface: var(--card-bg);
@@ -107,8 +107,8 @@
   --motion: 0.9s;
 }
 
-/* صقور أصيل: مرح، دافئ، مشجّع — زوايا مدوّرة، حركة نطّاطة
-   (الألوان نفسها؛ يختلف الشكل والحركة فقط) */
+/* Falcons theme: playful, warm, encouraging — rounded corners, springy motion
+   (Same colors; only shape and motion differ) */
 [data-theme="falcons"] {
   --bg-2: var(--page-gradient);
   --surface: var(--card-bg);
@@ -122,10 +122,10 @@
 }
 
 /* =====================================================
-   نطاق البطاقات: داخل أي بطاقة بيضاء تصير النصوص #588ea2
-   (نعيد تعريف متغيرات النص والخطوط فقط، فيتبعها كل ما بداخلها)
-   العناوين خارج البطاقات تبقى بيضاء/ذهبية كما هي.
-   :where() يُبقي التخصيص صفراً فلا يتغلب على أي قاعدة في المكونات.
+   Card Scope: inside any white card, text becomes #588ea2
+   (Overrides text and border tokens only so descendants inherit)
+   Headings outside cards remain white/gold.
+   :where() keeps specificity at zero so component rules win.
    ===================================================== */
 :where(
   .on-card,
@@ -153,18 +153,18 @@
   color: var(--card-text);
 }
 
-/* ---------- الخطوط الأساسية (قاعدة عامة) ----------
-   أي عنصر لا يحدد خطاً بنفسه يرثه من هنا:
-   العناوين ← El Messiri ، وكل ما عداها ← الجزيرة. */
+/* ---------- Base Typography (global rule) ----------
+   Any element without an explicit font inherits from here:
+   Headings -> El Messiri, everything else -> Al-Jazeera-Arabic. */
 html,
 body {
   font-family: var(--font-body);
-  /* المؤشر يبقى سهماً فوق النصوص بدل شكل I الافتراضي للمتصفح
-     (التحديد بالماوس ما زال يعمل). */
+  /* Keep arrow cursor over text instead of default I-beam
+     (mouse text selection still works). */
   cursor: default;
 }
 
-/* العناصر القابلة للنقر تبقى يد، وحقول الكتابة تبقى مؤشر نص */
+/* Interactive elements keep pointer cursor; text inputs keep text cursor */
 a[href],
 button:not(:disabled),
 summary,
@@ -196,7 +196,7 @@ select {
   font-family: inherit;
 }
 
-/* ---------- تحديد النص وشريط التمرير بهوية أصيل ---------- */
+/* ---------- Text selection & scrollbar in Asil identity ---------- */
 ::selection {
   background: rgb(var(--gold-rgb) / 0.85);
   color: var(--accent-ink);

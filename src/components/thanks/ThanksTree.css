@@ -1,11 +1,11 @@
-/* ================= لوحة أصيل — شجرة الشكر ================= */
+/* ================= Asil Board — Thanks Tree ================= */
 
-/* .sec.thanks أعلى تخصيصاً من .sec كي لا يتأثر بترتيب تحميل ملفات CSS */
+/* .sec.thanks has higher specificity than .sec so it isn't affected by CSS load order */
 .sec.thanks {
   background: var(--bg);
 }
 
-/* لون كل وسم: يُستعمل في الورقة والزر والبطاقة */
+/* Color per tag: used for the leaf, button, and card */
 .thanks [data-tag="service"] {
   --leaf-c: #d8c88e;
 }
@@ -25,7 +25,7 @@
   --leaf-c: #b9a27c;
 }
 
-/* رأس القسم في المنتصف */
+/* Centered section header */
 .sec.thanks .sec__head {
   max-width: 48rem;
   margin-inline: auto;
@@ -35,8 +35,8 @@
   margin-inline: auto;
 }
 
-/* الشاشات العريضة (RTL): البطاقة وتحتها شريط التحكم في اليمين، والشجرة في اليسار.
-   الجوال: الشجرة ثم البطاقة وشريطها. */
+/* Wide screens (RTL): card and controls on the right, tree on the left.
+   Mobile: tree first, then card and controls. */
 .thx-board {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -55,12 +55,12 @@
   grid-area: stage;
 }
 
-/* ---------- الشجرة ---------- */
+/* ---------- Tree ---------- */
 .thx-tree {
   position: relative;
   container-type: inline-size;
   width: min(100%, 620px);
-  margin-inline: auto; /* النسبة تُضبط من المكوّن حسب إطار الشجرة */
+  margin-inline: auto; /* Aspect ratio is set by the component based on the tree frame */
 }
 .thx-svg {
   position: absolute;
@@ -132,12 +132,12 @@
   fill: #c4b06d;
   opacity: 0.35;
 }
-/* أوراق الشجرة بلون الشجرة نفسه */
+/* Tree leaves use the tree's color */
 .thx-tree .thx-leaf {
   --leaf-c: #c4b06d;
 }
 
-/* الفروع تنمو (ترسم نفسها) من الجذع إلى الأطراف */
+/* Branches grow (draw themselves) from the trunk outward to the tips */
 .thx-branch {
   fill: none;
   stroke-linecap: round;
@@ -154,7 +154,7 @@
   }
 }
 
-/* ---------- الأوراق ---------- */
+/* ---------- Leaves ---------- */
 .thx-leaves {
   position: absolute;
   inset: 0;
@@ -194,13 +194,13 @@
 .thx-leaf:active {
   transform: scale(1.25);
 }
-/* منطقة لمس أوسع من الشكل المرئي (٤٤px تقريباً على الجوال) */
+/* Touch target larger than the visible shape (~44px on mobile) */
 .thx-leaf::before {
   content: "";
   position: absolute;
   inset: -12px;
 }
-/* تظهر الأوراق بعد نموّ الفروع (backwards كي لا تُثبَّت القيمة النهائية فتعطّل التفاعل) */
+/* Leaves appear after branches grow (backwards fill so final value isn't locked and interaction keeps working) */
 .thx-tree[data-grown] .thx-leaf {
   opacity: 1;
   animation: thxLeaf 0.8s var(--ease) calc(1.9s + var(--k, 0) * 0.07s) backwards;
@@ -216,7 +216,7 @@
   }
 }
 
-/* نسمة هواء هادئة تُحرّك الأوراق بعد نموّ الشجرة بتوقيتات متفاوتة كي تبدو طبيعية */
+/* Gentle breeze sways the leaves after the tree grows, staggered for a natural feel */
 .thx-tree[data-grown] .thx-leaves li {
   animation: thxBreeze 4.8s ease-in-out calc(2.7s + var(--breeze-d, 0s)) infinite;
 }
@@ -269,20 +269,20 @@
 .thx-leaf:hover:not(:disabled) svg {
   --s: 1.28;
 }
-/* توهج ذهبي عند وضع المؤشر على الورقة (وعند التركيز بلوحة المفاتيح) */
+/* Golden glow on leaf hover (and keyboard focus-visible) */
 .thx-leaf:hover:not(:disabled) svg,
 .thx-leaf:focus-visible svg {
   filter: drop-shadow(0 0 6px rgb(var(--gold-hi-rgb) / 0.95))
     drop-shadow(0 0 16px rgb(var(--gold-rgb) / 0.7));
 }
 
-/* الورقة المحددة */
+/* Selected leaf */
 .thx-leaf[data-active] svg {
   --s: 1.3;
   filter: drop-shadow(0 0 10px rgb(var(--gold-hi-rgb) / 0.7));
 }
 
-/* الأحدث: هالة نابضة */
+/* Latest: pulsing halo */
 .thx-leaf__halo {
   position: absolute;
   inset: -4px;
@@ -305,9 +305,9 @@
   text-align: center;
 }
 
-/* ---------- التصفية والبطاقة ---------- */
+/* ---------- Filter and Card ---------- */
 
-/* منطقة حيّة بحدّ أدنى للارتفاع كي لا تقفز الصفحة عند تبديل الرسالة */
+/* Live region with min-height so the page doesn't jump when switching messages */
 .thx-live {
   width: 100%;
   min-width: 0;
@@ -328,13 +328,13 @@
   background:
     linear-gradient(165deg, rgb(var(--gold-rgb) / 0.1), transparent 60%),
     var(--plate);
-  /* إطار داخلي ثانٍ كالقوس المزدوج في الهوية */
+  /* Inner second border echoing the brand's double-arch motif */
   box-shadow:
     inset 0 0 0 7px var(--plate),
     inset 0 0 0 8px rgb(var(--gold-rgb) / 0.22);
   animation: thxCard 0.6s var(--ease) backwards;
 }
-/* لمعة ذهبية عابرة ناعمة تمر على بطاقة الشكر كل بضع ثوانٍ */
+/* Soft golden sheen passing across the thanks card every few seconds */
 .thx-card::after {
   content: "";
   position: absolute;
@@ -397,7 +397,7 @@
   margin-top: 26px;
   padding-top: 18px;
 }
-/* خط ذهبي قصير يفصل النص عن صاحبه */
+/* Short gold line separating the quote from its author */
 .thx-card figcaption::before {
   content: "";
   position: absolute;
@@ -462,12 +462,12 @@
   justify-content: space-between;
   gap: 14px 18px;
 }
-/* زر أساسي مدمج في الشريط: ذهبي مصمت، يقف في نهاية السطر مقابل السهمين */
+/* Compact primary button in the bar: solid gold, aligned at the end opposite the arrows */
 .thx-add {
   display: inline-flex;
   align-items: center;
-  justify-content: center; /* الورقة والكتابة في منتصف الزر */
-  gap: 3px; /* الورقة لصيقة بالكلام */
+  justify-content: center; /* Leaf and label centered in the button */
+  gap: 3px; /* Leaf tucked closely next to the label */
   min-width: 8.6rem;
   padding: 8px 18px;
   line-height: 1.2;
@@ -498,20 +498,20 @@
   place-items: center;
   width: 26px;
   height: 26px;
-  margin-block: -3px; /* لا يطول الزر بسببها */
-  /* نفس لون ورق الشجرة */
+  margin-block: -3px; /* Prevents the leaf from increasing button height */
+  /* Same color as tree leaves */
   color: #c4b06d;
 }
 .thx-add__leaf svg {
   width: 100%;
   height: 100%;
   rotate: -20deg;
-  /* مظهر ورقة الشجرة: ذهبية بتوهّج، مع حدّ داكن يُبرزها فوق خلفية الزر الذهبية */
+  /* Tree leaf look: glowing gold with a dark outline to stand out on the gold button */
   filter: drop-shadow(0 0 0.8px #24404b) drop-shadow(0 0 0.8px #24404b)
     drop-shadow(0 0 4px rgb(var(--gold-hi-rgb) / 0.45));
 }
 
-/* عنوان «لوحة اصيل» في المنتصف فوق الخط، مثل «من نحن» */
+/* "Asil Board" heading centered above the line, matching "About Us" */
 .thx-head {
   margin-inline: auto;
   text-align: center;
@@ -551,7 +551,7 @@
   line-height: 1.9;
 }
 
-/* ---------- حالات خاصة ---------- */
+/* ---------- Special States ---------- */
 .thx-empty {
   margin: 0;
   padding: 36px 20px;
@@ -589,8 +589,8 @@
   opacity: 0.8;
 }
 
-/* ---------- نافذة «اكتب ورقتك» ---------- */
-/* ملاحظة: .sec يقصّ المحتوى (overflow: hidden) لكن النافذة fixed فلا تتأثر */
+/* ---------- "Write Your Leaf" Modal ---------- */
+/* Note: .sec clips content (overflow: hidden), but the modal is fixed so it is unaffected */
 .thx-modal {
   position: fixed;
   inset: 0;
@@ -708,7 +708,7 @@
 }
 .thx-field textarea {
   resize: none;
-  padding-bottom: 28px; /* مكان العدّاد */
+  padding-bottom: 28px; /* Space for character counter */
   line-height: 1.8;
 }
 .thx-field input:hover,
@@ -755,7 +755,7 @@
   opacity: 0.6;
   cursor: wait;
 }
-/* حقل الفخ: خارج الشاشة (لا display:none كي تملؤه الروبوتات) */
+/* Honeypot field: hidden off-screen (not display:none so bots fill it) */
 .thx-trap {
   position: absolute;
   inset-inline-start: -9999px;
@@ -795,7 +795,7 @@
   cursor: pointer;
 }
 
-/* ================= الجوال والأجهزة اللوحية ================= */
+/* ================= Mobile and Tablets ================= */
 @media (max-width: 920px) {
   .thx-board {
     grid-template-columns: 1fr;
@@ -809,7 +809,7 @@
   }
 }
 
-/* ================= تقليل الحركة ================= */
+/* ================= Reduced Motion ================= */
 @media (prefers-reduced-motion: reduce) {
   .thx-branch {
     stroke-dashoffset: 0;

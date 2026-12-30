@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-/** إظهار العناصر ذات [data-reveal] عند وصولها إلى الشاشة */
+/** Reveals elements with [data-reveal] as they enter the viewport */
 export default function useReveal(rootRef) {
   useEffect(() => {
     const els = rootRef.current?.querySelectorAll("[data-reveal]");

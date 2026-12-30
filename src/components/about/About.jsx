@@ -4,24 +4,24 @@ import { USE_SAMPLE_WHEN_EMPTY } from "../../config/config";
 import "./About.css";
 
 /**
- * من نحن: عنوان وتعريف في المنتصف، وتحتهما بطاقتا الرؤية والرسالة (جنباً إلى جنب)،
- * ثم معنى الاسم إن كُتب.
- * كل الرسومات مصمّمة خصيصاً لأصيل (خطية بتعبئة خفيفة) ولا تستعمل أي نجمة.
- * النصوص من ABOUT في audience-data.js (definition وvision وmission وnameMeaning).
- * أي نص فارغ تُخفى بطاقته أو سطره تلقائياً.
- * عند ترك الرؤية والرسالة فارغتين وUSE_SAMPLE_WHEN_EMPTY = true تظهر نصوص تجريبية للمعاينة.
+ * About Us: centered heading and definition, side-by-side Vision and Mission cards,
+ * and an optional name meaning below.
+ * All illustrations are custom line icons with subtle fill (no stars).
+ * Content comes from ABOUT in audience-data.js (definition, vision, mission, nameMeaning).
+ * Empty fields automatically hide their card or line.
+ * When vision and mission are empty and USE_SAMPLE_WHEN_EMPTY = true, sample preview text is shown.
  */
 
-/* نصوص تجريبية للمعاينة فقط (تختفي حين تكتب الرؤية والرسالة الحقيقية) */
+/* Sample preview text (hidden once real vision and mission text are provided) */
 const SAMPLE = {
   mission: "هنا تُكتب رسالة أصيل في جملة واضحة.",
   vision: "هنا تُكتب رؤية أصيل في جملة واحدة واضحة، تصف المكان الذي نطمح أن نكون عليه.",
 };
 
-/* ---------- الأيقونات (خطية دقيقة بتعبئة خفيفة، مرسومة على شبكة 24، بلا نجوم) ---------- */
+/* ---------- Icons (fine linework with light fill on a 24x24 grid, no stars) ---------- */
 const FILL = { fill: "currentColor", fillOpacity: 0.13 };
 
-/* شارة الرؤية: عدسة/بوصلة (حلقات ونبضات دقيقة تدور ببطء) وقمة جبل عليها علم في الوسط */
+/* Vision badge: slowly rotating lens/compass rings with a centered mountain peak and flag */
 function VisionBadge({ kind = "vision" }) {
   return (
     <span className="about-card__badge" aria-hidden="true">
@@ -45,7 +45,7 @@ function VisionBadge({ kind = "vision" }) {
       >
         {kind === "mission" ? (
           <>
-            {/* كتاب مفتوح: الرسالة */}
+            {/* Open book: mission */}
             <path d="M2.4 6.2c3.1-1.5 6.6-1.3 9.6 1 3-2.3 6.5-2.5 9.6-1v12.6c-3.1-1.5-6.6-1.3-9.6 1-3-2.3-6.5-2.5-9.6-1z" {...FILL} />
             <path d="M12 7.2V20" />
             <path d="M5 9.4c1.6-.3 3.2-.2 4.6.4M5 12.6c1.6-.3 3.2-.2 4.6.4M19 9.4c-1.6-.3-3.2-.2-4.6.4M19 12.6c-1.6-.3-3.2-.2-4.6.4" opacity=".55" />
@@ -64,7 +64,7 @@ function VisionBadge({ kind = "vision" }) {
   );
 }
 
-/* فاصل زخرفي: خط ذهبي يتوسطه معيّن */
+/* Decorative divider: gold line with a centered diamond */
 const Rule = ({ className = "" }) => <span className={`about__rule ${className}`} aria-hidden="true" />;
 
 export default function About() {
@@ -94,7 +94,7 @@ export default function About() {
           <div className="about__cards">
             {vision && (
               <article className="about-card about-card--vision" data-reveal style={{ "--i": 2 }}>
-                {/* علامة مائية كبيرة في الزاوية */}
+                {/* Large corner watermark */}
                 <svg className="about-card__mark" viewBox="-100 -100 200 200" aria-hidden="true">
                   <circle r="92" />
                   <circle r="70" strokeDasharray="1.5 7" />

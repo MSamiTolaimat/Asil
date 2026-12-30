@@ -8,7 +8,7 @@ import honoring from "../assets/gallery/honoring.webp";
 import meeting from "../assets/gallery/meeting.webp";
 import mosque from "../assets/gallery/mosque.webp";
 
-/** الصور المرفقة مع الموقع. الأولى هي الصورة الكبيرة. تُستبدل بجدول Google إن وُضع رابطه. */
+/** Bundled site photos. The first one is the featured large photo. Replaced by Google Sheet if configured. */
 export const LOCAL_PHOTOS = [
   { src: expo, title: "معرض High Tech", date: "نيسان 2026" },
   { src: mosque, title: "محاضرة في المسجد", date: "كانون الثاني 2026" },
@@ -19,7 +19,7 @@ export const LOCAL_PHOTOS = [
   { src: meeting, title: "لقاء طلاب أصيل", date: "نيسان 2026" },
 ];
 
-/** يقرأ الأعمدة: العنوان | التاريخ | الرابط | الوصف (اختياري). آخر صف مضاف يظهر أولاً (كبيراً). */
+/** Reads columns: العنوان | التاريخ | الرابط | الوصف (optional). The last added row appears first (featured). */
 export async function fetchPhotos(signal) {
   if (!GALLERY_CSV_URL) return LOCAL_PHOTOS;
   const res = await fetch(GALLERY_CSV_URL, { signal });
@@ -27,7 +27,7 @@ export async function fetchPhotos(signal) {
   const [head = [], ...rows] = parseCSV(await res.text());
   const col = (name) => head.findIndex((h) => h.trim() === name);
   const [t, d, u] = [col("العنوان"), col("التاريخ"), col("الرابط")];
-  const desc = col("الوصف"); // عمود اختياري
+  const desc = col("الوصف"); // optional column
   if (u < 0) return LOCAL_PHOTOS;
   const photos = rows
     .map((r) => ({

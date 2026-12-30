@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** إطار البداية: يطابق الصورة الكبيرة على المصغّرة (بقصّ مثل object-fit: cover) */
+/** Start frame: aligns the enlarged image with its thumbnail (matching object-fit: cover cropping) */
 function fromThumb(img, thumb) {
   const a = thumb?.getBoundingClientRect();
   const b = img.getBoundingClientRect();
@@ -23,7 +23,7 @@ const FULL = { transform: "none", clipPath: "inset(0px 0px round 16px)" };
 export default function Lightbox({ photos, index, onIndex, getThumb }) {
   const dialogRef = useRef(null);
   const imgRef = useRef(null);
-  const motion = useRef("zoom"); // zoom عند الفتح، ثم 1 أو -1 عند التنقل
+  const motion = useRef("zoom"); // "zoom" on open, then 1 or -1 when navigating
   const busy = useRef(false);
   const touchX = useRef(null);
   const [closing, setClosing] = useState(false);
@@ -76,7 +76,7 @@ export default function Lightbox({ photos, index, onIndex, getThumb }) {
     if (reduced()) return;
     const m = motion.current;
     const zoom = m === "zoom" && fromThumb(img, getThumb(index));
-    // RTL: التالي يدخل من اليسار
+    // RTL: next image slides in from the left
     const start = zoom || { opacity: 0, transform: `translateX(${m === "zoom" ? 0 : -48 * m}px)` };
     img.animate([start, zoom ? FULL : { opacity: 1, transform: "none" }], {
       duration: zoom ? 550 : 350,

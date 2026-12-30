@@ -1,4 +1,4 @@
-/* أيقونات خطّية بسيطة (24×24) */
+/* Simple linear icons (24x24) */
 export default function Icon({ name }) {
   const common = {
     viewBox: "0 0 24 24",

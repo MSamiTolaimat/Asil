@@ -1,9 +1,9 @@
-// حروف كلمة «أصيل» — مسارات قصّ تقسم المسار الكبير (ص + ي + ل) إلى حروفه
-// لتظهر حرفاً حرفاً في شاشة الافتتاح. مُولَّدة آلياً من شكل الكلمة في lockupPaths.js
-// (تقسيم Watershed ثم تبسيط)، والحروف الأربعة معاً تغطي الكلمة كاملة دون فقد أي جزء.
+// Letters of "Aseel" — clip paths splitting the combined path (ص + ي + ل) into individual letters
+// so they reveal letter by letter in the intro screen. Auto-generated from lockupPaths.js
+// (watershed segmentation + simplification); all four letters cover the full word with no missing parts.
 //
-// ترتيب مسارات LOCKUP.word:  0،1 = نقطتا «ي»  ·  2 = «ص ي ل» متصلة
-//                            3 = همزة «أ»  ·  4 = ألف «أ»
+// LOCKUP.word path indices:  0, 1 = dots of "ي"  ·  2 = joined "ص ي ل"
+//                            3 = hamza of "أ"    ·  4 = alef of "أ"
 export const WORD_PART = { dots: [0, 1], joined: 2, hamza: 3, alef: 4 };
 
 export const LETTER_CLIPS = {

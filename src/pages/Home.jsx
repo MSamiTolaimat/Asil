@@ -18,8 +18,8 @@ import groupPhoto from "../assets/hero/group.webp";
 import "./Home.css";
 
 /**
- * رسم طور القمر بـ SVG بدقة هندسية عالية
- * phase: 0 = هلال رشيق وواضح  |  0.5 = نصف قمر  |  1 = بدر مكتمل
+ * Renders the moon phase as a geometrically precise SVG
+ * phase: 0 = crisp crescent  |  0.5 = half moon  |  1 = full moon
  */
 function MoonPhase({ phase }) {
   const SIZE = 24;
@@ -29,7 +29,7 @@ function MoonPhase({ phase }) {
   const topY = cy - R;
   const botY = cy + R;
 
-  // بدر كامل
+  // Full moon
   if (phase >= 0.96) {
     return (
       <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true" className="moon-svg">
@@ -38,21 +38,21 @@ function MoonPhase({ phase }) {
     );
   }
 
-  // عرض الجزء المنير عند خط الاستواء (من 3.2px في أول هلال إلى 19px في البدر)
+  // Illuminated width at equator (from 3.2px crescent to 19px full moon)
   const w = 3.2 + (2 * R - 3.2) * phase;
 
   let terminator;
   if (w <= R) {
-    // هلال: الفاصل ينحني لليمين (sweep=0) بسمك وضوح الهلال
+    // Crescent: terminator curves right (sweep=0) for clear thickness
     const rx = Math.max(0.5, R - w);
     terminator = `A ${rx.toFixed(2)} ${R} 0 0 0 ${cx} ${topY}`;
   } else {
-    // قمر محدب (أحدب): الفاصل ينحني لليسار (sweep=1)
+    // Gibbous: terminator curves left (sweep=1)
     const rx = Math.max(0.5, w - R);
     terminator = `A ${rx.toFixed(2)} ${R} 0 0 1 ${cx} ${topY}`;
   }
 
-  // القوس الخارجي الأيمن (sweep=1) ثم فاصل الطور
+  // Right outer arc (sweep=1) then phase terminator
   const d = [
     `M ${cx} ${topY}`,
     `A ${R} ${R} 0 0 1 ${cx} ${botY}`,
@@ -68,8 +68,8 @@ function MoonPhase({ phase }) {
 }
 
 /**
- * الصفحة الرئيسية الواحدة: رحلة بالتمرير
- * التميز الجامعي ← من نحن ← مسارات البرنامج ← ماذا نقدم ← من أيام أصيل ← لوحة أصيل ← تواصل معنا
+ * Single home page: scrolling journey
+ * Hero -> About -> Program Tracks -> What We Offer -> Days of Asil -> Thanks Board -> Contact Us
  */
 
 const GROUP = [{ src: groupPhoto, title: "طلاب أصيل", date: "" }];
@@ -91,8 +91,8 @@ function prefersReducedMotion() {
   );
 }
 
-/** أي قسم يعبر منتصف الشاشة الآن + تقدّم التمرير (يُخزَّن في --journey) */
-function useJourney(homeRef) {
+/** Tracks which section is currently crossing the middle of the viewport */
+function useJourney() {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -114,33 +114,13 @@ function useJourney(homeRef) {
     return () => io.disconnect();
   }, []);
 
-  useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-        homeRef.current?.style.setProperty("--journey", p.toFixed(4));
-      });
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, [homeRef]);
-
   return active;
 }
 
 /**
- * forms: روابط نماذج Google Form
- *   forms.thanks → كتابة رسالة شكر على لوحة أصيل
- * (لا تسجيل عبر الموقع: التواصل من قسم «تواصل معنا»)
+ * forms: Google Form links
+ *   forms.thanks -> submit a thank-you note on the Asil board
+ * (No on-site registration: visitors reach out via the "Contact Us" section)
  */
 export default function Home({ introActive = false, forms = { thanks: "#" } }) {
   const homeRef = useRef(null);
@@ -148,10 +128,10 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
   const [groupOpen, setGroupOpen] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const contact = getContactInfo();
-  const active = useJourney(homeRef);
+  const active = useJourney();
   useReveal(homeRef);
 
-  // ارتفاع الترويسة الفعلي، كي يملأ كل قسم ما تبقّى من الشاشة تماماً
+  // Actual header height so each section fills the remaining viewport exactly
   useEffect(() => {
     const bar = homeRef.current?.querySelector(".topbar");
     if (!bar || !("ResizeObserver" in window)) return;
@@ -186,7 +166,7 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
       }
     };
 
-    // التمرير للقسم المشترك في الرابط عند أول تحميل
+    // Scroll to the linked hash section on initial load
     if (window.location.hash) {
       setTimeout(handleHash, 100);
     }
@@ -198,7 +178,7 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
   const scrollTo = (id) => (e) => {
     e?.preventDefault();
     setMenuOpen(false);
-    // تحديث الرابط في المتصفح ليتمكن الزائر من مشاركة قسم محدد
+    // Update browser URL so visitors can share a specific section
     if (window.history.pushState) {
       window.history.pushState(null, "", `#${id}`);
     } else {
@@ -209,6 +189,21 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
     });
   };
 
+  // Lock page scroll and close drawer on Esc when mobile menu is open
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    const onKey = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
   return (
     <div
       className={`home${introActive ? " home--intro" : ""}`}
@@ -218,7 +213,7 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
       data-theme={SECTIONS[active].theme}
     >
 
-      {/* ===== الترويسة (تتلوّن بحسب القسم الحالي) ===== */}
+      {/* ===== Header (adapts to current section) ===== */}
       <header className="topbar">
         <a
           className="topbar__brand"
@@ -229,12 +224,21 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
           <Wordmark />
         </a>
 
+        <div
+          className={`topbar__backdrop${menuOpen ? " is-open" : ""}`}
+          onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
+        />
+
         <nav
           id="main-nav"
           className={`topbar__nav${menuOpen ? " is-open" : ""}`}
           aria-label="التنقل الرئيسي"
         >
-          {NAV_ITEMS.map((n) => (
+          <div className="drawer__head" aria-hidden="true">
+            <Wordmark />
+          </div>
+          {NAV_ITEMS.map((n, idx) => (
             <a
               key={n.id}
               href={`#${n.id}`}
@@ -242,6 +246,7 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
               className="topbar__link"
               data-id={n.id}
               data-current={SECTIONS[active].id === n.id || undefined}
+              style={{ "--d": idx }}
             >
               {n.label}
             </a>
@@ -250,9 +255,56 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
             href={`#${NAV_CTA.id}`}
             onClick={scrollTo(NAV_CTA.id)}
             className="topbar__cta"
+            style={{ "--d": NAV_ITEMS.length }}
           >
             {NAV_CTA.label}
           </a>
+          <div className="drawer__socials" aria-label="روابط سريعة">
+            {contact.phone && (
+              <a
+                href={`tel:${contact.phone.replace(/\s/g, "")}`}
+                aria-label="اتصل معنا"
+              >
+                <Icon name="phone" />
+              </a>
+            )}
+            {contact.whatsapp && (
+              <a
+                href={`https://wa.me/${contact.whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="واتساب"
+              >
+                <Icon name="whatsapp" />
+              </a>
+            )}
+            {contact.mapUrl && (
+              <a
+                href={contact.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="الموقع على الخريطة"
+              >
+                <Icon name="pin" />
+              </a>
+            )}
+            <a
+              href="https://www.instagram.com/asilclub.official?bqrl=MXJiM2dnbThid25rOQ=="
+              target="_blank"
+              rel="noreferrer"
+              aria-label="إنستغرام"
+            >
+              <Icon name="instagram" />
+            </a>
+            <a
+              href="https://www.facebook.com/share/1HpZs8uZqM/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="فيسبوك"
+            >
+              <Icon name="facebook" />
+            </a>
+          </div>
           <NavInk activeId={SECTIONS[active].id} />
         </nav>
 
@@ -268,13 +320,13 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
         </button>
       </header>
 
-      {/* ===== شريط الرحلة الجانبي ===== */}
+      {/* ===== Side journey rail ===== */}
       <nav className="rail" aria-label="محطات الصفحة">
         <ol className="rail__list">
           {SECTIONS.map((s, i) => {
             /*
-             * phase: 0 (هلال رشيق واضح) → 1 (بدر مكتمل)
-             * lit: 1 = منير (مرّ عليه أو نشط) | 0 = خامد
+             * phase: 0 (crisp crescent) -> 1 (full moon)
+             * lit: 1 = lit (visited or active) | 0 = dim
              */
             const phase = i / (SECTIONS.length - 1);
             const lit   = i <= active ? "1" : "0";
@@ -304,31 +356,31 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
         </ol>
       </nav>
 
-      {/* ===== المحتوى الرئيسي ===== */}
+      {/* ===== Main content ===== */}
       <main id="main-content" tabIndex="-1">
-        {/* ===== ١) الشاشة الرئيسية ===== */}
+        {/* ===== 1) Hero section ===== */}
         <Hero
           onPhoto={() => setGroupOpen(0)}
           photoRef={groupRef}
           intro={introActive}
         />
 
-        {/* ===== ٢) من نحن — التعريف وبطاقتا الرؤية والقيم ===== */}
+        {/* ===== 2) About — intro with vision and values cards ===== */}
         <About />
 
-        {/* مسارات البرنامج (التميز الجامعي) — بدل الأهداف العامة */}
+        {/* Program tracks (University Excellence) — replaces general goals */}
         <Tracks />
 
-        {/* ===== ٣) ماذا نقدم — ميزات المنحة ===== */}
+        {/* ===== 3) What we offer — scholarship benefits ===== */}
         <Offer />
 
-        {/* من أيام أصيل — صور النشاطات */}
+        {/* Days of Asil — activity photos */}
         <Gallery />
 
-        {/* ===== ٤) لوحة أصيل — شجرة الشكر، تقرأ من Google Sheet ===== */}
+        {/* ===== 4) Asil Board — thanks tree loaded from Google Sheet ===== */}
         <ThanksTree formUrl={forms.thanks} />
 
-        {/* ===== ٦) تواصل معنا — نموذج + معلومات الاتصال والدوام والموقع ===== */}
+        {/* ===== 6) Contact Us — form + phone, hours, and location ===== */}
         <Contact />
       </main>
 
@@ -400,83 +452,79 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
             </div>
           </nav>
 
-          <div className="site-foot__social">
-            {/* مجموعة التواصل المباشر: اتصال ← بريد ← واتساب */}
-            <div className="site-foot__group">
-              <h2>تواصل معنا</h2>
-              <div className="site-foot__socials" aria-label="وسائل الاتصال">
-                {contact.phone && (
-                  <a
-                    href={`tel:${contact.phone.replace(/\s/g, "")}`}
-                    className="site-foot__social-link"
-                    aria-label="اتصل معنا"
-                  >
-                    <Icon name="phone" />
-                    <span>اتصل معنا</span>
-                  </a>
-                )}
-                {contact.email && (
-                  <a
-                    href={`mailto:${contact.email}`}
-                    className="site-foot__social-link"
-                    aria-label="البريد الإلكتروني"
-                  >
-                    <Icon name="mail" />
-                    <span>البريد</span>
-                  </a>
-                )}
-                {contact.whatsapp && (
-                  <a
-                    href={`https://wa.me/${contact.whatsapp}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="site-foot__social-link"
-                    aria-label="واتساب"
-                  >
-                    <Icon name="whatsapp" />
-                    <span>واتساب</span>
-                  </a>
-                )}
-                {contact.mapUrl && (
-                  <a
-                    href={contact.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="site-foot__social-link"
-                    aria-label="الموقع على الخريطة"
-                  >
-                    <Icon name="pin" />
-                    <span>الموقع</span>
-                  </a>
-                )}
-              </div>
+          <div className="site-foot__social site-foot__contact">
+            <h2>تواصل معنا</h2>
+            <div className="site-foot__socials" aria-label="وسائل الاتصال">
+              {contact.phone && (
+                <a
+                  href={`tel:${contact.phone.replace(/\s/g, "")}`}
+                  className="site-foot__social-link"
+                  aria-label="اتصل معنا"
+                >
+                  <Icon name="phone" />
+                  <span>اتصل معنا</span>
+                </a>
+              )}
+              {contact.email && (
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="site-foot__social-link"
+                  aria-label="البريد الإلكتروني"
+                >
+                  <Icon name="mail" />
+                  <span>البريد</span>
+                </a>
+              )}
+              {contact.whatsapp && (
+                <a
+                  href={`https://wa.me/${contact.whatsapp}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="site-foot__social-link"
+                  aria-label="واتساب"
+                >
+                  <Icon name="whatsapp" />
+                  <span>واتساب</span>
+                </a>
+              )}
+              {contact.mapUrl && (
+                <a
+                  href={contact.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="site-foot__social-link"
+                  aria-label="الموقع على الخريطة"
+                >
+                  <Icon name="pin" />
+                  <span>الموقع</span>
+                </a>
+              )}
             </div>
+          </div>
 
-            {/* مجموعة وسائل التواصل الاجتماعي */}
-            <div className="site-foot__group">
-              <h2>تابعنا</h2>
-              <div className="site-foot__socials" aria-label="حسابات التواصل الاجتماعي">
-                {[
-                  [
-                    "instagram",
-                    "إنستغرام",
-                    "https://www.instagram.com/asilclub.official?bqrl=MXJiM2dnbThid25rOQ==",
-                  ],
-                  ["facebook", "فيسبوك", "https://www.facebook.com/share/1HpZs8uZqM/"],
-                ].map(([icon, label, href]) => (
-                  <a
-                    key={icon}
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="site-foot__social-link"
-                    aria-label={label}
-                  >
-                    <Icon name={icon} />
-                    <span>{label}</span>
-                  </a>
-                ))}
-              </div>
+          <div className="site-foot__social site-foot__follow">
+            <h2>تابعنا</h2>
+            <div className="site-foot__socials" aria-label="حسابات التواصل الاجتماعي">
+              {[
+                [
+                  "instagram",
+                  "إنستغرام",
+                  "https://www.instagram.com/asilclub.official?bqrl=MXJiM2dnbThid25rOQ==",
+                ],
+                ["facebook", "فيسبوك", "https://www.facebook.com/share/1HpZs8uZqM/"],
+              ].map(([icon, label, href]) => (
+                <a
+                  key={icon}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="site-foot__social-link"
+                  aria-label={label}
+                >
+                  <Icon name={icon} />
+                  <span>{label}</span>
+                </a>
+              ))}
             </div>
           </div>
         </div>

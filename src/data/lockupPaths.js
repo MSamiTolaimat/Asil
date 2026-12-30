@@ -1,4 +1,4 @@
-// شعار «أصيل | مركز أصيل — معاً نتميّز» (مولَّد من ملف SVG الأصلي) — لا تعدّله يدوياً
+// "Aseel | Aseel Center — Together We Excel" lockup (generated from the original SVG) — do not edit manually
 export const LOCKUP = {
  "viewBox": "379 329 842 332",
  "slideX": -318,

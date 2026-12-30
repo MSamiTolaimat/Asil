@@ -1,6 +1,6 @@
 /* =====================================================
-   الإحصائيات — شريط تحت الشاشة الرئيسية
-   ثلاث خلايا بحدود برونزية نحيلة وأرقام ذهبية بخط العناوين
+   Stats — Strip below the hero section
+   Three cells with thin bronze borders and gold display numbers
    ===================================================== */
 .stats {
   position: relative;
@@ -16,7 +16,7 @@
 .stats__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  /* بعرض بطاقات «من نحن» تحته (١٠٤٠px) */
+  /* Matches the width of the "About Us" cards below (1040px) */
   width: min(100%, 1040px);
   margin: 0 auto;
   padding: 0;
@@ -30,7 +30,7 @@
       transparent 75%
     ),
     linear-gradient(to bottom, var(--charcoal-3), var(--charcoal));
-  /* بلا overflow:hidden كي لا تُقصّ الخلية عند تكبيرها بالمؤشر */
+  /* No overflow:hidden so cells are not clipped when scaled on hover */
 }
 
 .stats__item {
@@ -43,7 +43,7 @@
   text-align: center;
   border: 1px solid transparent;
   border-radius: 16px;
-  /* نفس حركة بطاقات «الأهداف العامة»: الظهور يحتفظ بتأخره، والتكبير فوري */
+  /* Same motion as "General Goals" cards: reveal keeps its delay, scale is immediate */
   transition-property:
     opacity, transform, scale, translate, border-color, box-shadow, background-color;
   transition-duration: 0.9s, var(--motion), 0.18s, 0.18s, 0.25s, 0.3s, 0.3s;
@@ -68,7 +68,7 @@
     inset 0 0 28px rgb(var(--gold-rgb) / 0.1),
     0 22px 34px rgb(var(--shadow-rgb) / 0.45);
 }
-/* فاصل عمودي رفيع بين الخلايا */
+/* Thin vertical divider between cells */
 .stats__item + .stats__item::before {
   content: "";
   position: absolute;
@@ -86,7 +86,7 @@
   box-shadow: 0 0 10px rgb(var(--gold-rgb) / 0.35);
   transition: opacity 0.25s ease;
 }
-/* الفاصل يخفت لحظة المرور كي لا يبدو أكبر أو يتداخل مع حدّ الخلية */
+/* Fade divider on hover so it doesn't look larger or overlap the cell border */
 .stats__item:hover::before,
 .stats__item:focus-within::before,
 .stats__item:hover + .stats__item::before,
@@ -111,15 +111,15 @@
 .stats__suffix {
   font-size: 0.6em;
 }
-/* توهج الرقم عند مرور المؤشر على خليته (أو التركيز عليها بلوحة المفاتيح) */
-/* توهج الرقم مع حركة عند مرور المؤشر على خليته (أو التركيز عليها بلوحة المفاتيح) */
+/* Glow the number on cell hover (or keyboard focus-within) */
+/* Glow and animate the number on cell hover (or keyboard focus-within) */
 .stats__item:hover .stats__value,
 .stats__item:focus-within .stats__value {
   text-shadow:
     0 0 12px rgb(var(--gold-rgb) / 0.85),
     0 0 32px rgb(var(--gold-rgb) / 0.55);
 }
-/* الرقم والنص يكبّرون معاً (بدل تكبير الخلية كلها) */
+/* Number and text scale together (instead of scaling the whole cell) */
 .stats__label,
 .stats__note {
   transform-origin: 50% 60%;
@@ -152,8 +152,8 @@
   line-height: 1.6;
 }
 
-/* ---------- الهاتف: نفس شكل الموقع (إطار واحد بثلاث خانات وفواصل وعدّاد وتكبير عند اللمس) ----------
-   لا تغيير في البنية ولا الميزات؛ فقط تصغير المقاسات كي تتسع الخانات الثلاث على عرض الهاتف. */
+/* ---------- Mobile: same layout as desktop (single frame with three cells, dividers, counter, and touch scaling) ----------
+   No structural or feature changes; only reduced sizes so all three cells fit on mobile screens. */
 @media (max-width: 720px) {
   .stats {
     padding-inline: 16px;
@@ -194,8 +194,8 @@
 }
 
 /* =====================================================
-   الموقع والهاتف: الإحصاءات كتلة واحدة عند مرور المؤشر
-   لا إطار ولا توهج ولا ظل للخلية؛ التكبير على الأرقام والكلام فقط
+   Desktop and mobile: stats as a single block on hover
+   No border, glow, or shadow on individual cells; scaling applies to numbers and text only
    ===================================================== */
 @media all {
   .stats__item:hover,

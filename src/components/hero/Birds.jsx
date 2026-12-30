@@ -1,13 +1,13 @@
 import { useEffect, useRef } from "react";
 
 /* =====================================================
-   سرب الطيور في الشاشة الرئيسية
-   أجنحة بمفصلين (الطرف يتأخر عن الكتف فتبدو الرفرفة طبيعية)،
-   رفرفة يتخللها انزلاق، ميلان مع اتجاه المسار، وعمق بالحجم والشفافية،
-   وتفرّق خفيف حين يقترب منها المؤشر.
+   Bird flock on the hero screen
+   Two-jointed wings (tip lags behind shoulder for natural flapping),
+   alternating flaps and glides, banking along the flight path,
+   depth via size and opacity, and gentle scattering near the pointer.
    ===================================================== */
 
-/* dx,dy موضع الطائر في التشكيل بالبكسل — hz سرعة الرفرفة — depth قربه من الناظر */
+/* dx, dy: offset in formation (px) — hz: flap frequency — depth: proximity to viewer */
 const FLOCK = [
   { dx: 0, dy: 0, size: 56, hz: 1.7, depth: 1 },
   { dx: -58, dy: 30, size: 43, hz: 1.95, depth: 0.9 },
@@ -18,20 +18,20 @@ const FLOCK = [
   { dx: -215, dy: -20, size: 21, hz: 2.7, depth: 0.45 },
 ];
 
-/* مسارات تتناوب: البداية والنهاية والانحناء كنسب من ارتفاع الشاشة */
+/* Alternating flight paths: start, end, and curve as fractions of viewport height */
 const PATHS = [
   { from: 0.38, to: 0.06, bend: 0.06 },
   { from: 0.2, to: 0.12, bend: -0.06 },
   { from: 0.42, to: 0.16, bend: 0.08 },
 ];
-const FLY = 13; // ثواني العبور
-const REST = 3; // استراحة قبل العبور التالي
+const FLY = 13; // Crossing duration (seconds)
+const REST = 3; // Pause before the next crossing
 const DELAY = 0.3;
 
-/* يرسم طائراً داخل viewBox عرضه 64 وكتفاه عند المركز. beat طور الرفرفة، power قوتها (0 = انزلاق) */
+/* Draws a bird inside a 64-wide viewBox with shoulders at center. beat: flap phase, power: amplitude (0 = glide) */
 function wings(beat, power) {
-  const a1 = 0.16 + Math.sin(beat) * 0.62 * power; // زاوية العَضُد
-  const a2 = a1 - 0.28 + Math.sin(beat - 1.1) * 0.6 * power; // طرف الجناح يتأخر
+  const a1 = 0.16 + Math.sin(beat) * 0.62 * power; // Upper wing angle
+  const a2 = a1 - 0.28 + Math.sin(beat - 1.1) * 0.6 * power; // Wingtip lags behind
   const f = (n) => n.toFixed(1);
   return [-1, 1]
     .map((s) => {
@@ -72,7 +72,7 @@ export default function Birds({ paused = false }) {
       nodes[i].style.transform = `translate3d(${x - b.size / 2}px,${y - b.size * 0.375}px,0) rotate(${tilt}deg) scale(${scale})`;
     };
 
-    /* تقليل الحركة: سرب ساكن أعلى اليسار */
+    /* Reduced motion: static flock in the upper left */
     const drawStill = () => {
       const k = Math.min(1, Math.max(0.6, w / 1000));
       FLOCK.forEach((b, i) => {
@@ -88,7 +88,7 @@ export default function Birds({ paused = false }) {
       if (pausedRef.current) return;
       time += dt;
 
-      const k = Math.min(1, Math.max(0.6, w / 1000)); // تصغير السرب على الهاتف
+      const k = Math.min(1, Math.max(0.6, w / 1000)); // Scale flock down on mobile
       const t = Math.max(0, time - DELAY);
       const path = PATHS[Math.floor(t / (FLY + REST)) % PATHS.length];
       const local = t % (FLY + REST);
@@ -104,14 +104,14 @@ export default function Birds({ paused = false }) {
         const q = Math.min(1, Math.max(0, x0 / span));
         const slope = (at(Math.min(1, q + 0.01)) - at(Math.max(0, q - 0.01))) / (span * 0.02);
 
-        /* رفرفة ثم انزلاق: قوة تتغير ببطء، ولكل طائر توقيته */
+        /* Flap then glide: power varies slowly with per-bird timing */
         const power = Math.min(1, Math.max(0.08, 0.6 + Math.sin(time * 1.1 + i * 1.9)));
         phase[i] += dt * Math.PI * 2 * b.hz * (0.35 + 0.65 * power);
         wingEls[i].setAttribute("d", wings(phase[i], power));
 
         const y0 = at(q) + b.dy * k + Math.sin(time * 1.3 + i) * 6 + Math.sin(phase[i]) * 2.5 * power;
 
-        /* الابتعاد عن المؤشر والعودة بهدوء */
+        /* Scatter gently away from pointer and ease back */
         const ax = x0 + push[i].x - pointer.x;
         const ay = y0 + push[i].y - pointer.y;
         const dist = Math.hypot(ax, ay) || 1;
@@ -148,7 +148,7 @@ export default function Birds({ paused = false }) {
       if (still.matches) drawStill();
     });
     ro.observe(sky);
-    /* لا حساب للحركة حين تكون الشاشة الرئيسية خارج العرض */
+    /* Pause animation math when the hero section is out of view */
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       run();

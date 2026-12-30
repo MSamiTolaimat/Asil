@@ -1,6 +1,6 @@
 /* =====================================================
-   ما أهدافنا — السمة المشتركة (base)
-   عنوان في المنتصف ← ثلاث بطاقات بإطار ذهبي نحيل وتوهج خفيف
+   Our Goals — Shared Theme (base)
+   Centered heading -> three cards with thin gold border and subtle glow
    ===================================================== */
 .sec.goals {
   background: var(--bg);
@@ -19,7 +19,7 @@
   max-width: 40rem;
 }
 
-/* ثلاث بطاقات متساوية الارتفاع */
+/* Three equal-height cards */
 .goals__goals {
   --gap: clamp(14px, 2.4vw, 28px);
   display: grid;
@@ -31,7 +31,7 @@
   list-style: none;
 }
 
-/* البطاقة: سطح داكن بحدّ ذهبي نحيل وتوهج خارجي ناعم */
+/* Card: dark surface with thin gold border and soft outer glow */
 .goals__goal {
   position: relative;
   display: flex;
@@ -57,10 +57,10 @@
     0 18px 30px rgb(var(--shadow-rgb) / 0.4);
 }
 
-/* سبب التأخر السابق: قاعدة الظهور العامة [data-reveal] تضيف transition-delay بقدر i × 0.12s
-   فكانت تُؤخّر التكبير عند المرور. هنا نفصل الظهور عن المرور:
-   - الظهور (opacity/transform) يحتفظ بتأخّره المتدرّج،
-   - التكبير يستعمل scale/translate بتأخير صفر فيبدأ لحظة وضع المؤشر. */
+/* Cause of previous delay: the global [data-reveal] rule adds transition-delay of i * 0.12s,
+   which delayed hover scaling. Here we separate reveal from hover:
+   - Reveal (opacity/transform) keeps its staggered delay,
+   - Hover uses scale/translate with zero delay so it starts immediately on hover. */
 .goals__goal[data-reveal] {
   transition-property:
     opacity, transform, scale, translate, border-color, box-shadow;
@@ -82,7 +82,7 @@
     0 22px 34px rgb(var(--shadow-rgb) / 0.45);
 }
 
-/* الأيقونة: خطية ذهبية كبيرة بلا إطار */
+/* Icon: large frameless golden line icon */
 .goals__icon {
   flex: none;
   display: grid;
@@ -102,7 +102,7 @@
   stroke-width: 1.2;
 }
 
-/* العنوان: سكري بوضوح عالٍ */
+/* Title: high-contrast off-white */
 .goals__label {
   margin: 0;
   color: var(--text);
@@ -112,7 +112,7 @@
   line-height: 1.5;
 }
 
-/* فاصل زخرفي: خط ذهبي رفيع يتوسطه معيّن صغير */
+/* Decorative divider: thin gold line with a small diamond in the center */
 .goals__orn {
   position: relative;
   display: block;
@@ -164,7 +164,7 @@
   }
 }
 
-/* الهاتف: بطاقة أفقية مدمجة (الأيقونة بجانب النص) بدل بطاقة طويلة */
+/* Mobile: compact horizontal card (icon beside text) instead of a tall card */
 @media (max-width: 640px) {
   .goals__head {
     margin-bottom: 24px;
@@ -217,7 +217,7 @@
     font-size: 0.9rem;
     line-height: 1.75;
   }
-  /* لا تكبير عند اللمس على الجوال (يبقى توهج الحدّ) */
+  /* No hover/touch scaling on mobile (border glow remains) */
   .goals__goal:hover,
   .goals__goal:focus-within {
     scale: none;
@@ -235,7 +235,7 @@
   }
 }
 
-/* العنوان المختصر يظهر في الموقع والهاتف معاً (الكامل يبقى في البيانات) */
+/* Short title shown on both desktop and mobile (full title remains in data) */
 .goals__label-full {
   display: none;
 }

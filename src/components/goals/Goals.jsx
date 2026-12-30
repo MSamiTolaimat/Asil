@@ -4,25 +4,25 @@ import { GOALS } from "../../data/audience-data";
 import "./Goals.css";
 
 /**
- * الأهداف العامة: عنوان وجملة تمهيد في المنتصف، ثم بطاقات الأهداف (ستة، بصفين).
- * كل بطاقة: أيقونة ذهبية، عنوان، فاصل زخرفي، ثم وصف.
- * النصوص من GOALS في audience-data.js (label عنوان الهدف، text وصفه).
+ * General goals: centered heading and lead sentence, followed by goal cards (six, in two rows).
+ * Each card: gold icon, title, decorative divider, and description.
+ * Text comes from GOALS in audience-data.js (label: goal title, text: description).
  */
 
 /**
- * أيقونات الأهداف بترتيب البطاقات: بوصلة، نخلة، عقل (رأس وتروس).
- * الأولى والثانية من مجموعة Lucide، والثالثة مرسومة خصيصاً على الطراز نفسه.
- * تُستعمل بحسب اسم أيقونة الهدف (icon)، وغير ذلك تُستعمل أيقونة Icon العادية.
+ * Goal icons in card order: compass, palm, mind (head and gears).
+ * The first two are from Lucide; the third is custom-drawn in the same style.
+ * Used according to the goal's icon name (icon); otherwise falls back to standard Icon.
  */
 const GOAL_ART = {
-  // بوصلة: فهم الواقع والانتماء
+  // Compass: understanding reality and belonging
   compass: (
   <g key="compass">
     <circle cx="12" cy="12" r="10" />
     <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" fill="currentColor" fillOpacity="0.15" />
   </g>
   ),
-  // نخلة (غير مستعملة حالياً)
+  // Palm (currently unused)
   palm: (
   <g key="palm">
     <path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4" />
@@ -31,7 +31,7 @@ const GOAL_ART = {
     <path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14" />
   </g>
   ),
-  // عقل: تقويم السلوك وتوازن الشخصية
+  // Mind: refining behavior and personality balance
   mind: (
   <g key="mind">
     <path d="M12 2.5C8.2 2.4 5.2 4.6 4.4 8C4.2 9.6 4.2 10.6 4.3 11.4L1.9 14L3.1 14.6L3.3 16.3L4.4 17.2L4.5 19Q8.6 20.2 11 18.2L11.6 16.6 M8.4 19.7L8.7 21.7 M14 21.7L14.2 16.6Q14.4 14.8 15.6 14" />
@@ -41,50 +41,50 @@ const GOAL_ART = {
     <path d="M20.4 12.2Q20.7 13.5 22 13.8Q20.7 14.1 20.4 15.4Q20.1 14.1 18.8 13.8Q20.1 13.5 20.4 12.2Z" fill="currentColor" fillOpacity="0.25" />
   </g>
   ),
-  // القيادة والتفكير وسوق العمل: مصباح (التفكير والإبداع) + علم على القمة (القيادة) + حقيبة عمل (سوق العمل)
+  // Leadership, thinking, and job market: lightbulb (thinking & creativity) + flag on peak (leadership) + briefcase (job market)
   leadwork: (
   <g key="leadwork">
-    {/* مصباح الفكرة */}
+    {/* Idea lightbulb */}
     <path d="M5.1 10.2A4.6 4.6 0 1 1 9.3 10.2c-.6.5-.9 1-.9 1.7H6c0-.7-.3-1.2-.9-1.7z" fill="currentColor" fillOpacity="0.15" />
     <path d="M6.1 13.4h2.2" />
     <path d="M7.2 .2v.8M2.9 1.6l.6.6M11.5 1.6l-.6.6M1 6.1h.8M12.6 6.1h.8" opacity="0.6" />
-    {/* علم القيادة */}
+    {/* Leadership flag */}
     <path d="M19.5 15.5V5" />
     <path d="M19.5 5h3.4l-1.1 1.7 1.1 1.7h-3.4z" fill="currentColor" fillOpacity="0.3" />
-    {/* حقيبة العمل */}
+    {/* Briefcase */}
     <rect x="2.5" y="15.5" width="19" height="6.5" rx="1.4" fill="currentColor" fillOpacity="0.12" />
     <path d="M12 15.5v-1.3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.3" />
     <path d="M2.5 18.7h19" opacity="0.55" />
     <rect x="10.8" y="17.7" width="2.4" height="2" rx="0.4" fill="currentColor" fillOpacity="0.3" />
   </g>
   ),
-  // الأخوة والتعايش والمبادرة: ثلاث شخصيات متقاربة (جماعة متلاحمة) يعلوها قلب
+  // Brotherhood, coexistence, and initiative: three close figures (united group) crowned by a heart
   heart: (
   <g key="heart">
-    {/* قلب الأخوة */}
+    {/* Heart of brotherhood */}
     <path d="M12 6.3C12 6.3 9.1 4.6 9.1 2.8A1.5 1.5 0 0 1 12 2.2A1.5 1.5 0 0 1 14.9 2.8C14.9 4.6 12 6.3 12 6.3Z" fill="currentColor" fillOpacity="0.3" />
-    {/* الشخصية الوسطى */}
+    {/* Center figure */}
     <circle cx="12" cy="10.2" r="2.3" fill="currentColor" fillOpacity="0.15" />
     <path d="M7.6 19.2C7.6 15.9 9.5 14 12 14S16.4 15.9 16.4 19.2" fill="currentColor" fillOpacity="0.12" />
-    {/* الشخصيتان الجانبيتان */}
+    {/* Side figures */}
     <circle cx="4.9" cy="12" r="1.8" />
     <path d="M1.6 19.2C1.6 16.7 3 15.2 4.9 15.2c.7 0 1.3.2 1.9.5" />
     <circle cx="19.1" cy="12" r="1.8" />
     <path d="M22.4 19.2C22.4 16.7 21 15.2 19.1 15.2c-.7 0-1.3.2-1.9.5" />
-    {/* قاعدة تجمعهم */}
+    {/* Shared base */}
     <path d="M1.8 21.7h20.4" opacity="0.55" />
     <path d="M9.2 21.7h5.6" />
   </g>
   ),
-  // التفوق الأكاديمي والعلمي: قبعة التخرج فوق كتاب مفتوح يتوسطهما شعاع ارتقاء
+  // Academic and scientific excellence: graduation cap over an open book with a rising beam between them
   growth: (
   <g key="growth">
-    {/* قبعة التخرج */}
+    {/* Graduation cap */}
     <path d="M12 1.8L21.6 6.4L12 11L2.4 6.4Z" fill="currentColor" fillOpacity="0.18" />
     <path d="M6.4 8.8V12.2C6.4 13.5 8.9 14.6 12 14.6S17.6 13.5 17.6 12.2V8.8" />
     <path d="M21.6 6.4V11.4" />
     <circle cx="21.6" cy="12.1" r="0.7" fill="currentColor" />
-    {/* كتاب مفتوح */}
+    {/* Open book */}
     <path d="M2.4 17C5.4 15.9 8.8 16.1 12 18.1C15.2 16.1 18.6 15.9 21.6 17V21.6C18.6 20.5 15.2 20.7 12 22.7C8.8 20.7 5.4 20.5 2.4 21.6Z" fill="currentColor" fillOpacity="0.15" />
     <path d="M12 18.3V22.5" />
     <path d="M4.6 18.7c1.4-.2 2.7 0 3.9.6M4.6 20.4c1.4-.2 2.7 0 3.9.6M19.4 18.7c-1.4-.2-2.7 0-3.9.6M19.4 20.4c-1.4-.2-2.7 0-3.9.6" opacity="0.55" />

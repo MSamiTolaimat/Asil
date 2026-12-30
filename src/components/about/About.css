@@ -1,7 +1,7 @@
 /* =====================================================
-   من نحن — السمة المشتركة (base)
-   عنوان وتعريف في المنتصف ← بطاقة الرؤية (يمين) وبطاقة القيم 2×2 (يسار) ← معنى الاسم
-   (ارتفاع الحشوة العلوية لهذا القسم في pages/Home.css)
+   About Us — shared theme (base)
+   Centered title & definition -> vision card (right) & 2x2 values card (left) -> name meaning
+   (Top padding for this section is defined in pages/Home.css)
    ===================================================== */
 .sec.about {
   background: var(--bg);
@@ -11,7 +11,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-inline: auto; /* يتوسّط الصندوق الضيّق فيتساوى العنوان والتعريف مع المنتصف */
+  margin-inline: auto; /* Center the narrow box so title and definition align centrally */
   margin-bottom: clamp(28px, 5vh, 48px);
   text-align: center;
 }
@@ -23,7 +23,7 @@
   max-width: 40rem;
 }
 
-/* فاصل زخرفي: خط ذهبي رفيع يتوسطه معيّن */
+/* Decorative divider: thin gold line with a centered diamond */
 .about__rule {
   position: relative;
   display: block;
@@ -61,7 +61,7 @@
   box-shadow: 0 0 10px rgb(var(--gold-rgb) / 0.6);
 }
 
-/* ---------- البطاقتان: الرؤية والرسالة بالارتفاع نفسه ---------- */
+/* ---------- Two cards: equal-height Vision and Mission ---------- */
 .about__cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -69,7 +69,7 @@
   max-width: 1040px;
   margin-inline: auto;
 }
-/* بطاقة وحيدة لا تتمدد على العرض كله */
+/* Prevent a single card from stretching full width */
 .about__cards:has(> :only-child) {
   grid-template-columns: minmax(0, 480px);
   justify-content: center;
@@ -98,7 +98,7 @@
     transform var(--motion) var(--ease),
     box-shadow 0.4s;
 }
-/* خط ذهبي رفيع في أعلى البطاقة */
+/* Thin gold accent line along the top of the card */
 .about-card::before {
   content: "";
   position: absolute;
@@ -116,9 +116,9 @@
     0 0 28px rgb(var(--gold-rgb) / 0.12);
 }
 
-/* ---------- الرؤية ---------- */
-/* حركة بطاقتي الرؤية والرسالة مثل بطاقات «الأهداف العامة»:
-   الظهور يحتفظ بتأخره المتدرّج، والتكبير فوري لحظة وضع المؤشر */
+/* ---------- Vision ---------- */
+/* Hover behavior mirrors the General Goals cards:
+   reveal keeps its staggered delay, while scaling reacts immediately on hover */
 .about-card--vision[data-reveal] {
   transition-property:
     opacity, transform, scale, translate, border-color, box-shadow;
@@ -145,7 +145,7 @@
   gap: 10px;
   padding: clamp(16px, 2.2vw, 24px);
 }
-/* علامة مائية: حلقات متحدة المركز في الزاوية */
+/* Watermark: concentric rings in the corner */
 .about-card__mark {
   position: absolute;
   inset-inline-end: -70px;
@@ -163,7 +163,7 @@
   vector-effect: non-scaling-stroke;
 }
 
-/* شارة الرؤية: عدسة بحلقات ونبضات دقيقة تدور ببطء، وعين في الوسط */
+/* Vision badge: slowly rotating lens rings and ticks with a centered emblem */
 .about-card__badge {
   position: relative;
   display: grid;
@@ -231,7 +231,7 @@
   background: linear-gradient(to left, rgb(var(--gold-rgb) / 0.7), transparent);
 }
 
-/* الرؤية: جملة كبيرة بخط العناوين */
+/* Vision/mission body text */
 .about-card__vision {
   position: relative;
   margin: 0;
@@ -248,7 +248,7 @@
   text-align: center;
 }
 
-/* معنى الاسم: يظهر فقط إن كُتب في ABOUT.nameMeaning */
+/* Name meaning: rendered only when ABOUT.nameMeaning is set */
 .about__name {
   display: flex;
   flex-direction: column;
@@ -277,7 +277,7 @@
     max-width: 640px;
   }
 }
-/* ---------- حركة هادئة ---------- */
+/* ---------- Subtle motion ---------- */
 @keyframes aboutSpin {
   to {
     transform: rotate(360deg);
@@ -310,20 +310,20 @@
 }
 
 /* =====================================================
-   حركات بطاقتي «رؤيتنا» و«رسالتنا» (بجانب الرفع والتكبير الحاليين، دون تغييرهما)
-   ١) لمعة ضوء ذهبية تعبر البطاقة عند المرور
-   ٢) الشارة: موجة نبض تتّسع حولها وأيقونتها ترتفع قليلاً
-   ٣) ظهور متتابع للمحتوى: الشارة ← العنوان ← الخط الزخرفي (يرتسم) ← النص
+   Vision & Mission card animations (alongside existing lift and scale)
+   1) Gold light sheen sweeps across the card on hover
+   2) Badge emits an expanding pulse ring while the icon lifts slightly
+   3) Staggered reveal: badge -> title -> drawn rule -> text
    ===================================================== */
 
-/* ١) لمعة الضوء */
+/* 1) Light sheen */
 .about-card--vision::after {
   content: "";
   position: absolute;
   top: -20%;
   bottom: -20%;
   left: auto;
-  right: 0; /* تبدأ من اليمين وتعبر نحو اليسار */
+  right: 0; /* Starts on the right and sweeps left */
   z-index: 1;
   width: 42%;
   background: linear-gradient(
@@ -359,7 +359,7 @@
   }
 }
 
-/* ٢) الشارة تنبض عند المرور */
+/* 2) Badge pulse on hover */
 .about-card__badge::after {
   content: "";
   position: absolute;
@@ -394,7 +394,7 @@
   filter: drop-shadow(0 0 6px rgb(var(--gold-rgb) / 0.7));
 }
 
-/* ٣) ظهور متتابع للمحتوى عند دخول البطاقة الشاشة */
+/* 3) Staggered content reveal when card enters the viewport */
 .about-card--vision[data-reveal] .about-card__badge,
 .about-card--vision[data-reveal] .about-card__title,
 .about-card--vision[data-reveal] .about-card__vision {
@@ -419,7 +419,7 @@
 .about-card--vision[data-reveal][data-in] .about-card__vision {
   transition-delay: calc(var(--i, 0) * 0.12s + 0.6s);
 }
-/* الخط الزخرفي بجانب العنوان يرتسم من العدم */
+/* Decorative line beside the title draws in from zero width */
 .about-card--vision[data-reveal] .about-card__title::after {
   width: 0;
   transition: width 0.8s var(--ease);
@@ -454,7 +454,7 @@
 }
 
 /* =====================================================
-   ترتيب البطاقة: الأيقونة ← العنوان ← النص، كلها في المنتصف
+   Card layout: icon -> title -> text, all centered
    ===================================================== */
 .about-card,
 .about-card--vision {
@@ -462,7 +462,7 @@
   justify-content: flex-start;
   text-align: center;
 }
-/* خطّان قصيران متناظران حول العنوان */
+/* Two short symmetrical lines flanking the title */
 .about-card__title::before {
   content: "";
   width: 44px;

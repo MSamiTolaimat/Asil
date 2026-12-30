@@ -13,7 +13,7 @@ import { ArchIcon } from "../shared/ArchMotif";
 import SectionHead from "../shared/SectionHead";
 import "./ThanksTree.css";
 
-/* الشجرة كلها بلون واحد: #c4b06d */
+/* Entire tree uses a single color: #c4b06d */
 const TREE_COLOR = "#c4b06d";
 const DEPTH_COLORS = [
   TREE_COLOR,
@@ -68,7 +68,7 @@ function Chevron({ dir }) {
   );
 }
 
-/** تُصبح true مرة واحدة حين يظهر العنصر على الشاشة (لتشغيل نموّ الشجرة) */
+/** Becomes true once when the element enters the viewport (triggers tree growth animation) */
 function useSeen(ref, threshold = 0.25) {
   const [seen, setSeen] = useState(false);
   useEffect(() => {
@@ -96,21 +96,21 @@ function useSeen(ref, threshold = 0.25) {
 const NAME_MAX = 40;
 
 /**
- * نافذة «اكتب ورقتك» في وسط الشاشة: حقلان فقط (الاسم والسبب).
- * الإرسال إلى THANKS_FORM_ENDPOINT (Apps Script) بلا انتقال من الموقع.
- * الرسالة لا تظهر على الشجرة إلا بعد موافقة المشرف في الجدول.
+ * "Write Your Leaf" modal dialog: only two fields (name and reason).
+ * Submits to THANKS_FORM_ENDPOINT (Apps Script) without leaving the site.
+ * Messages appear on the tree only after admin approval in the sheet.
  */
 function ThanksDialog({ onClose, fallbackUrl }) {
   const [name, setName] = useState("");
   const [text, setText] = useState("");
-  const [trap, setTrap] = useState(""); // حقل فخ مخفي للروبوتات
+  const [trap, setTrap] = useState(""); // Hidden honeypot field for bots
   const [errors, setErrors] = useState({});
   const [state, setState] = useState("idle"); // idle | sending | done | demo | error
   const nameRef = useRef(null);
   const textRef = useRef(null);
   const dialogRef = useRef(null);
 
-  // تركيز أول حقل، وإغلاق بـ Esc، ومنع تمرير الصفحة خلف النافذة
+  // Focus first field, close on Esc, and lock background page scrolling
   useEffect(() => {
     const prevFocus = document.activeElement;
     const prevOverflow = document.body.style.overflow;
@@ -120,7 +120,7 @@ function ThanksDialog({ onClose, fallbackUrl }) {
     const onKey = (e) => {
       if (e.key === "Escape") onClose();
       if (e.key !== "Tab") return;
-      // حبس التركيز داخل النافذة
+      // Trap focus inside the dialog
       const items = dialogRef.current?.querySelectorAll(
         "button:not([disabled]), input:not([tabindex='-1']), textarea, a[href]",
       );
@@ -157,12 +157,12 @@ function ThanksDialog({ onClose, fallbackUrl }) {
       return;
     }
     if (trap) {
-      setState("done"); // روبوت: نُظهر النجاح ولا نرسل
+      setState("done"); // Bot: show success without submitting
       return;
     }
 
     if (!THANKS_FORM_ENDPOINT) {
-      // لا رابط استقبال بعد
+      // No submission endpoint configured yet
       if (fallbackUrl && fallbackUrl !== "#") {
         window.open(fallbackUrl, "_blank", "noopener,noreferrer");
         onClose();
@@ -174,7 +174,7 @@ function ThanksDialog({ onClose, fallbackUrl }) {
 
     setState("sending");
     try {
-      // Apps Script لا يرد برؤوس CORS: نرسل بـ no-cors وتُعدّ الاستجابة المعتَّمة نجاحاً
+      // Apps Script doesn't return CORS headers: send with no-cors and treat opaque response as success
       await fetch(THANKS_FORM_ENDPOINT, {
         method: "POST",
         mode: "no-cors",
@@ -290,7 +290,7 @@ function ThanksDialog({ onClose, fallbackUrl }) {
               )}
             </label>
 
-            {/* حقل فخ: يخفى عن البشر ويملؤه الروبوتات */}
+            {/* Honeypot field: hidden from humans, filled by bots */}
             <input
               className="thx-trap"
               tabIndex={-1}
@@ -322,10 +322,10 @@ function ThanksDialog({ onClose, fallbackUrl }) {
 }
 
 /**
- * لوحة أصيل: شجرة الشكر.
- * كل رسالة معتمدة ورقة على الشجرة، والأحدث في القمة. اضغط ورقة لقراءة رسالتها.
- * زر «اكتب ورقتك» يفتح نافذة في وسط الشاشة (الاسم والسبب) تُرسل إلى THANKS_FORM_ENDPOINT.
- * formUrl: رابط Google Form احتياطي يُستعمل فقط إن لم يُضبط THANKS_FORM_ENDPOINT.
+ * Asil Board: Thanks Tree.
+ * Each approved message is a leaf on the tree, with the latest at the top. Click a leaf to read its message.
+ * The "Write Your Leaf" button opens a centered modal (name and reason) that submits to THANKS_FORM_ENDPOINT.
+ * formUrl: fallback Google Form URL used only if THANKS_FORM_ENDPOINT is not configured.
  */
 export default function ThanksTree({ formUrl = "#" }) {
   const [status, setStatus] = useState("loading"); // loading | ready | error
@@ -351,13 +351,13 @@ export default function ThanksTree({ formUrl = "#" }) {
     return () => ctrl.abort();
   }, []);
 
-  // كل الرسائل تظهر، والرسالة الحالية هي المحددة (الأحدث افتراضياً)
+  // All messages are shown; the current message is the selected one (latest by default)
   const visible = notes;
   const current =
     visible.find((n) => n.id === selectedId) ?? visible[0] ?? null;
   const currentIndex = current ? visible.indexOf(current) : -1;
 
-  // توزيع الأوراق على الشجرة، والبراعم لما بقي من مواضع فارغة
+  // Distribute leaves across the tree, placing buds in the remaining empty spots
   const { leaves, buds } = useMemo(() => {
     const onTree = notes.slice(0, Math.min(THANKS_MAX_LEAVES, TREE.capacity));
     const { spots, buds } = placeLeaves(TREE.pool, onTree.length);
@@ -393,7 +393,7 @@ export default function ThanksTree({ formUrl = "#" }) {
         />
 
         <div className="thx-board">
-          {/* ===== الرسالة (يمين): البطاقة وتحتها شريط التحكم ===== */}
+          {/* ===== Message (right): card with controls below ===== */}
           <div className="thx-card-area" data-reveal style={{ "--i": 1 }}>
             <div className="thx-live" aria-live="polite">
               {status === "loading" && (
@@ -445,7 +445,7 @@ export default function ThanksTree({ formUrl = "#" }) {
               )}
             </div>
 
-            {/* شريط التحكم: التنقل في بداية السطر، والزر في نهايته */}
+            {/* Controls bar: navigation at the start, button at the end */}
             <div className="thx-bar">
               {status === "ready" && visible.length > 1 ? (
                 <div className="thx-nav">
@@ -484,7 +484,7 @@ export default function ThanksTree({ formUrl = "#" }) {
             </div>
           </div>
 
-          {/* ===== الشجرة (يسار) ===== */}
+          {/* ===== Tree (left) ===== */}
           <div className="thx-stage" data-reveal>
             <div
               className="thx-tree"
@@ -528,7 +528,7 @@ export default function ThanksTree({ formUrl = "#" }) {
                   </radialGradient>
                 </defs>
 
-                {/* هالة رسوخ خفيفة عند التقاء الجذع بالأرض */}
+                {/* Soft grounding glow where the trunk meets the ground */}
                 <ellipse
                   className="thx-base-glow"
                   cx={TREE.baseX}
@@ -538,14 +538,14 @@ export default function ThanksTree({ formUrl = "#" }) {
                   fill="url(#thx-base-glow)"
                 />
 
-                {/* قوس أرضي ناعم يتلاشى على الجانبين */}
+                {/* Soft ground arc fading out on both sides */}
                 <path
                   className="thx-ground"
                   d={`M${TREE.baseX - 270} ${TREE.ground + 12}Q${TREE.baseX} ${TREE.ground - 12} ${TREE.baseX + 270} ${TREE.ground + 12}`}
                   stroke="url(#thx-ground-grad)"
                 />
 
-                {/* الجذع المتدرّج العضوي وأكتاف التفرّع وخطوط النحت */}
+                {/* Organic tapered trunk, branch collars, and carved bark lines */}
                 {TREE.trunk?.path && (
                   <g className="thx-trunk">
                     <path d={TREE.trunk.path} fill="url(#thx-trunk-grad)" />
@@ -567,7 +567,7 @@ export default function ThanksTree({ formUrl = "#" }) {
                   </g>
                 )}
 
-                {/* الفروع العلوية (مع استثناء العمق 0 لأن الجذع مرسوم بشكل عضوي مستقل) */}
+                {/* Upper branches (excluding depth 0 since the trunk is drawn separately) */}
                 {TREE.branches
                   .filter((b) => b.depth > 0)
                   .map((b, i) => (

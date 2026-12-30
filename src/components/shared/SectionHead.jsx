@@ -1,8 +1,8 @@
 import "./SectionHead.css";
 
 /**
- * رأس القسم: العنوان يظهر كلمةً كلمة، ثم يُرسم خط ذهبي من اليمين
- * يتوسّطه معيّن. بلا وسوم فوق العنوان.
+ * Section header: title reveals word by word, followed by a golden rule
+ * drawn from the right with a centered diamond. No eyebrow tags above the title.
  */
 export default function SectionHead({ id, className = "", title, lead }) {
   const words = String(title).trim().split(/\s+/);

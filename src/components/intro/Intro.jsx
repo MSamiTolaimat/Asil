@@ -4,15 +4,15 @@ import { WORD_PART } from "../../data/wordLetters";
 import "./Intro.css";
 
 const SEEN_KEY = "aseel-intro-seen";
-const FLY_MS = 1500; // مدة صعود كلمة «أصيل» إلى الشريط العلوي (مطابقة لـ --fly-dur)
-const SLIDE_AFTER_FILL_S = 0.6; // الانزلاق إلى اليمين بعد امتلاء الكلمة
-const SEQ_AFTER_SLIDE_S = 2.2; // من بدء الانزلاق حتى اكتمال ظهور الشعار (انظر Intro.css)
-const HOLD_S = 0.9; // مدة بقاء الشعار كاملاً قبل الانتقال
-const REVEAL_MS = 500; // تلاشي الشريط المتبقي من الخلفية فوق الشريط العلوي
+const FLY_MS = 1500; // Duration for "Asil" to ascend to the top bar (matches --fly-dur)
+const SLIDE_AFTER_FILL_S = 0.6; // Slide right after the word fills in
+const SEQ_AFTER_SLIDE_S = 2.2; // From slide start until the full lockup is visible (see Intro.css)
+const HOLD_S = 0.9; // Hold time for the full lockup before transitioning
+const REVEAL_MS = 500; // Fade out the remaining splash strip over the header
 
 const LOCKUP_W = Number(LOCKUP.viewBox.split(" ")[2]);
 
-// ترتيب رسم مسارات كلمة «أصيل» كما تُكتب العربية: أ (ألف ثم همزة) ← ص ي ل ← نقطتا الياء
+// Draw order matching Arabic writing direction: alef + hamza → joined letters → ya dots
 const DRAW_ORDER = [
   WORD_PART.alef,
   WORD_PART.hamza,
@@ -32,7 +32,7 @@ function markSeen() {
   try {
     sessionStorage.setItem(SEEN_KEY, "1");
   } catch {
-    /* التخزين غير متاح (وضع خاص مثلاً): لا مشكلة */
+    /* Storage unavailable (e.g. private browsing): ignore */
   }
 }
 
@@ -44,9 +44,9 @@ function prefersReducedMotion() {
 }
 
 /**
- * يحسب إزاحة كلمة «أصيل» وتصغيرها لتستقر تماماً فوق شعار الشريط العلوي.
- * الإزاحة بوحدات الـSVG (وليس بكسل) لأن التحويل يُطبَّق على عنصر داخل الـSVG.
- * يرجع null إن لم يتوفر الهدف (فنكتفي بتلاشي المقدمة).
+ * Computes the translation and scale for "Asil" to land directly over the header logo.
+ * Offsets are in SVG units (not px) because the transform applies to an inner SVG element.
+ * Returns null if the target is unavailable (falls back to fading out the intro).
  */
 function measureFlight(wordEl, svgEl) {
   const target = document.querySelector(".topbar__word");
@@ -58,7 +58,7 @@ function measureFlight(wordEl, svgEl) {
   const s = svgEl.getBoundingClientRect();
   if (!w.height || !s.width) return null;
 
-  const k = s.width / LOCKUP_W; // بكسل لكل وحدة SVG
+  const k = s.width / LOCKUP_W; // px per SVG unit
   const tcx = t.left + t.width / 2;
   const tcy = t.top + t.height / 2;
 
@@ -66,24 +66,23 @@ function measureFlight(wordEl, svgEl) {
     x: (tcx - (w.left + w.width / 2)) / k,
     y: (tcy - (w.top + w.height / 2)) / k,
     s: t.height / w.height,
-    // ارتفاع الشريط العلوي: الخلفية تنطوي صعوداً حتى تصير بحجمه
+    // Top bar height: background collapses upward to match this height
     navH: document.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0,
   };
 }
 
 /**
- * صفحة الافتتاح (خلفية متدرجة #3e606c ← #588ea2):
- *  1) تُرسم كلمة «أصيل» في وسط الشاشة بخط أبيض رفيع (مساراً بعد مسار)
- *     ثم تمتلئ بالأبيض مع توهج — كما في الإصدار الأول
- *  2) تنزلق إلى اليمين
- *  3) يظهر الخط الفاصل
- *  4) يظهر «مركز أصيل» (بالأبيض والتشكيل بالذهبي #D1B86B) ثم «معاً نتميّز»
- * وكل الكلام بتوهج أبيض خفيف. بعدها تصعد كلمة «أصيل» في مسار منحنٍ إلى يمين
- * الشريط العلوي، وتنطوي الخلفية صعوداً معها فتكشف الصفحة الرئيسية (لا أزرار).
+ * Intro splash screen (gradient #3e606c → #588ea2):
+ *  1) "Asil" draws centered as a thin white stroke (path by path), then fills white with glow
+ *  2) Slides to the right
+ *  3) Divider line appears
+ *  4) "Markaz Asil" appears (white letters, gold diacritics #D1B86B), then "Together We Excel"
+ * All text has a soft white glow. Afterward "Asil" arcs up to the right side of the header
+ * while the background collapses upward to reveal the homepage (no buttons).
  *
- * onReveal(): تُستدعى لحظة بدء الانتقال، ليركّب الأب الصفحة الرئيسية تحت المقدمة.
- * onEnter():  تُستدعى بعد استقرار الشعار في الشريط، ليزيل الأب المقدمة.
- * skipIfSeen: لا تظهر الصفحة مرة ثانية في نفس الجلسة.
+ * onReveal(): called as the transition starts so the parent mounts the homepage underneath.
+ * onEnter():  called once the logo lands in the header so the parent unmounts the intro.
+ * skipIfSeen: skips the splash if already viewed in this session.
  */
 export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
   const [skip] = useState(() => skipIfSeen && readSeen());
@@ -95,7 +94,7 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
   const flyingRef = useRef(false);
   const timers = useRef([]);
 
-  // توقيت رسم كل مسار: الأطول يأخذ وقتاً أطول، والبدء من اليمين كما تُكتب العربية
+  // Per-path draw timing: longer paths take longer, starting from the right (Arabic order)
   const timing = useMemo(() => {
     const maxLen = Math.max(...LOCKUP.word.map((d) => d.length));
     const items = DRAW_ORDER.map((idx, i) => {
@@ -115,7 +114,7 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
     timers.current.push(setTimeout(fn, ms));
   };
 
-  // بدء الانتقال: الرئيسية تُركَّب تحتنا، ثم تطير «أصيل» إلى الشريط
+  // Start transition: mount homepage underneath, then fly "Asil" to the header
   const startFlight = useCallback(() => {
     if (flyingRef.current) return;
     flyingRef.current = true;
@@ -129,15 +128,15 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
     }
 
     window.scrollTo({ top: 0, behavior: "instant" });
-    // إطاران: ننتظر أن ترسم الرئيسية شريطها العلوي لنقيس موضع الشعار فيه
+    // Wait two frames for the homepage header to render so we can measure the target logo
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
-        // إن اختُصرت المقدمة مبكراً: نُكمل رسم الكلمة فوراً قبل القياس
+        // If skipped early: finish drawing the word immediately before measuring
         svgRef.current?.classList.add("is-settled");
         const f = measureFlight(wordRef.current, svgRef.current);
         setFlight(f);
         setPhase("fly");
-        // بعد وصول الشعار يتلاشى ما بقي من الخلفية فيظهر الشريط العلوي الحقيقي
+        // After landing, fade out the remaining splash strip to reveal the real header
         const arrive = f ? FLY_MS + 40 : 0;
         later(() => setPhase("reveal"), arrive);
         later(() => onEnter?.(), arrive + REVEAL_MS + 60);
@@ -146,7 +145,7 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onReveal, onEnter, reduced]);
 
-  // الجدول الزمني: تسلسل الحركة (CSS) ← بقاء الشعار كاملاً ← الانتقال
+  // Timeline: CSS animation sequence → hold full lockup → start transition
   useEffect(() => {
     if (skip || reduced) return;
     later(() => setPhase("ready"), timing.seqEnd * 1000);
@@ -156,7 +155,7 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [skip, reduced, timing.seqEnd]);
 
-  // مع تقليل الحركة: نعرض الشعار مكتملاً لحظة ثم ندخل
+  // Reduced motion: show the completed lockup briefly then enter
   useEffect(() => {
     if (skip || !reduced) return;
     later(startFlight, 1200);
@@ -165,7 +164,7 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [skip, reduced]);
 
-  // إن سبق أن رأى الزائر الصفحة في هذه الجلسة، ندخل مباشرة
+  // Skip immediately if already seen in this session
   useEffect(() => {
     if (skip) {
       onReveal?.();
@@ -174,7 +173,7 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // نمنع تمرير الصفحة الرئيسية الظاهرة تحتنا أثناء المقدمة
+  // Lock scrolling on the homepage underneath during the intro
   useEffect(() => {
     if (skip) return;
     const root = document.documentElement;
@@ -185,7 +184,7 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
     };
   }, [skip]);
 
-  // لوحة المفاتيح (لمن لا يستعمل الفأرة): Esc أو Enter يختصران المقدمة
+  // Keyboard shortcut: Esc or Enter skips the intro
   useEffect(() => {
     if (skip) return;
     const onKey = (e) => {
@@ -201,8 +200,8 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
 
   const style = {
     "--slide-x": `${LOCKUP.slideX}px`,
-    "--draw-end": `${timing.end}s`, // لحظة انتهاء رسم الخط
-    "--slide-at": `${timing.slideAt}s`, // لحظة انزلاق الكلمة (وبعدها بقية التسلسل)
+    "--draw-end": `${timing.end}s`, // When stroke drawing finishes
+    "--slide-at": `${timing.slideAt}s`, // When the word slides right (followed by the rest)
     ...(flight && {
       "--fly-x": `${flight.x}px`,
       "--fly-y": `${flight.y}px`,
@@ -236,7 +235,7 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
         role="img"
         aria-label="أصيل | مركز أصيل، معاً نتميّز"
       >
-        {/* كل ما عدا كلمة «أصيل»: يتلاشى عند الانتقال */}
+        {/* Everything except "Asil": fades out during the transition */}
         <g className="lk__rest">
           <rect
             className="lk__line"
@@ -245,7 +244,7 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
             width={line.w}
             height={line.h}
           />
-          {/* «مركز أصيل» (الحروف بالأبيض والتشكيل بالذهبي): مجموعة واحدة تظهر معاً */}
+          {/* "Markaz Asil" (white letters, gold diacritics): single group animating together */}
           <g className="lk__markaz">
             {LOCKUP.center.white.map((d, i) => (
               <path key={i} d={d} className="lk__white" />
@@ -254,7 +253,7 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
               <path key={i} d={d} className="lk__gold" />
             ))}
           </g>
-          {/* الجملة: «معاً نتميّز» */}
+          {/* Tagline: "Together We Excel" */}
           <g className="lk__tagline">
             {LOCKUP.tagline.white.map((d, i) => (
               <path key={i} d={d} className="lk__white" />
@@ -265,11 +264,11 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
           </g>
         </g>
 
-        {/* كلمة «أصيل»: تُرسم في الوسط بخط ثم تمتلئ، ثم تنزلق يميناً ثم تطير إلى الشريط */}
+        {/* "Asil": draws centered as a stroke, fills white, slides right, then flies to the header */}
         <g className="lk__flyx">
           <g className="lk__fly" ref={wordRef}>
             <g className="lk__word">
-              {/* الخط: كل مسار يُرسم بدوره ثم يتلاشى عند امتلاء الكلمة */}
+              {/* Stroke: each path draws in turn then fades as the fill appears */}
               <g className="lk__stroke" aria-hidden="true">
                 {timing.items.map((it, i) => (
                   <path
@@ -281,7 +280,7 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
                   />
                 ))}
               </g>
-              {/* التعبئة: الكلمة بلونها الأبيض */}
+              {/* Fill: solid white word */}
               <g className="lk__fill">
                 {LOCKUP.word.map((d, i) => (
                   <path key={i} d={d} className="lk__white" />

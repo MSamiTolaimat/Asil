@@ -1,6 +1,6 @@
 /* =====================================================
-   صفحة القسم المستقلة (شباب أصيل / صقور أصيل)
-   تعيد استعمال أصناف Home.css و Audience.css، وتضيف ما يخصها
+   Standalone Audience Page (Youth / Falcons)
+   Reuses Home.css and Audience.css classes with page-specific overrides
    ===================================================== */
 .ap {
   background: var(--bg);
@@ -23,7 +23,7 @@
   margin-bottom: clamp(26px, 5vh, 44px);
 }
 
-/* ---- المقدمة ---- */
+/* ---- Hero ---- */
 .ap-hero {
   padding-top: clamp(40px, 8vh, 80px);
   padding-bottom: clamp(60px, 10vh, 100px);
@@ -117,7 +117,7 @@
   background: var(--bg-2);
 }
 .ap[data-theme="youth"] .ap-hero__visual {
-  border-radius: 140px 140px var(--radius-l) var(--radius-l); /* قوس الهوية */
+  border-radius: 140px 140px var(--radius-l) var(--radius-l); /* Brand arch */
 }
 .ap[data-theme="falcons"] .ap-hero__visual {
   border-width: 3px;
@@ -163,7 +163,7 @@
   text-align: center;
 }
 
-/* ---- أقسام ---- */
+/* ---- Sections ---- */
 .col__text {
   margin: 0 0 10px;
   color: var(--text-dim);
@@ -174,7 +174,7 @@
   margin-top: clamp(28px, 5vh, 44px);
 }
 
-/* ---- انضم + القسم الآخر ---- */
+/* ---- Join + Other Audience ---- */
 .ap-join__inner {
   display: flex;
   flex-direction: column;
@@ -211,7 +211,7 @@
   color: var(--text-dim);
 }
 
-/* ---- بطاقات من نستهدف صارت روابط ---- */
+/* ---- Audience cards converted to links ---- */
 a.aud-card {
   text-decoration: none;
 }
@@ -231,7 +231,7 @@ a.aud-card {
 }
 
 /* =====================================================
-   أزرار المقدمة: بلا لون، وتتوهج وتصبح ذهبية عند مرور المؤشر
+   Hero buttons: transparent by default, turn gold with glow on hover
    ===================================================== */
 .ap .ap-hero .hero__actions .btn-primary,
 .ap .ap-hero .hero__actions .btn-ghost {
@@ -253,7 +253,7 @@ a.aud-card {
 }
 
 /* =====================================================
-   الهاتف: إخفاء صورة المكان، وترتيب المربعات والأزرار بشكل مريح
+   Mobile: hide visual photo, arrange tags and buttons cleanly
    ===================================================== */
 @media (max-width: 860px) {
   .ap-hero__visual {
@@ -276,7 +276,7 @@ a.aud-card {
     font-size: 0.88rem;
     line-height: 1.4;
   }
-  /* المربع الثالث (الفردي) يمتد بعرض الصف كاملاً ليبقى المنظر متوازناً */
+  /* Odd last tag spans the full row for visual balance */
   .ap-tags li:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
@@ -295,12 +295,12 @@ a.aud-card {
 }
 
 /* =====================================================
-   الهاتف: رفع نص الصفحة الأولى، وإنزال الأزرار قليلاً،
-   وتصغير بطاقات «مسارات البرنامج»
+   Mobile: raise hero text, lower buttons slightly,
+   and compact "Program Tracks" cards
    ===================================================== */
 @media (max-width: 860px) {
-  /* الصفحة الأولى تملأ الشاشة (دون ترويسة) فلا يظهر ما بعدها؛
-     والكتلة تبدأ من أعلى القسم فيرتفع النص بتناسق */
+  /* Hero fills the viewport (minus header) so the next section stays off-screen;
+     content starts from the top for balanced vertical placement */
   .ap-hero {
     justify-content: flex-start;
     min-height: calc(100svh - 64px);
@@ -348,8 +348,8 @@ a.aud-card {
 }
 
 /* =====================================================
-   إزالة المساحة الفارغة بين «لقطات من المكان» وزر «تواصل معنا»
-   (الموقع والهاتف) — بعد حذف قسم الدرب من شباب أصيل
+   Remove empty gap between "Moments from the Place" and "Contact Us" button
+   (desktop & mobile) — after removing the Journey section from Youth
    ===================================================== */
 .ap #gallery.ap-sec {
   min-height: 0;
@@ -360,18 +360,18 @@ a.aud-card {
   padding-block: clamp(12px, 2vh, 20px) clamp(48px, 8vh, 80px);
 }
 .ap .ap-join .detail__cta {
-  /* الزر ينزل نصف صفحة (نصف ارتفاع الشاشة) في الموقع والهاتف */
+  /* Push button half a viewport height down on desktop and mobile */
   margin-top: 50vh;
   margin-top: 50svh;
 }
-/* شباب أصيل: قسما «ماذا نقدم» و«اللقطات» متجاوران بنفس الخلفية بعد حذف الدرب،
-   فنلغي الحشوة العلوية المضاعفة بينهما */
+/* Youth: "What We Offer" and "Gallery" share the same background after removing Journey,
+   so remove the duplicated top padding between them */
 .ap[data-theme="youth"] #gallery.ap-sec {
   padding-top: 0;
 }
 
 /* =====================================================
-   أيقونات «مسارات البرنامج»: سماكة خط موحّدة ونعومة واحدة لكل الأيقونات الست
+   "Program Tracks" icons: uniform stroke weight and rounding across all six icons
    ===================================================== */
 .ap .col__icon .icon {
   stroke-width: 1.6;
@@ -380,8 +380,8 @@ a.aud-card {
 }
 
 /* =====================================================
-   الموقع (الشاشات الكبيرة) فقط: عرض أجمل لأيقونات المسارات
-   أيقونة داخل شارة ذهبية ناعمة + خط فاصل تحت العنوان + إبراز عند التمرير
+   Desktop only: refined presentation for track icons
+   Icon inside a soft gold badge + divider under heading + hover highlight
    ===================================================== */
 @media (min-width: 861px) {
   .ap[data-theme="youth"] .col {
@@ -418,7 +418,7 @@ a.aud-card {
 }
 
 /* =====================================================
-   الهاتف: عرض أجمل للصفحة الأولى (المحتوى نفسه)
+   Mobile: refined hero layout (same content)
    ===================================================== */
 @media (max-width: 860px) {
   .ap-hero__title {
@@ -442,8 +442,8 @@ a.aud-card {
 }
 
 /* =====================================================
-   صقور أصيل: «المحاور» بنفس عرض «مسارات البرنامج» في شباب أصيل
-   (شارة الأيقونة، الخط الفاصل، حجم الخط، وشكل المستطيلات)
+   Falcons: "Pillars" styled identically to Youth "Program Tracks"
+   (icon badge, divider line, font size, and card shape)
    ===================================================== */
 .ap[data-theme="falcons"] .col {
   border-radius: 3px;
@@ -486,7 +486,7 @@ a.aud-card {
 }
 
 /* =====================================================
-   الصفحة الأولى (شباب أصيل + صقور أصيل بنفس الشكل)
+   Hero section (unified layout for Youth and Falcons)
    ===================================================== */
 @media (min-width: 861px) {
   .ap .ap-hero__title {
@@ -499,7 +499,7 @@ a.aud-card {
   max-width: 34rem;
   margin-top: 20px;
 }
-/* مستطيلات المربعات: الشكل نفسه في القسمين */
+/* Tag pills: same shape in both sections */
 .ap[data-theme="falcons"] .ap-hero .ap-tags li,
 .ap .ap-hero .ap-tags li {
   border-radius: 6px;
@@ -508,7 +508,7 @@ a.aud-card {
     var(--surface);
   border-color: rgb(var(--bronze-rgb) / 0.55);
 }
-/* الأزرار: الشكل نفسه في القسمين، وأبعد عن الكلام */
+/* Buttons: same shape in both sections, spaced further from text */
 .ap[data-theme="falcons"] .ap-hero .hero__actions .btn-primary,
 .ap[data-theme="falcons"] .ap-hero .hero__actions .btn-ghost,
 .ap .ap-hero .hero__actions .btn-primary,
@@ -521,7 +521,7 @@ a.aud-card {
   }
 }
 
-/* شباب أصيل: عرض أجمل للقوس (خط داخلي + هالات حول الأيقونة) */
+/* Youth: refined arch visual (inner frame + concentric halos around icon) */
 .ap[data-theme="youth"] .ap-hero__visual {
   border-color: rgb(var(--gold-rgb) / 0.45);
   box-shadow:
@@ -551,7 +551,7 @@ a.aud-card {
 }
 
 /* =====================================================
-   من العشّ إلى القمة: بلا ترقيم، بطاقات متساوية
+   "From Nest to Peak": unnumbered, equal-height cards
    ===================================================== */
 .ap .journey__card {
   height: 100%;
@@ -588,10 +588,10 @@ a.aud-card {
 }
 
 /* =====================================================
-   الهاتف: القائمة الرئيسية تنزلق من اليمين وتشغل نصف الشاشة
+   Mobile: slide-in drawer menu from the right occupying half viewport
    ===================================================== */
 @media (max-width: 760px) {
-  /* backdrop-filter يجعل الترويسة مرجعاً للعناصر الثابتة، فنعطّله هنا */
+  /* Disable backdrop-filter here so the header does not become a containing block for fixed elements */
   .ap .topbar {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -650,7 +650,7 @@ a.aud-card {
     transition: none;
   }
 }
-/* ---- سطح المكتب: مستطيلات متساوية وقصيرة ---- */
+/* ---- Desktop: equal, compact rectangles ---- */
 @media (min-width: 761px) {
   #path .journey {
     display: grid !important;
@@ -693,7 +693,7 @@ a.aud-card {
   }
 }
 
-/* ---- الجوال: بطاقات مدمجة، منفصلة، ومرتبة لليمين ---- */
+/* ---- Mobile: compact, separated, right-aligned cards ---- */
 @media (max-width: 760px) {
   #path .journey {
     display: flex !important;
@@ -751,9 +751,9 @@ a.aud-card {
 }
 
 /* =====================================================
-   بطاقات الصفحات الداخلية (شباب أصيل + صقور أصيل):
-   نفس حركة بطاقات «الأهداف العامة» — تكبير وارتفاع وتوهج ذهبي
-   الظهور يحتفظ بتأخره المتدرّج، والتكبير فوري
+   Inner page cards (Youth + Falcons):
+   Match "General Goals" card motion — scale up, lift, and golden glow.
+   Entrance keeps staggered delay; hover scale is immediate.
    ===================================================== */
 .ap .col {
   position: relative;
@@ -789,7 +789,7 @@ a.aud-card {
     inset 0 0 28px rgb(var(--gold-rgb) / 0.1),
     0 22px 34px rgb(var(--shadow-rgb) / 0.45);
 }
-/* لا تكبير عند اللمس على الجوال (يبقى توهج الحدّ) */
+/* No hover scale on touch devices (border glow remains) */
 @media (max-width: 760px) {
   .ap[data-theme] .col:hover,
   .ap[data-theme] .col:focus-within,
@@ -812,7 +812,7 @@ a.aud-card {
   }
 }
 
-/* زر «تواصل معنا» في مقدمة شباب أصيل وصقور أصيل بلون #c4b06d */
+/* "Contact Us" button in Youth and Falcons hero in #c4b06d */
 body .ap .ap-hero .hero__actions .btn-primary {
   background: #c4b06d;
   border-color: #c4b06d;
@@ -828,7 +828,7 @@ body .ap .ap-hero .hero__actions .btn-primary:focus-visible {
     0 0 42px rgb(196 176 109 / 0.28);
 }
 
-/* أيقونات شباب أصيل وصقور أصيل بلون #c4b06d كما في خارج الأقسام */
+/* Youth and Falcons icons in #c4b06d matching outer sections */
 body .ap .col__icon,
 body .ap .journey__icon,
 body .ap[data-theme] .col__icon,
@@ -846,7 +846,7 @@ body .ap[data-theme="falcons"] .journey__step .journey__icon {
   color: #c4b06d;
 }
 
-/* الزر الختامي «تواصل معنا» في صقور أصيل: مستطيل مثل شباب أصيل */
+/* Closing "Contact Us" button in Falcons: rectangular matching Youth */
 body .ap[data-theme="falcons"] .detail__join {
   border: 1px solid #c4b06d;
   border-radius: var(--radius-m);
@@ -862,7 +862,7 @@ body .ap[data-theme="falcons"] .detail__join:active {
   transform: scale(0.97) translateY(1px);
 }
 
-/* زر «تواصل معنا» الختامي في صقور أصيل: مستطيل مثل شباب أصيل (بنفس نصف القطر 3px) */
+/* Closing "Contact Us" button in Falcons: rectangular matching Youth (same 3px radius) */
 body [data-theme="falcons"] .detail__join,
 body .ap[data-theme="falcons"] .detail__join {
   border: 1px solid #c4b06d;
@@ -872,14 +872,14 @@ body .ap[data-theme="falcons"] .detail__join {
 }
 
 /* =====================================================
-   الموقع (الحاسوب والتابلت، ≥761px):
-   • بطاقات «مسارات البرنامج» (شباب أصيل) و«أربعة محاور» (صقور أصيل) بمقاس بطاقات
-     «الأهداف العامة للمركز»: نفس العرض والحشوة والزوايا وأحجام الخطوط وخانة الشعار
-   • الشعار بداخلها (وفي «من العشّ إلى القمة») بلا إطار
-   • «من العشّ إلى القمة»: ثلاثة مستطيلات بحجم واحد وبلا حواف ملونة
+   Desktop & Tablet (≥761px):
+   • "Program Tracks" (Youth) and "Four Pillars" (Falcons) cards match
+     "General Goals" cards: same width, padding, radius, typography, and icon slot
+   • Emblems inside them (and in "From Nest to Peak") have no frame
+   • "From Nest to Peak": three equal cards without colored borders
    ===================================================== */
 @media (min-width: 761px) {
-  /* ---- مقاس البطاقة ---- */
+  /* ---- Card dimensions ---- */
   .ap .cols {
     gap: clamp(14px, 2.4vw, 28px);
   }
@@ -912,7 +912,7 @@ body .ap[data-theme="falcons"] .detail__join {
     text-align: start;
   }
 
-  /* ---- الشعار بلا إطار (حتى عند المرور) ---- */
+  /* ---- Frameless emblem (including on hover) ---- */
   body .ap .col__icon,
   body .ap[data-theme] .col__icon,
   body .ap[data-theme] .col:hover .col__icon,
@@ -938,7 +938,7 @@ body .ap[data-theme="falcons"] .detail__join {
     filter: drop-shadow(0 0 12px rgb(196 176 109 / 0.35));
   }
 
-  /* ---- من العشّ إلى القمة: حجم واحد وبلا حواف ملونة ---- */
+  /* ---- From Nest to Peak: uniform size, no colored borders ---- */
   body .ap #path .journey {
     align-items: stretch !important;
     grid-auto-rows: 1fr;
@@ -961,7 +961,7 @@ body .ap[data-theme="falcons"] .detail__join {
   }
 }
 
-/* الشاشات الواسعة: البطاقات بعرض بطاقات الأهداف (290px) وفي المنتصف */
+/* Wide screens: cards match Goals card width (290px) and stay centered */
 @media (min-width: 1001px) {
   .ap .cols[data-count="6"] {
     grid-template-columns: repeat(3, minmax(0, 290px));
@@ -973,7 +973,7 @@ body .ap[data-theme="falcons"] .detail__join {
   }
 }
 
-/* صقور أصيل: الوهج في الصفحة الأولى يخفت قبل حافتها السفلى فلا يظهر خط لوني فاصل قبل الصفحة الثانية */
+/* Falcons: fade hero glow before bottom edge to avoid a hard color seam before section 2 */
 .ap[data-theme="falcons"] .ap-hero__glow {
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);

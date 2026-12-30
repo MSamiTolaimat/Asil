@@ -1,7 +1,7 @@
 /* =====================================================
-   الصفحة الرئيسية الواحدة — رحلة بالتمرير
-   الأقسام الخارجية بالسمة المشتركة (base)، وسمتا youth / falcons
-   تُطبَّقان على بطاقتي «من نستهدف» ولوحة التفاصيل (انظر Audience.css)
+   Single Home Page — Scrolling Journey
+   Outer sections share the base theme; youth / falcons themes
+   apply to the "Who We Serve" cards and detail panel (see Audience.css)
    ===================================================== */
 
 .home {
@@ -31,7 +31,7 @@ html {
   scroll-behavior: smooth;
 }
 
-/* ================= الترويسة ================= */
+/* ================= Header ================= */
 .topbar,
 .topbar *,
 .rail,
@@ -62,12 +62,12 @@ html {
   display: block;
   height: 46px;
   width: auto;
-  /* الشعار في الشريط أبيض دائماً */
+  /* Topbar logo is always white */
   fill: #fff;
-  /* لا نُظهره بتلاشٍ: يحلّ محل الشعار الصاعد من المقدمة فوراً */
+  /* No fade-in: immediately replaces the logo rising from the intro */
   transition-property: none;
 }
-/* أثناء المقدمة: الشعار الصاعد من صفحة الافتتاح هو الذي يستقر هنا */
+/* During intro: the logo rising from the splash screen settles here */
 .home--intro .topbar__word {
   opacity: 0;
 }
@@ -109,7 +109,7 @@ html {
   transform: scaleX(1);
 }
 
-/* ===== الخط المنزلق: على سطح المكتب يحلّ محل خط كل رابط ===== */
+/* ===== Sliding ink bar: replaces per-link underline on desktop ===== */
 .topbar__ink {
   display: none;
 }
@@ -195,7 +195,7 @@ html {
   transform: scale(0.92);
 }
 
-/* ================= شريط الرحلة (جانبي) — نقاط هلالية ================= */
+/* ================= Side Journey Rail — Moon Phase Dots ================= */
 .rail {
   position: fixed;
   top: 50%;
@@ -207,7 +207,7 @@ html {
   color: var(--text);
 }
 
-/* القائمة الرأسية للأطوار */
+/* Vertical list of moon phases */
 .rail__list {
   position: relative;
   display: flex;
@@ -219,7 +219,7 @@ html {
   list-style: none;
 }
 
-/* كل محطة تحتوي على الهلال + خط الوصل للطور التالي */
+/* Each stop contains the moon icon + connector line to the next phase */
 .rail__item {
   display: flex;
   flex-direction: column;
@@ -228,12 +228,12 @@ html {
   flex: 1 1 0;
 }
 
-/* المحطة الأخيرة لا تحتاج خط وصل بعدها */
+/* Last stop needs no trailing connector line */
 .rail__item:last-child {
   flex: 0 0 auto;
 }
 
-/* خط الوصل بين كل هلال والذي يليه — محصور بين الأشكال حصراً دون مجاورة */
+/* Connector line between consecutive moons — bounded strictly between icons */
 .rail__line {
   position: relative;
   width: 1.5px;
@@ -244,7 +244,7 @@ html {
   overflow: hidden;
 }
 
-/* الشعاع الذهبي الواصل: يمتد للأسفل بنعومة عند وصول الزائر للمحطة التالية */
+/* Lit golden beam: extends smoothly downward as the visitor reaches the next stop */
 .rail__line::after {
   content: "";
   position: absolute;
@@ -266,9 +266,9 @@ html {
   transform: scaleY(1);
 }
 
-/* ── أطوار القمر — SVG يرسم الهلال بدقة واحترافية ────────────────────
-   --phase : ثابت بحسب موضع النقطة (0=هلال رشيق → 1=بدر)
-   --lit   : 1=منير (مرّ عليه أو نشط)  |  0=خامد (لم يُزَر بعد)
+/* ── Moon phases — SVG renders the crescent accurately ──────────────
+   --phase : fixed by dot position (0=crisp crescent -> 1=full moon)
+   --lit   : 1=lit (visited or active) | 0=dim (not yet visited)
    ─────────────────────────────────────────────────────────────────── */
 .moon-svg {
   overflow: visible;
@@ -283,19 +283,19 @@ html {
   width: 24px;
   height: 24px;
 
-  /* اللون يُورَّث للـ SVG عبر currentColor */
+  /* Color inherited by SVG via currentColor */
   color: rgb(var(--gold-rgb) / calc(0.35 + 0.65 * var(--lit, 0)));
 
-  /* الشفافية: منيرة=واضحة | خامدة=خفية */
+  /* Opacity: lit=clear | dim=subtle */
   opacity: calc(0.28 + 0.72 * var(--lit, 0));
 
-  /* التوهّج الذهبي يظهر للمحطات المزارة والنشطة */
+  /* Golden glow appears on visited and active stops */
   filter: drop-shadow(
     0 0 calc(5px * var(--lit, 0) + 6px * var(--lit, 0) * var(--phase, 0))
     rgb(var(--gold-rgb) / 0.75)
   );
 
-  /* انحناء الهلال وتدرج الحجم الواضح */
+  /* Crescent tilt and progressive scale */
   transform:
     rotate(-15deg)
     scale(calc(0.85 + 0.3 * var(--phase, 0)));
@@ -307,7 +307,7 @@ html {
     transform  0.55s var(--ease);
 }
 
-/* الطور النشط الحالي: تمييز بتوهّج مضاعف وتكبير */
+/* Current active phase: emphasized with double glow and scale-up */
 .rail__dot[data-active] {
   color: var(--gold-hi);
   opacity: 1;
@@ -327,7 +327,7 @@ html {
   transform: rotate(-15deg) scale(calc(0.85 + 0.3 * var(--phase, 0)));
 }
 
-/* التسمية تظهر عند التحويم أو التفعيل */
+/* Label appears on hover or when active */
 .rail__label {
   position: absolute;
   right: calc(100% + 14px);
@@ -356,7 +356,7 @@ html {
   }
 }
 
-/* ================= قسم عام ================= */
+/* ================= Generic Section ================= */
 .sec {
   position: relative;
   overflow: hidden;
@@ -409,7 +409,7 @@ html {
   line-height: 1.95;
 }
 
-/* ظهور عند التمرير (يستعمل منحنى حركة كل سمة) */
+/* Scroll reveal (uses each theme's easing curve) */
 [data-reveal] {
   opacity: 0;
   transform: translateY(26px);
@@ -423,7 +423,7 @@ html {
   transform: none;
 }
 
-/* ================= ١) المكان ================= */
+/* ================= 1) Hero ================= */
 .hero {
   display: grid;
   align-items: center;
@@ -543,7 +543,7 @@ html {
   color: var(--accent-hi);
 }
 
-/* الشعار الكبير داخل القوس، مع شمس تغيب تحته */
+/* Large emblem inside the arch with a setting sun below it */
 .hero__visual {
   position: relative;
   display: grid;
@@ -560,7 +560,7 @@ html {
   color: var(--accent);
   opacity: 0.5;
 }
-/* الشمس تتنفّس ببطء: الأشعة تخفت وتتوهّج */
+/* Sun breathes slowly: rays dim and glow */
 .hero__arch .arch__rays {
   animation: sunBreath 6s ease-in-out infinite;
 }
@@ -569,7 +569,7 @@ html {
     opacity: 0.35;
   }
 }
-/* إطار مؤقت بنفس شكل القوس: حد برونزي رفيع وداخله سطح داكن */
+/* Temporary arch-shaped placeholder: thin bronze border with dark surface */
 .hero__placeholder {
   position: absolute;
   width: 80%;
@@ -602,7 +602,7 @@ html {
   color: var(--accent);
 }
 
-/* صورة المكان داخل إطار القوس؛ تتدرّج أسفلها إلى لون الخلفية */
+/* Venue photo inside the arch frame; fades into the background at the bottom */
 .hero__photo {
   position: relative;
   width: 80%;
@@ -644,7 +644,7 @@ html {
   }
 }
 
-/* دخول متدرّج للهيرو (backwards كي لا تُثبَّت القيمة النهائية) */
+/* Staggered hero entrance (backwards so final value is not locked) */
 .rise {
   animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   animation-delay: calc(0.1s + var(--i, 0) * 0.11s);
@@ -660,7 +660,7 @@ html {
   }
 }
 
-/* ================= التذييل ================= */
+/* ================= Footer ================= */
 .site-foot {
   padding: 48px clamp(18px, 5vw, 64px) 24px;
   border-top: 1px solid var(--line);
@@ -671,8 +671,8 @@ html {
 
 .site-foot__grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 0.7fr;
-  gap: 40px;
+  grid-template-columns: 1.4fr 0.9fr 0.85fr 0.7fr;
+  gap: 36px;
   width: min(100%, 1120px);
   margin-inline: auto;
   padding-bottom: 36px;
@@ -733,7 +733,7 @@ html {
   display: grid;
   gap: 10px;
 }
-/* مجموعتان: التواصل المباشر ثم وسائل التواصل الاجتماعي */
+/* Two groups: direct contact, then social media */
 .site-foot__social {
   display: grid;
   align-content: start;
@@ -773,7 +773,7 @@ html {
 .site-foot__info {
   display: grid;
   gap: 18px;
-  /* أوقات الدوام والعنوان: درجة واحدة (سطر من الوصف) تحت المسافة الأساسية؛ كانت درجتين فرُفعت درجة */
+  /* Hours and address: one line of description below base spacing (was two, raised by one) */
   margin: calc(34px + 1.9 * 0.85rem) 0 0;
   padding: 0;
   list-style: none;
@@ -822,7 +822,7 @@ html {
   text-underline-offset: 4px;
 }
 
-/* ================= الجوال والأجهزة اللوحية ================= */
+/* ================= Mobile & Tablets ================= */
 @media (max-width: 1100px) {
   .rail {
     display: none;
@@ -889,9 +889,20 @@ html {
   .site-foot__about {
     grid-column: 1 / -1;
   }
+  .site-foot__follow {
+    grid-column: 1 / -1;
+    padding-top: 20px;
+    border-top: 1px solid rgb(var(--cream-rgb) / 0.14);
+  }
+  .site-foot__follow .site-foot__socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+  }
 }
 
-/* ================= تقليل الحركة ================= */
+/* ================= Reduced Motion ================= */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -909,14 +920,14 @@ html {
   }
 }
 
-/* ===== توزيع قسم المكان: محتوى أكبر ===== */
+/* ===== Hero Layout: Larger Content ===== */
 .hero__inner {
   gap: clamp(28px, 5vw, 72px);
 }
 .hero__title {
-  font-size: clamp(2.4rem, 5.6vw, 5rem); /* كان حتى 4.4rem */
+  font-size: clamp(2.4rem, 5.6vw, 5rem); /* was up to 4.4rem */
 }
-/* القوس يكبر مع ارتفاع الشاشة دون أن يتجاوزها */
+/* Arch scales with viewport height without overflowing */
 .hero__visual {
   width: min(100%, 540px, calc(100svh - 69px - 88px));
 }
@@ -926,7 +937,7 @@ html {
   }
 }
 
-/* ===== مسافات بين النص والأزرار (القوس يبقى في منتصف الارتفاع) ===== */
+/* ===== Spacing between text and buttons (arch stays vertically centered) ===== */
 .hero__lead {
   margin-top: clamp(18px, 2.4vh, 28px);
 }
@@ -934,23 +945,23 @@ html {
   margin-top: clamp(24px, 3.5vh, 40px);
 }
 .hero__inner {
-  align-items: center; /* يبقى القوس متوسطاً بالنسبة لعمود النص */
+  align-items: center; /* Arch remains centered relative to the text column */
 }
 
 /* =====================================================
-   تحسينات الهيرو (RTL)
+   Hero Refinements (RTL)
    ===================================================== */
 
-/* ١) شريط النقاط الجانبي على اليمين (جهة بدء القراءة) والعناوين تظهر نحو المحتوى */
-/* (التعريفات الأساسية لـ .rail و .rail__label موجودة أعلاه) */
-/* على الشاشات الأضيق من ١٢٨٠ يتداخل مع النص، فيُخفى (الناف العلوي يكفي) */
+/* 1) Side dot rail on the right (reading start); labels open toward content */
+/* (Base definitions for .rail and .rail__label are above) */
+/* Hidden below 1280px to avoid overlapping text (top nav is sufficient) */
 @media (max-width: 1279px) {
   .rail {
     display: none;
   }
 }
 
-/* ٢) القوس بلا أيقونة ولا نص نائب: سطح داكن بتوهّج ذهبي من الأسفل (مكان الشمس) */
+/* 2) Arch without icon or placeholder text: dark surface with golden bottom glow (sun area) */
 .hero__placeholder {
   gap: 0;
 }
@@ -964,7 +975,7 @@ html {
     linear-gradient(to bottom, var(--surface), var(--surface));
 }
 
-/* ٣) هرمية النص: كتلة واحدة تبدأ من اليمين، والوصف أضيق من العنوان ومتوازن السطرين */
+/* 3) Text hierarchy: single right-aligned block; narrower balanced lead */
 .hero__copy {
   text-align: start;
 }
@@ -977,7 +988,7 @@ html {
   text-wrap: balance;
 }
 
-/* ===== انضباط كتلة النص: الوصف يبدأ من حافة العنوان نفسها ولا يمتد أبعد منه ===== */
+/* ===== Text block alignment: lead starts flush with title edge ===== */
 .hero__copy {
   justify-self: start;
   text-align: start;
@@ -991,10 +1002,9 @@ html {
   text-wrap: balance;
 }
 
-/* ===== وصل المكان بـ«من نحن»: الضوء لا ينقطع عند حافة القسم =====
-   كان الوهج الذهبي القوي (.28) يلامس حافة الهيرو السفلى ثم يبدأ «من نحن» بخلفية داكنة،
-   فيظهر قطع حادّ. الآن يخفت الوهج قبل الحافة، ويلتقي عندها مع وهج «من نحن» العلوي
-   (نفس الشكل والشدة .07 معكوساً) فيبدوان ضوءاً واحداً متصلاً. */
+/* ===== Seamless hero-to-About transition: continuous lighting =====
+   Previously the strong bottom glow (.28) stopped abruptly at the dark About top edge.
+   Now it fades before the edge and meets About's matching top glow (.07) smoothly. */
 .hero__glow {
   background:
     radial-gradient(
@@ -1013,17 +1023,17 @@ html {
       transparent 70%
     );
 }
-/* «مرّر»: أخفّ حضوراً كي لا تنافس الانتقال */
+/* Scroll cue: softer presence so it does not compete with the transition */
 .scroll-cue {
   opacity: 0.75;
 }
 
 /* =====================================================
-   وصل «المكان» بـ«من نحن» دون عنصر وسيط:
-   إزالة الحدّ نفسه بدل إضافة شيء فوقه
+   Seamless hero-to-About blend without an extra element:
+   remove the hard edge itself instead of overlaying it
    ===================================================== */
 
-/* ١) النقش يخفت رأسياً قبل الحافة، فلا ينتهي بحدّ مرئي */
+/* 1) Pattern fades vertically before the bottom edge */
 .hero__pattern {
   -webkit-mask-image:
     radial-gradient(circle at 30% 45%, #000, transparent 72%),
@@ -1039,14 +1049,14 @@ html {
   z-index: 1;
 }
 .sec.about {
-  padding-top: clamp(36px, 6vh, 64px);
+  padding-top: clamp(48px, 8vh, 88px);
 }
 
 /* =====================================================
-   الهاتف: بلا صورة القوس، والنص في منتصف الشاشة
+   Mobile: hide arch visual, center text in viewport
    ===================================================== */
 @media (max-width: 920px) {
-  /* القسم بقدر الشاشة، والنص في منتصفها (مع تعويض الترويسة الثابتة أعلاها) */
+  /* Full-viewport section with centered text (offsetting sticky header) */
   .hero {
     min-height: 100vh;
     min-height: 100svh;
@@ -1068,7 +1078,7 @@ html {
   .hero__actions {
     justify-content: center;
   }
-  /* خط أكبر وبنسبة متناسبة بين الجملتين (العنوان ≈ ٢٫٥ × الوصف) */
+  /* Larger type with proportional scale (title ≈ 2.5 × lead) */
   .hero__title {
     font-size: clamp(2.6rem, 12vw, 4.2rem);
     line-height: 1.25;
@@ -1080,7 +1090,7 @@ html {
 }
 
 /* =====================================================
-   أزرار المكان: بحجم واحد، وتوهج متماثل عند وضع المؤشر فقط
+   Hero buttons: uniform size, matching glow on hover only
    ===================================================== */
 .hero__actions .btn-primary,
 .hero__actions .btn-ghost {
@@ -1103,10 +1113,10 @@ html {
 }
 
 /* =====================================================
-   الهاتف: العنوان في الأعلى، الوصف قريب تحته، والأزرار أنزل بمسافة مريحة
+   Mobile: title at top, lead close below, buttons spaced comfortably lower
    ===================================================== */
 @media (max-width: 920px) {
-  /* الكتلة تبدأ من أعلى القسم (بدل توسّطه) فيرتفع العنوان بوضوح */
+  /* Align block to top of section so the title sits higher */
   .hero {
     align-items: start;
   }
@@ -1127,8 +1137,8 @@ html {
 }
 
 /* =====================================================
-   أزرار المكان: «تواصل معنا» بنفس مظهر «ابدأ الرحلة»،
-   وكلاهما يتوهج عند وضع المؤشر عليه فقط
+   Hero buttons: "Contact Us" matches "Start Journey",
+   both glow on hover only
    ===================================================== */
 .hero .hero__actions .btn-primary,
 .hero .hero__actions .btn-ghost {
@@ -1150,8 +1160,8 @@ html {
 }
 
 /* =====================================================
-   أزرار «تواصل معنا» في كل الموقع: بلون #c4b06d
-   (الشريط العلوي + المكان + الصفحات الداخلية)
+   All "Contact Us" buttons site-wide: #c4b06d
+   (Topbar + Hero + inner pages)
    ===================================================== */
 .topbar__cta,
 .hero__actions .btn-primary,
@@ -1175,9 +1185,9 @@ html {
 }
 
 /* =====================================================
-   كل أزرار الموقع: عند مرور المؤشر توهج بلون #c4b06d فقط،
-   دون تغيير لون الخلفية أو النص أو الحدّ
-   (يُستثنى زر «تواصل معنا» فيبقى كما هو)
+   All site buttons: hover adds #c4b06d glow only,
+   without changing background, text, or border color
+   (Except "Contact Us", which keeps its existing behavior)
    ===================================================== */
 body .btn-ghost:hover,
 body .btn-ghost:focus-visible,
@@ -1199,7 +1209,7 @@ body .btn-primary:focus-visible {
     0 0 22px rgb(196 176 109 / 0.55),
     0 0 42px rgb(196 176 109 / 0.28);
 }
-/* زر «تواصل معنا»: كما كان (أفتح قليلاً مع توهج) */
+/* "Contact Us" button: unchanged (slightly lighter with glow) */
 body .hero__actions .btn-primary:hover,
 body .hero__actions .btn-primary:focus-visible,
 body .hero .hero__actions .btn-primary:hover,
@@ -1263,7 +1273,7 @@ body .p-modal__close:focus-visible {
   background: transparent;
 }
 
-/* خلفية ذهبية خفيفة تحت التوهج للأزرار الشفافة (الأزرار المصمتة تبقى مصمتة) */
+/* Subtle golden tint under glow for transparent buttons (solid buttons stay solid) */
 body .btn-ghost:hover,
 body .btn-ghost:focus-visible,
 body .hero .hero__actions .btn-ghost:hover,
@@ -1282,7 +1292,7 @@ body .p-modal__close:focus-visible {
 }
 
 /* =====================================================
-   القائمة الجانبية (شريط المحطات / الأقمار) على اليمين، والتسمية تنفتح نحو المحتوى (يسار النقطة)
+   Side rail (moon phase stops) on the right; labels open inward (to the left)
    ===================================================== */
 .rail {
   inset-inline-start: auto;
@@ -1298,16 +1308,16 @@ body .p-modal__close:focus-visible {
   right: calc(100% + 14px);
 }
 
-/* ===== كشف العنوان من خلف خط أفقي غير مرئي ===== */
+/* ===== Title line reveal from behind an invisible horizontal mask ===== */
 .reveal-line {
   display: block;
   overflow: hidden;
-  /* تعويض حشوة السطر الداخلي حتى لا يتغيّر تباعد العنوان */
+  /* Compensate inner line padding so heading line spacing stays unchanged */
   margin-block: -0.18em -0.28em;
 }
 .reveal-line__in {
   display: block;
-  /* متّسع للشدّة والنقاط وذيول الحروف كي لا يقصّها القناع */
+  /* Extra clearance for diacritics, dots, and descenders so the mask does not clip them */
   padding-block: 0.18em 0.28em;
   animation: line-reveal 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(0.15s + var(--line, 0) * 0.16s);
@@ -1320,7 +1330,7 @@ body .p-modal__close:focus-visible {
     transform: translateY(0);
   }
 }
-/* تنتظر الحركة انتهاء المقدمة حتى لا تجري خلفها دون أن تُرى */
+/* Wait for intro to finish so the animation is not wasted behind it */
 .home--intro .reveal-line__in,
 .home--intro .hero__copy .rise {
   animation-play-state: paused;
@@ -1331,7 +1341,7 @@ body .p-modal__close:focus-visible {
   }
 }
 
-/* ===== الهيرو: النص في الوسط وتحته الصورة الجماعية ===== */
+/* ===== Hero: centered text above group photo ===== */
 .home main > .sec.hero.hero--photo {
   display: block;
   min-height: 0;
@@ -1389,7 +1399,7 @@ body .p-modal__close:focus-visible {
   }
 }
 
-/* «من نحن» يتابع الشاشة الأولى مباشرة (المعرّف يتغلّب على المسافة العامة للأقسام) */
+/* Clearer spacing between Hero and About (ID selector overrides generic section spacing) */
 .home main > section#about {
-  padding-top: clamp(12px, 2vw, 28px);
+  padding-top: clamp(48px, 8vh, 88px);
 }

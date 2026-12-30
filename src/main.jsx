@@ -8,10 +8,11 @@ import "@fontsource/el-messiri/700.css";
 import "./styles/fonts.css";
 import "./styles/tokens.css";
 import App from "./app/App";
-// آخر استيراد: تصغير البطاقات على الهاتف (يتغلّب على ما قبله بترتيب المصدر)
+// Last import: compact card sizing on mobile (overrides earlier rules by source order)
 import "./styles/mobile-compact.css";
-// مسافات الأقسام: بعد كل ما سبق
+// Section spacing: loaded after all preceding styles
 import "./styles/sections.css";
+import "./styles/mobile-perf.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>

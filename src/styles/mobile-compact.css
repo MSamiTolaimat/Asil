@@ -1,15 +1,15 @@
 /* =====================================================
-   تصغير البطاقات وإراحة العين على شاشة الهاتف
+   Compact Cards & Visual Comfort on Mobile Screens
    -----------------------------------------------------
-   • ملف إضافي فقط: لم يُعدَّل أي كود أو ميزة أو سلوك في بقية الملفات.
-   • يُحمَّل آخراً (انظر main.jsx) فيتغلّب على القواعد السابقة بترتيب المصدر.
-   • يعمل فقط على الهاتف (≤ 760px)؛ الحاسوب والتابلت كما هما.
-   • الحركات والتأثيرات (hover / reveal / transitions) لم تُمَس؛ المقاسات فقط.
+   • Additive stylesheet only: no code, feature, or behavior changes elsewhere.
+   • Loaded last (see main.jsx) to override earlier rules by source order.
+   • Applies strictly to mobile (≤ 760px); desktop and tablet are unaffected.
+   • Animations and effects (hover / reveal / transitions) are untouched; sizing only.
    ===================================================== */
 
 @media (max-width: 760px) {
   :root {
-    /* المسافة بين الكلام والأزرار في الشاشة الرئيسية والصفحات الداخلية */
+    /* Spacing between copy and buttons on hero and inner pages */
     --text-to-btn: calc(30px + 2 * 1.8 * clamp(1.15rem, 4.8vw, 1.5rem));
   }
 
@@ -19,7 +19,7 @@
     padding-inline: 16px;
   }
 
-  /* ---------- الأقسام: مسافات رأسية أهدأ، بلا إجبار على ملء الشاشة ---------- */
+  /* ---------- Sections: calmer vertical spacing, no forced full-height ---------- */
   .sec:not(.contact):not(.about) {
     min-height: 0;
     padding-block: 64px;
@@ -30,7 +30,7 @@
     padding-block: 64px;
     padding-inline: 16px;
   }
-  /* انتقال اللون العلوي يتبع ارتفاع الحشوة الجديدة */
+  /* Top color transition follows the new padding height */
   .sec[style*="--prev-bg"]::before {
     height: 64px;
   }
@@ -54,7 +54,7 @@
     font-size: 0.85rem;
   }
 
-  /* ---------- الأهداف ---------- */
+  /* ---------- Goals ---------- */
   .goals__goals {
     gap: 10px;
   }
@@ -87,7 +87,7 @@
     line-height: 1.65;
   }
 
-  /* ---------- من نحن ---------- */
+  /* ---------- About ---------- */
   .about__cards {
     gap: 12px;
   }
@@ -118,7 +118,7 @@
     line-height: 1.85;
   }
 
-  /* ---------- الركائز ---------- */
+  /* ---------- Pillars ---------- */
   .pillars {
     gap: 10px;
   }
@@ -139,7 +139,7 @@
     line-height: 1.6;
   }
 
-  /* ---------- المسارات والدرب (بطاقات .col و .journey__card) ---------- */
+  /* ---------- Tracks & Journey (.col and .journey__card) ---------- */
   .cols,
   .ap .cols {
     gap: 8px;
@@ -186,31 +186,39 @@
     line-height: 1.55;
   }
 
-  /* ---------- المسار الزمني الرأسي ---------- */
+  /* ---------- Vertical Timeline ("What We Offer") ----------
+     Smaller than tablet size to align with About and Tracks cards on mobile */
   .tl {
-    --med: 72px;
-    row-gap: 34px;
+    --med: 52px;
+    row-gap: 20px;
   }
   .tl__item {
-    gap: 26px;
+    gap: 14px;
+  }
+  .tl__node {
+    box-shadow:
+      0 0 0 4px var(--bg-deep),
+      0 0 0 5px rgb(var(--gold-rgb) / 0.25),
+      0 0 16px rgb(var(--gold-rgb) / 0.18),
+      inset 0 0 12px rgb(var(--gold-rgb) / 0.14);
   }
   .tl__art,
   .tl__node .icon {
-    width: 36px;
-    height: 36px;
+    width: 24px;
+    height: 24px;
   }
   .tl__body h3 {
-    font-size: 1.12rem;
-    line-height: 1.5;
+    font-size: 0.98rem;
+    line-height: 1.45;
   }
   .tl__body p {
-    margin-top: 6px;
-    font-size: 0.94rem;
-    line-height: 1.75;
+    margin-top: 4px;
+    font-size: 0.84rem;
+    line-height: 1.65;
   }
 
-  /* ---------- بطاقات «أقسامنا» (قواعدها الأصلية بـ !important) ----------
-     الحجم يتبع الكتابة: لا ارتفاع أدنى، وحشوة ومسافة بين الكلام والزر بنسبة الخط */
+  /* ---------- "Our Sections" cards (original rules use !important) ----------
+     Height follows content: no min-height, proportional padding and button gap */
   .aud-card {
     min-height: 0 !important;
   }
@@ -238,14 +246,14 @@
     font-size: 0.86rem !important;
   }
 
-  /* ---------- وسوم الصفحة الداخلية ---------- */
+  /* ---------- Inner page tags ---------- */
   .ap-tags li {
     min-height: 34px;
     padding: 4px 8px;
     font-size: 0.82rem;
   }
 
-  /* ---------- شجرة الشكر ---------- */
+  /* ---------- Thanks tree ---------- */
   .thx-card {
     padding: 18px 18px 14px;
   }
@@ -269,7 +277,7 @@
   }
 }
 
-/* هواتف ضيقة جداً */
+/* Very narrow phones */
 @media (max-width: 380px) {
   .sec:not(.contact):not(.about),
   .sec.about {
@@ -282,11 +290,18 @@
   }
 }
 
+/* Mobile-only menu elements: hidden on desktop */
+.topbar__backdrop,
+.drawer__head,
+.drawer__socials {
+  display: none;
+}
+
 /* =====================================================
-   الهاتف: القائمة الجانبية + الصفحة الأولى في «شباب أصيل / صقور أصيل»
+   Mobile: Slide-in drawer + Hero layout for Youth / Falcons
    ===================================================== */
 @media (max-width: 760px) {
-  /* الترويسة: بلا backdrop-filter كي تتثبّت القائمة على الشاشة كلها (لا على الترويسة) */
+  /* Header: disable backdrop-filter so the drawer fixes to the viewport instead of header */
   .topbar,
   .ap .topbar {
     -webkit-backdrop-filter: none;
@@ -294,14 +309,38 @@
     background: rgb(var(--bg-deep-rgb) / 0.96);
   }
 
-  /* الشعار على اليمين وزر القائمة على اليسار، وفوق القائمة */
+  /* Logo on right, toggle button on left, stacked above the drawer */
   .topbar__toggle,
   .ap .topbar__toggle {
     position: relative;
-    z-index: 1000;
+    z-index: 1001;
   }
 
-  /* القائمة: من اليسار، بطول الصفحة كلها وبنصف عرضها */
+  /* Dimmed blurred backdrop that closes the drawer when tapped */
+  .topbar__backdrop,
+  .ap .topbar__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 998;
+    background: rgb(14 26 32 / 0.58);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.32s ease,
+      visibility 0.32s ease;
+  }
+  .topbar__backdrop.is-open,
+  .ap .topbar__backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* Drawer: slides from left with dark glass surface and thin gold border */
   .topbar__nav,
   .ap .topbar__nav {
     position: fixed !important;
@@ -309,8 +348,8 @@
     bottom: 0 !important;
     left: 0 !important;
     right: auto !important;
-    width: 50vw !important;
-    min-width: 180px !important;
+    width: min(76vw, 300px) !important;
+    min-width: 220px !important;
     max-width: 100vw !important;
     height: 100dvh !important;
     max-height: none !important;
@@ -319,22 +358,28 @@
     flex-direction: column !important;
     align-items: stretch !important;
     justify-content: flex-start !important;
-    gap: 2px !important;
-    padding: 76px 18px 24px !important;
+    gap: 4px !important;
+    padding: 0 20px 24px !important;
     border: 0 !important;
     border-inline-start: 0 !important;
-    border-inline-end: 1px solid var(--line) !important;
+    border-inline-end: 1px solid rgb(var(--gold-rgb) / 0.35) !important;
     border-radius: 0 !important;
-    background: var(--bg-2, #588ea2) !important;
-    box-shadow: 14px 0 36px rgb(var(--shadow-rgb) / 0.4) !important;
+    background: linear-gradient(
+      165deg,
+      rgb(38 62 72 / 0.96) 0%,
+      rgb(56 88 102 / 0.94) 100%
+    ) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    backdrop-filter: blur(18px) !important;
+    box-shadow: 18px 0 44px rgb(var(--shadow-rgb) / 0.5) !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
-    z-index: 999 !important;
+    z-index: 1000 !important;
     transition:
-      transform 0.35s var(--ease-drawer, cubic-bezier(0.2, 0.7, 0.2, 1)),
-      visibility 0.35s !important;
+      transform 0.38s cubic-bezier(0.22, 0.8, 0.25, 1),
+      visibility 0.38s !important;
   }
-  /* مغلقة: خارج الشاشة يساراً (تنزلق عند الفتح) */
+  /* Closed: off-screen to the left (slides in when opened) */
   .topbar__nav:not(.is-open):not([data-open="true"]),
   .ap .topbar__nav:not(.is-open):not([data-open="true"]) {
     display: flex !important;
@@ -348,22 +393,158 @@
     visibility: visible !important;
     opacity: 1 !important;
   }
-  .topbar__nav a,
-  .topbar__nav button,
-  .ap .topbar__nav a,
-  .ap .topbar__nav button {
-    padding: 12px 6px !important;
-    font-size: 1rem !important;
-    line-height: 1.4 !important;
+
+  /* Drawer header: Asil wordmark aligned with the close × button */
+  .drawer__head {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 66px;
+    margin-bottom: 12px;
+    padding-inline-end: 44px;
+    border-bottom: 1px solid rgb(var(--cream-rgb) / 0.14);
   }
-  .topbar__cta,
-  .ap .topbar__cta {
-    margin-top: 12px !important;
-    text-align: center !important;
+  .drawer__head img,
+  .drawer__head svg {
+    display: block;
+    height: 36px;
+    width: auto;
+    filter: brightness(0) invert(1);
   }
 
-  /* الصفحة الأولى في التميز الجامعي والقدوة وصقور أصيل: مطابقة للشاشة الرئيسية
-     (الكتلة في منتصف الشاشة، ونفس خطوط ومسافات العنوان ← الجملة ← الأزرار) */
+  /* Hide desktop sliding navbar indicator inside vertical drawer */
+  .topbar__nav .nav-ink {
+    display: none !important;
+  }
+
+  /* Links: touch-friendly with light divider and staggered entrance */
+  .topbar__nav .topbar__link,
+  .ap .topbar__nav .topbar__link {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 46px !important;
+    padding: 10px 14px !important;
+    border-radius: 8px !important;
+    border-bottom: 1px solid rgb(var(--cream-rgb) / 0.08) !important;
+    border-inline-start: 3px solid transparent !important;
+    font-size: 1.02rem !important;
+    line-height: 1.35 !important;
+    color: var(--cream) !important;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition:
+      opacity 0.28s ease,
+      transform 0.34s cubic-bezier(0.22, 0.8, 0.25, 1),
+      background-color 0.22s ease,
+      color 0.22s ease !important;
+  }
+  .topbar__nav .topbar__link::after,
+  .ap .topbar__nav .topbar__link::after {
+    display: none !important;
+  }
+  .topbar__nav.is-open .topbar__link,
+  .ap .topbar__nav.is-open .topbar__link {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--d, 0) * 45ms + 70ms), calc(var(--d, 0) * 45ms + 70ms), 0s, 0s !important;
+  }
+  /* Highlight the currently active section clearly */
+  .topbar__nav .topbar__link[data-current],
+  .ap .topbar__nav .topbar__link[data-current] {
+    background: rgb(var(--gold-rgb) / 0.14) !important;
+    border-inline-start-color: var(--gold) !important;
+    color: var(--gold-hi) !important;
+  }
+  .topbar__nav .topbar__link:active,
+  .ap .topbar__nav .topbar__link:active {
+    background: rgb(var(--gold-rgb) / 0.18) !important;
+  }
+
+  /* Contact Us CTA: pinned to drawer bottom above social icons */
+  .topbar__nav .topbar__cta,
+  .ap .topbar__nav .topbar__cta {
+    margin-top: auto !important;
+    padding: 11px 18px !important;
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    border: 1px solid var(--accent) !important;
+    border-radius: var(--radius-m) !important;
+    background: var(--accent) !important;
+    color: var(--accent-ink) !important;
+    font-size: 0.98rem !important;
+    font-weight: 500 !important;
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.34s cubic-bezier(0.22, 0.8, 0.25, 1),
+      background-color 0.2s ease !important;
+  }
+  .topbar__nav.is-open .topbar__cta,
+  .ap .topbar__nav.is-open .topbar__cta {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--d, 5) * 45ms + 90ms), calc(var(--d, 5) * 45ms + 90ms), 0s !important;
+  }
+
+  /* Quick social icon row below the CTA button */
+  .drawer__socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgb(var(--cream-rgb) / 0.12);
+  }
+  .drawer__socials a {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0 !important;
+    border-radius: 50%;
+    border: 1px solid rgb(var(--gold-rgb) / 0.35);
+    color: var(--gold-hi);
+    background: rgb(var(--cream-rgb) / 0.04);
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.15s ease;
+  }
+  .drawer__socials a .icon {
+    width: 18px;
+    height: 18px;
+  }
+  .drawer__socials a:active {
+    transform: scale(0.92);
+    background: rgb(var(--gold-rgb) / 0.18);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .topbar__backdrop,
+    .topbar__nav,
+    .ap .topbar__nav,
+    .topbar__nav .topbar__link,
+    .ap .topbar__nav .topbar__link,
+    .topbar__nav .topbar__cta,
+    .ap .topbar__nav .topbar__cta {
+      transition: none !important;
+      transform: none !important;
+    }
+    .topbar__nav.is-open .topbar__link,
+    .ap .topbar__nav.is-open .topbar__link,
+    .topbar__nav.is-open .topbar__cta,
+    .ap .topbar__nav.is-open .topbar__cta {
+      opacity: 1 !important;
+    }
+  }
+
+  /* Inner page hero (University Excellence, Role Model, Falcons): matches home hero
+     (centered block with identical font sizes and Title -> Lead -> Buttons spacing) */
   .ap .sec.ap-hero {
     min-height: calc(100svh - 69px) !important;
     justify-content: center;
@@ -420,25 +601,25 @@
     padding-top: 36px;
   }
 
-  /* الرئيسية: الشاشة الأولى تنتهي عند الأزرار، فلا تظهر الإحصائيات */
+  /* Home: first screen ends at the buttons so stats do not peek in */
   .sec.hero:not(.contact):not(.about) {
     min-height: calc(100svh - 69px);
-    /* حشوة متماثلة + توسيط عمودي: الكتلة (عنوان ← جملة ← أزرار) في منتصف الشاشة */
+    /* Balanced padding + vertical centering: Title -> Lead -> Buttons centered */
     align-items: center;
     padding-block: 24px;
   }
   .hero .hero__copy {
     padding-top: 0;
   }
-  /* الأزرار تنزل درجتين (سطرين من الجملة) لتحت عن النص */
+  /* Push buttons two line-heights below the lead text */
   .hero .hero__actions {
     margin-top: var(--text-to-btn);
   }
 }
 
 /* =====================================================
-   الهاتف: بطاقات «مسارات البرنامج» (شباب أصيل) و«أربعة محاور» (صقور أصيل)
-   بنفس مقاس بطاقات «الأهداف العامة للمركز» والشعار داخلها بلا إطار
+   Mobile: "Program Tracks" (Youth) and "Four Pillars" (Falcons) cards
+   Match "General Goals" card sizing with frameless emblems
    ===================================================== */
 @media (max-width: 760px) {
   .ap .cols {
@@ -462,7 +643,7 @@
     line-height: 1.65;
   }
 
-  /* الشعار: بلا إطار ولا خلفية، بحجم أكبر وتوهّج ذهبي هادئ */
+  /* Emblem: no border or background, larger with soft gold glow */
   body .ap .col__icon,
   body .ap[data-theme] .col__icon {
     --emb-hi: #efdfa3;
@@ -484,7 +665,7 @@
 }
 
 /* =====================================================
-   الهاتف: «من العشّ إلى القمة» — مستطيلات بحجم واحد وبلا حواف ملونة
+   Mobile: "From Nest to Peak" — uniform rectangles without colored borders
    ===================================================== */
 @media (max-width: 760px) {
   #path .journey {
@@ -509,14 +690,14 @@
     border-radius: 12px !important;
     box-shadow: none !important;
   }
-  /* لا يتلوّن الحدّ ولا يتوهّج عند اللمس */
+  /* No border color change or glow on tap */
   body .ap #path .journey__card:hover,
   body .ap #path .journey__card:focus-within {
     border-color: var(--line) !important;
     box-shadow: none !important;
     transform: none !important;
   }
-  /* شعار الدرب بلا إطار أيضاً */
+  /* Journey emblem without frame as well */
   body .ap #path .journey__icon,
   body .ap[data-theme] #path .journey__step .journey__icon {
     --emb-hi: #efdfa3;
@@ -547,8 +728,8 @@
 }
 
 /* =====================================================
-   بطاقة «تواصل معنا»: أزرارها بلا أي تأثير عند مرور المؤشر
-   (لا توهج ولا تغيّر لون ولا حركة؛ تبقى بمظهرها العادي)
+   "Contact Us" card: buttons have no hover effect
+   (No glow, color shift, or movement; remain in default appearance)
    ===================================================== */
 body .ct-card .ct-submit:hover,
 body .ct-card .ct-submit:focus-visible {
@@ -592,8 +773,8 @@ body .ct-quick__btn:focus-visible {
 }
 
 /* =====================================================
-   الهاتف: «الأهداف العامة للمركز» — كل بطاقتين جنباً إلى جنب
-   عناوين مختصرة، والأيقونة فوق النص (البنية نفسها في الحاسوب لم تتغير)
+   Mobile: "General Goals" — two cards per row
+   Shortened titles, icon stacked above text (desktop layout unchanged)
    ===================================================== */
 @media (max-width: 760px) {
   .goals__goals {
@@ -642,9 +823,9 @@ body .ct-quick__btn:focus-visible {
 }
 
 /* =====================================================
-   الهاتف: بطاقات «المسارات / المحاور» في التميز الجامعي والقدوة وصقور أصيل
-   كل بطاقتين جنباً إلى جنب (كما في الأهداف العامة بالرئيسية): الشعار فوق والنص تحته.
-   «من العشّ إلى القمة» (صقور أصيل) تبقى مستطيلات تحت بعض بقواعدها الخاصة أعلاه
+   Mobile: "Tracks / Pillars" cards in University Excellence, Role Model & Falcons
+   Two cards per row (matching General Goals on home): emblem above text.
+   "From Nest to Peak" (Falcons) stays stacked via its own rules above.
    ===================================================== */
 @media (max-width: 760px) {
   body .ap .cols,
@@ -682,7 +863,7 @@ body .ct-quick__btn:focus-visible {
     line-height: 1.6 !important;
     text-align: center;
   }
-  /* قوائم المسارات: تبقى بنقاطها، يمين النص، بخط أصغر */
+  /* Track lists: keep bullets, aligned to text start, smaller font */
   body .ap[data-theme] .col ul {
     align-self: stretch;
     margin: 2px 0 0;
@@ -694,14 +875,14 @@ body .ct-quick__btn:focus-visible {
 }
 
 /* =====================================================
-   أزرار «اكتشف المسار» في بطاقات أقسامنا: بشكل أزرار الموقع (الشكل فقط)
-   نفس استدارة وحدّ أزرار «ابدأ الرحلة / تواصل معنا» بلا كبسولة ولا ظل برونزي سفلي؛
-   الألوان والأحجام والتوهج عند المرور كما هي
+   "Explore Track" buttons in section cards: match site button shape only
+   Same radius and border as "Start Journey / Contact Us" without pill or bronze bottom shadow;
+   colors, sizes, and hover glow remain unchanged
    ===================================================== */
 body .aud-card .aud-card__btn,
 body .aud-card[data-theme] .aud-card__btn {
   border: 1px solid var(--accent) !important;
-  border-radius: 3px !important; /* استدارة زر التميز الجامعي والقدوة (لا تتبع استدارة سمة الصقور) */
+  border-radius: 3px !important; /* Match University Excellence / Role Model button radius (ignore Falcons theme radius) */
   box-shadow: none !important;
   font-weight: 400 !important;
 }
@@ -713,7 +894,7 @@ body .aud-card[data-theme] .aud-card__btn:hover {
     0 0 42px rgb(196 176 109 / 0.28) !important;
 }
 
-/* ===== مسافة موحّدة بين أقسام الرئيسية ===== */
+/* ===== Unified spacing between home sections ===== */
 :root {
   --sec-space: 64px;
 }

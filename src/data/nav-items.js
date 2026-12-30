@@ -1,4 +1,4 @@
-/** عناصر التنقل الموحّد مرتبة بحسب ظهور الأقسام في الصفحة الرئيسية. */
+/** Unified navigation items ordered by section appearance on the home page. */
 export const NAV_ITEMS = [
   { id: "about", label: "من نحن" },
   { id: "tracks", label: "مسارات البرنامج" },
@@ -6,5 +6,5 @@ export const NAV_ITEMS = [
   { id: "gallery", label: "من أيامنا" },
   { id: "thanks", label: "لوحة أصيل" },
 ];
-/** زر الناف الذهبي: التواصل (لا تسجيل عبر الموقع) */
+/** Gold nav button: Contact (no on-site registration) */
 export const NAV_CTA = { id: "contact", label: "تواصل معنا" };

@@ -1,25 +1,25 @@
 /**
- * محتوى قسمي «ماذا نقدم» و«من نستهدف».
- * كل النصوص هنا قابلة للتعديل دون لمس المكوّنات.
+ * Content for the "What We Offer" and "Who We Serve" sections.
+ * All text here can be edited without touching components.
  *
- * الصور: ضع ملفاتك في  public/gallery/  ثم اكتب مسارها في src، مثلاً:
+ * Images: place your files in public/gallery/ and set their path in src, e.g.:
  *   { caption: "حلقة القراءة", src: "/gallery/youth-reading.jpg" }
- * وما دام src يساوي null تظهر صورة بديلة (placeholder).
+ * While src is null, a placeholder image is displayed.
  */
 
-/* أهداف المؤسسة (تظهر كشرائح في أول الصفحة وفي قسم «ما أهدافنا»)
-   label: نص قصير للشريحة · text: النص الكامل · icon: من Icon.jsx */
-/* من نحن */
+/* Organization goals (shown as chips at the top of the page and in "Our Goals")
+   label: short chip text · text: full text · icon: from Icon.jsx */
+/* About Us */
 export const ABOUT = {
   definition:
     "مسيرةٌ تربويةٌ ومهاريةٌ متكاملة تصنعُ قادةً واعينَ، متقنينَ لأدواتِ عصرِهم، ومؤثّرينَ في نهضةِ مجتمعِهم.",
-  /* معنى اسم «أصيل» كما تقرّه المؤسسة. اتركه "" فلا يظهر السطر. */
+  /* Meaning of the name "Aseel" as approved by the organization. Leave "" to hide the line. */
   nameMeaning: "",
-  /* رؤية أصيل: جملة واحدة. اتركها "" فلا تظهر البطاقة.
-     (نص افتراضي مبني على أهداف أصيل، عدّله بما تقرّه المؤسسة) */
+  /* Aseel's vision: one sentence. Leave "" to hide the card.
+     (Default text based on Aseel's goals; edit to match the approved wording) */
   vision:
     "بناء نموذج رائد ومتميز للطالب الجامعي المسلم، عبر بناء شخصية تجمع بين العمق الإيماني، والرسوخ الفكري، مع التركيز على امتلاك المهارات العلمية والقيادية التي تجعل من الطالب قادرًا على المنافسة في سوق العمل والنهوض بالمجتمع.",
-  /* رسالة أصيل: تظهر في بطاقة «رسالتنا» بجانب الرؤية. اتركها "" فلا تظهر البطاقة. */
+  /* Aseel's mission: shown in the "Our Mission" card next to Vision. Leave "" to hide the card. */
   mission:
     "تمكين طلاب أصيل من خلال برنامج متكامل، يستند إلى التأصيل الشرعي والمنهج الوسطي المعتمد على الوحي، يعتمد على الدليل والحوار البناء بعيدًا عن التجاذبات والانحرافات، والتأهيل العملي والبدني، من خلال كادر متخصص وبيئة تفاعلية تدعم التفوق الأكاديمي والمجتمعي.",
 };
@@ -33,8 +33,8 @@ export const GOALS = [
   { icon: "leadwork", label: "القيادة والتفكير وسوق العمل", short: "القيادة وسوق العمل", text: "تمكين الشباب من مهارات القيادة والتفكير، وإطلاق طاقاتهم الإبداعية، ودمجهم بسوق العمل." },
 ];
 
-/* ميزات المنحة (تظهر في قسم «ماذا نقدم»).
-   label: اسم مختصر · text: النص الكامل · icon: من Icon.jsx */
+/* Program benefits (shown in the "What We Offer" section).
+   label: short name · text: full text · icon: from Icon.jsx */
 export const BENEFITS = [
   { icon: "moon", label: "برامج شرعية وفكرية", text: "برامج شرعية وفكرية نوعية" },
   { icon: "heart", label: "بناء إيماني وشبابي", text: "بناء إيماني وشبابي محفّز" },
@@ -89,7 +89,7 @@ export const AUDIENCES = {
       { caption: "مباراة ودّية", src: null },
       { caption: "قاعة الدراسة", src: null },
     ],
-    /* إحصائيات تجريبية (أرقام وهمية) تظهر أعلى صفحة القسم، عدّلها بالأرقام الحقيقية */
+    /* Sample stats (placeholder numbers) shown at the top of the audience page; replace with real figures */
     stats: [
       { value: 250, suffix: "+", label: "إجمالي الطلاب" },
       { value: 96, suffix: "+", label: "عدد المحاضرات" },
@@ -104,8 +104,8 @@ export const AUDIENCES = {
 
 export const AUDIENCE_KEYS = Object.keys(AUDIENCES);
 
-/* إحصائيات تظهر تحت الشاشة الرئيسية. الأرقام الثلاثة الأولى تُحسب تلقائياً من البيانات أعلاه.
-   أضف أرقاماً أخرى في STATS_EXTRA بصيغة { value: 120, suffix: "+", label: "طالب وطالبة" } */
+/* Stats shown beneath the hero section. The first three numbers are computed automatically from the data above.
+   Add extra numbers in STATS_EXTRA as { value: 120, suffix: "+", label: "طالب وطالبة" } */
 const countItems = (a) => a.tracks.reduce((n, t) => n + (t.items?.length ?? 0), 0);
 export const STATS_EXTRA = [];
 export const STATS = [

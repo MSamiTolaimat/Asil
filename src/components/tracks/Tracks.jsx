@@ -5,9 +5,9 @@ import "../goals/Goals.css";
 import "./Tracks.css";
 
 /**
- * مسارات برنامج التميز الجامعي: تحلّ محلّ «الأهداف العامة للمركز» بنفس تصميمها
- * (عنوان في المنتصف ثم بطاقات بصفّين، كل بطاقة: أيقونة، عنوان، فاصل زخرفي).
- * النصوص من AUDIENCES.youth.tracks في audience-data.js.
+ * University Excellence Program tracks: replaces "General Goals" with the same layout
+ * (centered heading, then cards in two rows; each card has an icon, title, and decorative divider).
+ * Content comes from AUDIENCES.youth.tracks in audience-data.js.
  */
 export default function Tracks() {
   const { tracks, tracksHead } = AUDIENCES.youth;

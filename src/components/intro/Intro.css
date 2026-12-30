@@ -1,22 +1,22 @@
-/* ========== شاشة الابتداء ==========
-   الخلفية: تدرج #3e606c ← #588ea2
-   التسلسل (التوقيتات تُحسب في Intro.jsx وتصل كمتغيّرات:
-   --draw-end = انتهاء رسم الخط ، --slide-at = بدء الانزلاق):
-     0.50 تُرسم «أصيل» في الوسط بخط أبيض رفيع مساراً بعد مسار (أ ← ص ي ل ← النقطتان)
-     draw-end-0.3 تمتلئ بالأبيض مع توهج، ويتلاشى الخط
-     slide-at      تنزلق إلى اليمين
-     slide-at+0.45 الخط الفاصل
-     slide-at+0.60 «مركز أصيل» (بالأبيض والتشكيل بالذهبي #D1B86B) (تنتهي ≈ +1.9)
-     slide-at+1.00 الجملة «معاً نتميّز»
+/* ========== Intro splash screen ==========
+   Background: gradient #3e606c → #588ea2
+   Sequence (timings computed in Intro.jsx and passed as CSS vars:
+   --draw-end = stroke drawing ends, --slide-at = slide starts):
+     0.50          "Asil" draws centered as a thin white stroke, path by path (أ → ص ي ل → dots)
+     draw-end-0.3  fills white with glow while stroke fades out
+     slide-at      slides to the right
+     slide-at+0.45 divider line
+     slide-at+0.60 "Markaz Asil" (white letters, gold diacritics #D1B86B) (ends ≈ +1.9)
+     slide-at+1.00 tagline "Together We Excel"
      seqEnd = slide-at+2.2
-   كل الكلام بتوهج أبيض خفيف كامل.
+   All text carries a soft white glow.
    ================================== */
 .intro {
   --splash: linear-gradient(90deg, #3e606c, #588ea2);
-  --glow-color: #fff; /* لون توهج الكلام: أبيض */
+  --glow-color: #fff; /* Text glow color: white */
   --lk-white: #fff;
-  --lk-gold: #d1b86b; /* التشكيل والجملة */
-  --lk-line: #d1b86b; /* الخط الفاصل (كما في الصورة المرجعية) */
+  --lk-gold: #d1b86b; /* Diacritics and tagline */
+  --lk-line: #d1b86b; /* Divider line (matching reference artwork) */
 
   position: fixed;
   inset: 0;
@@ -28,7 +28,7 @@
   background: transparent;
 }
 
-/* طبقة الخلفية: تنطوي صعوداً مع الشعار حتى تصير بحجم الشريط العلوي */
+/* Background layer: collapses upward with the logo until it matches the header height */
 .intro::before {
   content: "";
   position: absolute;
@@ -37,7 +37,7 @@
   clip-path: inset(0 0 0 0);
 }
 
-/* خط ذهبي رفيع على حافة الخلفية الصاعدة */
+/* Thin golden line along the rising background edge */
 .intro::after {
   content: "";
   position: absolute;
@@ -50,14 +50,14 @@
   opacity: 0;
 }
 
-/* ========== الشعار الكامل ========== */
+/* ========== Full lockup ========== */
 .intro__lockup {
   position: relative;
   width: min(76vw, 600px);
   height: auto;
   overflow: visible;
   user-select: none;
-  /* توهج أبيض خفيف يغلّف الكلام كله (الحروف والتشكيل والجملة) */
+  /* Soft white glow wrapping all text (letters, diacritics, and tagline) */
   filter: drop-shadow(0 0 1.5px rgb(255 255 255 / 0.4))
     drop-shadow(0 0 6px rgb(255 255 255 / 0.28))
     drop-shadow(0 0 16px rgb(255 255 255 / 0.18))
@@ -74,14 +74,14 @@
   fill: var(--lk-line);
 }
 
-/* كل عنصر يبدأ مخفياً (both) ثم يظهر في دوره */
+/* Each element starts hidden (both) and appears in sequence */
 .lk__word,
 .lk__line,
 .lk__tagline {
   animation-fill-mode: both;
 }
 
-/* 1) «أصيل» تُرسم في الوسط بخط ثم تمتلئ، ثم 2) تنزلق إلى اليمين */
+/* 1) "Asil" draws centered then fills, then 2) slides to the right */
 .lk__word {
   animation: lkWordSlide 0.6s cubic-bezier(0.65, 0, 0.2, 1) var(--slide-at) both;
 }
@@ -94,7 +94,7 @@
   }
 }
 
-/* الخط الأبيض الذي يرسم الكلمة (كل مسار بتأخيره ومدته الخاصين) */
+/* White stroke drawing the word (each path has its own delay and duration) */
 .lk__stroke {
   animation: lkStrokeOut 1.2s ease var(--draw-end) both;
 }
@@ -121,7 +121,7 @@
   }
 }
 
-/* امتلاء الكلمة بالأبيض بعد اكتمال الرسم */
+/* White fill fades in after stroke drawing completes */
 .lk__fill {
   animation: lkFill 1.4s ease calc(var(--draw-end) - 0.3s) both;
 }
@@ -135,7 +135,7 @@
   }
 }
 
-/* 3) الخط الفاصل ينمو من وسطه */
+/* 3) Divider line grows vertically from its center */
 .lk__line {
   transform-box: fill-box;
   transform-origin: center;
@@ -152,8 +152,8 @@
   }
 }
 
-/* 4) «مركز أصيل» مع تشكيلها: مجموعة واحدة تظهر معاً بالحركة نفسها
-   (تلاشٍ طويل وانزلاق صغير بمنحنى تباطؤ لطيف) — لا حركة منفصلة للتشكيل */
+/* 4) "Markaz Asil" with diacritics: single group animating together
+   (long fade + slight slide with gentle deceleration) — no separate diacritic animation */
 .lk__markaz {
   animation: lkMarkaz 1.3s cubic-bezier(0.22, 0.61, 0.36, 1)
     calc(var(--slide-at) + 0.6s) both;
@@ -169,7 +169,7 @@
   }
 }
 
-/* 5) الجملة تحتها */
+/* 5) Tagline beneath it */
 .lk__tagline {
   animation: lkTagline 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--slide-at) + 1s) both;
 }
@@ -184,13 +184,13 @@
   }
 }
 
-/* ========== الانتقال إلى الشريط العلوي ========== */
+/* ========== Transition to the top bar ========== */
 .intro[data-phase="fly"],
 .intro[data-phase="reveal"] {
   pointer-events: none;
 }
 
-/* الباقي (الخط ومركز أصيل والجملة) يتلاشى، وتبقى «أصيل» لتطير */
+/* Everything else (divider, "Markaz Asil", tagline) fades while "Asil" flies up */
 .lk__rest {
   transition: opacity 0.6s ease;
 }
@@ -199,7 +199,7 @@
   opacity: 0;
 }
 
-/* إكمال رسم الكلمة فوراً (عند اختصار المقدمة بالمفاتيح) */
+/* Immediately finish drawing the word (when intro is skipped via keyboard) */
 .is-settled .lk__word,
 .is-settled .lk__fill {
   animation: none;
@@ -208,8 +208,8 @@
   display: none;
 }
 
-/* الصعود: نفس المنحنى للكلمة والخلفية، فتبقى الكلمة دائماً فوق اللون الداكن.
-   الحركة الأفقية تتأخر قليلاً عن العمودية فيصير المسار قوساً ناعماً. */
+/* Ascent: word and background share the same vertical curve so the word stays over the dark fill.
+   Horizontal drift lags slightly behind the rise to create a smooth arc. */
 .intro {
   --fly-dur: 1.5s;
   --rise: cubic-bezier(0.65, 0, 0.25, 1);
@@ -240,13 +240,13 @@
     transform var(--fly-dur) var(--rise),
     opacity 0.4s ease;
 }
-/* وصلت: يتلاشى ما بقي من الخلفية فيظهر الشريط الحقيقي تحته */
+/* Arrived: remaining background fades out to reveal the real header underneath */
 .intro[data-flight][data-phase="reveal"]::before,
 .intro[data-flight][data-phase="reveal"]::after {
   opacity: 0;
 }
 
-/* التوهج يخفت مع بدء الصعود (أخف على المعالج من تحريكه طوال الرحلة) */
+/* Glow dims as the ascent starts (lighter on CPU than animating drop-shadow throughout) */
 .intro__lockup {
   transition: filter 0.35s ease;
 }
@@ -254,7 +254,7 @@
   filter: none;
 }
 
-/* بلا موضع هدف: يتلاشى الشعار مع الخلفية */
+/* No target position: lockup fades out with the background */
 .intro::before {
   transition: opacity 0.5s ease;
 }
@@ -263,7 +263,7 @@
   transition: opacity 0.5s ease;
 }
 
-/* ========== تقليل الحركة ========== */
+/* ========== Reduced motion ========== */
 @media (prefers-reduced-motion: reduce) {
   .intro *,
   .intro *::before,

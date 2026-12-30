@@ -1,8 +1,8 @@
 import { THANKS_CSV_URL, USE_SAMPLE_WHEN_EMPTY } from "../config/config";
 import { parseCSV } from "./csv";
 
-/* ---------- ما يُشكر عليه (الوسوم) ---------- */
-// label: نص الخيار في Google Form (يجب أن يتطابق)، match: كلمات احتياطية للتعرّف عليه
+/* ---------- Appreciation categories (tags) ---------- */
+// label: option text in Google Form (must match), match: fallback keywords for detection
 export const TAGS = [
   { id: "service", label: "الإنترنت والكهرباء", match: ["إنترنت", "انترنت", "كهرباء", "wifi", "internet"] },
   { id: "mind", label: "العقل والقراءة", match: ["عقل", "قراءة", "حلق", "كتب"] },
@@ -24,7 +24,7 @@ function normalizeTag(raw) {
   return hit ? hit.id : "other";
 }
 
-/* ---------- تحويل الصفوف إلى رسائل ---------- */
+/* ---------- Converting rows into messages ---------- */
 const ALIASES = {
   name: ["name", "الاسم", "الاسم الأول"],
   text: ["text", "message", "الرسالة", "الشكر", "أصيل أعطاني"],
@@ -49,14 +49,14 @@ function cleanText(raw) {
   return s.length > MAX_TEXT ? s.slice(0, MAX_TEXT - 1).trimEnd() + "…" : s;
 }
 
-/** خط دفاع ثانٍ بعد مراجعة المشرف: لا روابط ولا بريد ولا أرقام هواتف على اللوحة */
+/** Second line of defense after moderator review: no URLs, emails, or phone numbers on the board */
 function looksUnsafe(text) {
   if (/(https?:\/\/|www\.|@\S+\.)/i.test(text)) return true;
   if (/\b[\w-]+\.(com|net|org|me|io|ly|info)\b/i.test(text)) return true;
   return /\d{8,}/.test(toLatinDigits(text).replace(/[\s-]/g, ""));
 }
 
-/** الاسم كما كتبه المرسل، بعد توحيد المسافات */
+/** Sender's name as entered, with whitespace normalized */
 function fullName(raw) {
   const name = (raw || "").replace(/\s+/g, " ").trim();
   return name.slice(0, 40) || "طالب من أصيل";
@@ -69,7 +69,7 @@ function normalize(rows) {
   for (const [key, names] of Object.entries(ALIASES)) {
     col[key] = headers.findIndex((h) => names.includes(h));
   }
-  // فشل مغلق: بلا عمود «موافق» أو «الرسالة» لا يُعرض شيء
+  // Fail closed: without "موافق" or "الرسالة" columns, display nothing
   if (col.text < 0 || col.approved < 0) return [];
   const get = (r, key) => (col[key] >= 0 ? (r[col[key]] || "").trim() : "");
 
@@ -83,13 +83,13 @@ function normalize(rows) {
       approved: APPROVED_VALUES.has(get(r, "approved").toLowerCase()),
     }))
     .filter((n) => n.approved && n.text && !looksUnsafe(n.text))
-    .reverse() // الأحدث أولاً: الصفوف تُضاف إلى آخر الجدول
+    .reverse() // newest first: new rows are appended to the bottom of the sheet
     .slice(0, MAX_NOTES);
 }
 
 export const parseThanks = (csvText) => normalize(parseCSV(csvText));
 
-/* ---------- رسائل تجريبية للمعاينة ---------- */
+/* ---------- Sample messages for preview ---------- */
 function sampleThanks() {
   const samples = [
     { name: "سلمى", tag: "calm", text: "مكاناً هادئاً أنهيتُ فيه بحث تخرّجي دون أن أقلق من شيء." },
@@ -108,7 +108,7 @@ function sampleThanks() {
     .reverse();
 }
 
-/* ---------- الجلب ---------- */
+/* ---------- Fetching ---------- */
 export async function fetchThanks(signal) {
   if (!THANKS_CSV_URL) {
     return USE_SAMPLE_WHEN_EMPTY

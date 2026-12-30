@@ -1,25 +1,25 @@
 /**
- * شجرة أصيل: توليد حتمي (نفس البذرة = نفس الشجرة في كل زيارة).
- * يُنتج الفروع والجذور ومواضع الأوراق المحتملة داخل مربع 800×800.
- * لا يعتمد على React، فيمكن اختباره أو تغيير شكل الشجرة بتبديل البذرة فقط.
+ * Aseel tree: deterministic generation (same seed = same tree on every visit).
+ * Produces branches, roots, and candidate leaf positions within an 800x800 box.
+ * Does not depend on React, so it can be tested or reshaped by changing the seed only.
  */
 
 export const TREE_SIZE = 800;
 
-// الإطار المعروض فعلاً (قصٌّ للهوامش الفارغة كي تكبر الشجرة على الجوال)
+// Rendered viewport (crops empty margins so the tree appears larger on mobile)
 export const TREE_VIEW = { x: 60, y: 95, w: 680, h: 595 };
 
-// كثافة الأوراق: أصغر/أكبر مسافة بين ورقتين (بوحدات المربع).
-// قلّة الرسائل → مسافة واسعة وأوراق كبيرة، وكثرتها → تضيق المسافة وتصغر الأوراق تلقائياً.
+// Leaf density: min/max spacing between two leaves (in canvas units).
+// Fewer messages -> wider spacing and larger leaves; more messages -> tighter spacing and smaller leaves automatically.
 export const MIN_LEAF_GAP = 7;
 export const MAX_LEAF_GAP = 42;
 
 const BASE_X = TREE_SIZE / 2;
 const GROUND_Y = 650;
 const MAX_DEPTH = 5;
-const MIN_SPOT_GAP = 42; // (قديم) مواضع الأوراق الثابتة؛ التوزيع الفعلي صار عبر pool
+const MIN_SPOT_GAP = 42; // (legacy) fixed leaf spots; actual placement now uses pool
 
-// طول الفرع وسُمكه بحسب العمق (0 = الجذع)
+// Branch length and thickness by depth (0 = trunk)
 const LENGTHS = [165, 125, 92, 68, 50, 36];
 const WIDTHS = [17, 9.5, 5.4, 3.1, 1.8, 1.1];
 
@@ -41,7 +41,7 @@ export function buildTree(seed = 11) {
   const rand = mulberry32(seed);
   const branches = [];
   const candidates = [];
-  const segs = []; // مقاطع الفروع الدقيقة، لبناء مجمّع المواضع الكثيف
+  const segs = []; // fine branch segments used to build the dense position pool
   function grow(x, y, angle, depth) {
     const len = LENGTHS[depth] * (0.9 + rand() * 0.2);
     const bend = (rand() - 0.5) * 0.45;
@@ -70,7 +70,7 @@ export function buildTree(seed = 11) {
       });
     }
 
-    // نقاط محتملة للأوراق على الفروع الدقيقة (نقطة على المنحنى التربيعي)
+    // Candidate leaf points along fine branches (point on the quadratic curve)
     if (depth >= 2) {
       for (const t of [0.5, 0.8, 1]) {
         const u = 1 - t;
@@ -97,7 +97,7 @@ export function buildTree(seed = 11) {
 
   grow(BASE_X, GROUND_Y, 0, 0);
 
-  // اختيار مواضع الأوراق: عشوائي حتمي مع حدّ أدنى للمسافة بين الورقتين
+  // Select leaf positions: deterministic shuffle with minimum spacing between leaves
   const shuffled = candidates
     .map((c) => ({ c, k: rand() }))
     .sort((a, b) => a.k - b.k)
@@ -108,17 +108,17 @@ export function buildTree(seed = 11) {
       spots.push({
         x: r1(c.x),
         y: r1(c.y),
-        // الورقة المرسومة تتجه إلى أعلى اليمين (45°)، فنطرحها ثم نضيف ميلاً بسيطاً
+        // Drawn leaf points up-right (45°), so subtract 45° and add slight jitter
         rot: Math.round(c.deg - 45 + (rand() - 0.5) * 40),
       });
     }
   }
-  spots.sort((a, b) => a.y - b.y); // من القمة إلى الأسفل
+  spots.sort((a, b) => a.y - b.y); // top to bottom
 
-  // جذع عضوي دقيق: قاعدة مقعّرة تلتحم بالقوس الأرضي، وتفرّعات علوية مندمجة، وخطوط نحت دقيقة
+  // Detailed organic trunk: flared base meeting the ground arc, blended upper forks, and subtle grain lines
   const trunk = buildTrunkData(branches, GROUND_Y);
 
-  // مجمّع مواضع كثيف (بمولّد أرقام مستقل كي لا يتغيّر شكل الفروع القائم)
+  // Dense position pool (uses an independent RNG so existing branch geometry stays unchanged)
   const pool = buildPool(segs, seed + 97);
 
   return {
@@ -133,7 +133,7 @@ export function buildTree(seed = 11) {
   };
 }
 
-/** تحويل منحنى تربيعي إلى شريط مملوء يبدأ بسماكة w0 وينتهي بسماكة w1 */
+/** Converts a quadratic curve into a filled ribbon tapering from width w0 to w1 */
 function taperedRibbon(x0, y0, cx, cy, x1, y1, w0, w1, steps = 14) {
   const left = [];
   const right = [];
@@ -170,13 +170,13 @@ const parseQuad = (d) => {
     : null;
 };
 
-/** حساب ارتفاع القوس الأرضي عند أي إحداثي x كي تستقر قاعدة الجذع عليه بدقة */
+/** Computes ground arc height at any x so the trunk base rests flush on it */
 const groundYAt = (x, baseX, groundY) => {
   const u = (x - baseX) / 270;
   return groundY + 12 * u * u;
 };
 
-/** بناء الجذع الدقيق: جسم متدرّج، أكتاف اندماج مع الفروع الرئيسية، وخطوط نحت خفيفة */
+/** Builds detailed trunk geometry: tapered body, blend collars for main branches, and subtle grain lines */
 function buildTrunkData(branches, groundY) {
   const q = parseQuad(branches[0]?.d);
   if (!q) return { path: "", collars: [], lines: [] };
@@ -197,19 +197,19 @@ function buildTrunkData(branches, groundY) {
     const nx = -ty / mag;
     const ny = tx / mag;
 
-    // قاعدة مقعّرة تنبسط برشاقة على الأرض + خصر متوازن + اتّساع لطيف عند التفرّع
+    // Flared base resting gracefully on the ground + balanced waist + gentle widening at the fork
     const baseFlare = 27.5 * Math.pow(1 - t, 3.6);
     const bodyTaper = 3.2 * (1 - t);
     const crownFlare = 2.6 * Math.pow(t, 4.2);
     const halfW = 6.9 + baseFlare + bodyTaper + crownFlare;
 
-    // عدم تناظر عضوي دقيق جداً يجعل الجذع يبدو مرسوماً باليد لا آلياً
+    // Subtle organic asymmetry so the trunk looks hand-drawn rather than mechanical
     const organicL = 1 + 0.04 * Math.sin(t * Math.PI * 1.4);
     const organicR = 1 - 0.03 * Math.sin(t * Math.PI * 1.8);
 
     const lx = px + nx * halfW * organicL;
     const rx = px - nx * halfW * organicR;
-    // لصق أسفل القاعدة مباشرة على انحناء الخط الأرضي
+    // Snap base bottom directly onto the ground line curve
     const ly = i === 0 ? groundYAt(lx, x0, groundY) + 0.6 : py + ny * halfW * organicL;
     const ry = i === 0 ? groundYAt(rx, x0, groundY) + 0.6 : py - ny * halfW * organicR;
 
@@ -217,10 +217,10 @@ function buildTrunkData(branches, groundY) {
     right.push(`${r1(rx)} ${r1(ry)}`);
   }
 
-  // قوس علوي لطيف عند التقاء التفرّع + قوس سفلي مطابق لخط الأرض
+  // Gentle upper arch at the fork junction + lower arch matching the ground line
   const path = `M${left.join("L")}Q${r1(x1)} ${r1(y1 - 4.5)} ${right[right.length - 1]}L${right.slice(0, -1).reverse().join("L")}Q${r1(x0)} ${r1(groundY + 1.2)} ${left[0]}Z`;
 
-  // أكتاف اندماج (Collars) تجعل الفروع الرئيسية الثلاثة تنساب من الجذع بلا أي درجة أو انقطاع
+  // Blend collars so the three main branches flow smoothly out of the trunk without steps or seams
   const collars = branches
     .filter((b) => b.depth === 1)
     .map((b) => {
@@ -228,7 +228,7 @@ function buildTrunkData(branches, groundY) {
       if (!bq) return "";
       const splitT = 0.42;
       const u = 1 - splitT;
-      // نقطة نهاية الجزء المندمج على نفس منحنى الفرع (de Casteljau)
+      // Endpoint of the blended segment along the same branch curve (de Casteljau)
       const qx = u * bq.x0 + splitT * bq.cx;
       const qy = u * bq.y0 + splitT * bq.cy;
       const rx = u * u * bq.x0 + 2 * u * splitT * bq.cx + splitT * splitT * bq.x1;
@@ -237,7 +237,7 @@ function buildTrunkData(branches, groundY) {
     })
     .filter(Boolean);
 
-  // خطوط نحت داخلية دقيقة تمنح الجذع عمقاً ودفئاً
+  // Subtle inner grain lines adding depth and warmth to the trunk
   const makeGrainLine = (offsetRatio, tStart, tEnd, kind) => {
     const pts = [];
     const n = 12;
@@ -268,8 +268,8 @@ function buildTrunkData(branches, groundY) {
 }
 
 /**
- * مجمّع المواضع: نقاط على الفروع الدقيقة + نقاط متناثرة حولها كالمظلّة،
- * بحيث تتّسع الشجرة لمئات الأوراق دون أن تتغير فروعها.
+ * Position pool: points along fine branches plus scattered canopy points around them,
+ * so the tree can hold hundreds of leaves without changing its branch structure.
  */
 function buildPool(segs, seed) {
   const rand = mulberry32(seed);
@@ -315,7 +315,7 @@ function buildPool(segs, seed) {
 
 export const TREE = buildTree(11);
 
-/** اختيار مواضع بينها مسافة لا تقل عن gap (شبكة تجزئة: زمن خطي تقريباً) */
+/** Picks positions separated by at least gap (spatial hash grid: near-linear time) */
 function pick(pool, gap) {
   const grid = new Map();
   const out = [];
@@ -342,17 +342,17 @@ function pick(pool, gap) {
   return out;
 }
 
-/** أقصى عدد أوراق تتّسع له الشجرة عند أضيق مسافة مسموحة */
+/** Maximum number of leaves the tree can hold at the tightest allowed spacing */
 TREE.capacity = pick(TREE.pool, MIN_LEAF_GAP).length;
 
-/** حجم الورقة (بوحدات المربع) بحسب المسافة المتاحة بين الأوراق */
+/** Leaf size (in canvas units) based on available spacing between leaves */
 export const leafUnits = (gap) => Math.min(33, gap * 0.82);
 
 /**
- * يوزّع n ورقة على الشجرة: يبحث عن أوسع مسافة تتّسع معها n ورقة، فتكبر الأوراق
- * حين تقلّ الرسائل وتصغر حين تكثر. الناتج مرتّب من القمة إلى الأسفل، فتُعطى الرسالة
- * الأحدث (الفهرس 0) أعلى موضع: الشجرة تنمو إلى الأعلى مع الزمن.
- * يعيد أيضاً gap (لحساب حجم الورقة) وبراعم للمواضع الفارغة حين يكون العدد قليلاً.
+ * Distributes n leaves on the tree: searches for the widest spacing that fits n leaves, so leaves
+ * grow larger when messages are few and shrink as they grow. Output is sorted top-to-bottom so the
+ * newest message (index 0) gets the highest spot: the tree grows upward over time.
+ * Also returns gap (for leaf sizing) and buds for empty spots when count is low.
  */
 export function placeLeaves(pool, n) {
   if (n <= 0) return { spots: [], buds: [], gap: MAX_LEAF_GAP };

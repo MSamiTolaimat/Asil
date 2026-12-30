@@ -1,18 +1,18 @@
 /* =====================================================
-   ضوء الغروب — شعاع خلفي بطيء يعبر الموقع كله
+   Sunset light — slow background beam sweeping across the site
    ===================================================== */
 .ambient {
   position: fixed;
   inset: 0;
-  z-index: 1; /* فوق خلفيات الأقسام، تحت محتواها (.sec__inner: 2) والترويسة (20) */
+  z-index: 1; /* Above section backgrounds, below content (.sec__inner: 2) and header (20) */
   overflow: hidden;
   pointer-events: none;
   contain: strict;
 }
 
 .ambient__beam {
-  --from: 125vw; /* نقطة البداية خارج الشاشة يميناً (جهة بداية القراءة) */
-  --to: -85vw; /* نقطة النهاية خارج الشاشة يساراً */
+  --from: 125vw; /* Start position off-screen right (reading start side) */
+  --to: -85vw; /* End position off-screen left */
   position: absolute;
   top: -30vmax;
   bottom: -30vmax;
@@ -28,10 +28,10 @@
   );
   transform: translate3d(var(--from), 0, 0) rotate(16deg);
   will-change: transform;
-  /* ٧٢ ثانية: نصفها عبور بطيء والنصف الآخر هدوء قبل المرور التالي */
+  /* 72s cycle: half slow sweep, half pause before the next pass */
   animation: ambientSweep 72s cubic-bezier(0.45, 0, 0.35, 1) 3s infinite;
 }
-/* خيط أدق وأسطع يتبع الشعاع بفارق قصير فيمنحه عمقاً */
+/* Thinner, brighter streak following the main beam for added depth */
 .ambient__beam--thin {
   width: min(9vw, 130px);
   background: linear-gradient(
@@ -47,7 +47,7 @@
   animation-play-state: paused;
 }
 
-/* ---------- ذرّات ضوء ذهبية خفيفة تطفو في الهواء ---------- */
+/* ---------- Subtle golden light motes floating in the air ---------- */
 .ambient__mote {
   position: absolute;
   bottom: -12px;

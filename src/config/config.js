@@ -1,45 +1,45 @@
 /**
- * إعدادات الموقع التي تُعدَّل دون لمس بقية الكود.
+ * Site configuration editable without touching the rest of the code.
  *
- * USE_SAMPLE_WHEN_EMPTY: عند ترك الروابط فارغة تظهر بيانات تجريبية للمعاينة.
- * اجعلها false قبل النشر النهائي.
+ * USE_SAMPLE_WHEN_EMPTY: when URLs are left empty, sample data is shown for preview.
+ * Set to false before final deployment.
  */
-export const USE_SAMPLE_WHEN_EMPTY = true;
+export const USE_SAMPLE_WHEN_EMPTY = false;
 
 /* =====================================================
-   لوحة أصيل (شجرة الشكر)
+   Aseel Board (Thanks Tree)
    =====================================================
- * THANKS_CSV_URL: رابط ورقة «الشكر_المنشور» بعد نشرها بصيغة CSV.
+ * THANKS_CSV_URL: URL of the "الشكر_المنشور" sheet after publishing it as CSV.
  *
- * الإعداد (مرة واحدة، بعد إعداد الجدول والسكربت الموضحين أسفل):
- *  1) أضف ورقة اسمها «الشكر_المنشور»، واكتب في صفها الأول:
+ * One-time setup (after setting up the sheet and script described below):
+ *  1) Add a sheet named "الشكر_المنشور" with the first row:
  *       الاسم | الرسالة | الوسم | موافق
- *  2) ضع في الخلية A2 المعادلة:
+ *  2) Put this formula in cell A2:
  *       =IFERROR(FILTER('الإجابات'!B2:E; 'الإجابات'!E2:E="نعم"); "")
- *     (إن ظهر خطأ في الصياغة فاستبدل الفاصلة المنقوطة بفاصلة.)
- *  3) ملف ← مشاركة ← النشر على الويب ← اختر ورقة «الشكر_المنشور» فقط ← CSV ← انسخ الرابط.
+ *     (If you get a syntax error, replace the semicolon with a comma.)
+ *  3) File -> Share -> Publish to web -> select only the "الشكر_المنشور" sheet -> CSV -> copy the link.
  *
- * مهم: لا تنشر ورقة «الإجابات» أبداً، فهي تحوي الرسائل غير المعتمدة.
- * وللأمان يتجاهل الموقع أي صف لا يحمل «نعم» في عمود «موافق»، حتى لو نُشرت ورقة خاطئة.
+ * Important: never publish the "الإجابات" sheet, as it contains unapproved messages.
+ * For safety, the site ignores any row without "نعم" in the "موافق" column, even if the wrong sheet is published.
  *
- * عند ترك الرابط فارغاً تظهر رسائل تجريبية إن كانت USE_SAMPLE_WHEN_EMPTY = true.
+ * When left empty, sample messages are shown if USE_SAMPLE_WHEN_EMPTY = true.
  */
-// ← الصق رابط CSV بين علامتي التنصيص
+// <- Paste the CSV URL between the quotes
 export const THANKS_CSV_URL =
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vSNqL3XweEFVV4FjCRUrRwO6lsdlwDNrjvsuB3MNLLPt_SKZB9s89nTJMe-nqZIbXiaZQoI8y8waSYD/pub?gid=1555049518&single=true&output=csv";
 
 /* -----------------------------------------------------
- * THANKS_FORM_ENDPOINT: رابط تطبيق الويب (Google Apps Script) الذي يستقبل
- * ما يكتبه الزائر في نافذة «اكتب ورقتك» (الاسم والسبب) ويضيفه صفاً إلى جدول الإجابات.
+ * THANKS_FORM_ENDPOINT: Web app URL (Google Apps Script) that receives
+ * submissions from the "Write your leaf" modal (name and reason) and appends a row to the "الإجابات" sheet.
  *
- * الإعداد (مرة واحدة، من الحاسوب):
- *  1) أنشئ Google Sheet جديداً، وسمِّ أول ورقة فيه «الإجابات».
- *     اكتب في الصف الأول: الطابع الزمني | الاسم | الرسالة | الوسم | موافق
- *  2) من الجدول: الإضافات ← Apps Script. احذف ما فيه والصق:
+ * One-time setup (from desktop):
+ *  1) Create a new Google Sheet and name its first tab "الإجابات".
+ *     In row 1 write: الطابع الزمني | الاسم | الرسالة | الوسم | موافق
+ *  2) From the sheet: Extensions -> Apps Script. Clear existing code and paste:
  *
  *     function doPost(e) {
  *       var p = e.parameter || {};
- *       if (p.website) return ok_(); // فخ الروبوتات
+ *       if (p.website) return ok_(); // honeypot trap
  *       var name = safe_(p.name, 40);
  *       var text = safe_(p.text, 140);
  *       if (!name || !text) return ok_();
@@ -47,12 +47,12 @@ export const THANKS_CSV_URL =
  *       var lock = LockService.getScriptLock();
  *       lock.waitLock(10000);
  *       SpreadsheetApp.getActive().getSheetByName("الإجابات")
- *         .appendRow([new Date(), name, text, "", ""]); // «موافق» يبقى فارغاً للمشرف
+ *         .appendRow([new Date(), name, text, "", ""]); // "موافق" stays empty for moderator review
  *       lock.releaseLock();
  *       return ok_();
  *     }
  *
- *     // يمنع أن يُنفَّذ ما يكتبه الزائر كمعادلة داخل الجدول
+ *     // Prevents user input from being executed as a spreadsheet formula
  *     function safe_(value, max) {
  *       var s = String(value || "").trim().slice(0, max);
  *       return /^[=+\-@]/.test(s) ? "'" + s : s;
@@ -62,48 +62,48 @@ export const THANKS_CSV_URL =
  *       return ContentService.createTextOutput("ok");
  *     }
  *
- *  3) نشر ← نشر جديد ← النوع: تطبيق ويب.
- *       تنفيذ باسم: أنا   ·   من لديه صلاحية الوصول: أي شخص
- *     اضغط نشر، ووافق على الصلاحيات، ثم انسخ «عنوان URL لتطبيق الويب».
- *  4) الصقه هنا. ثم أكمل خطوات «الشكر_المنشور» أعلاه (ورقة الإجابات هي المصدر).
- *     إن غيّرت الكود لاحقاً فانشر «نسخة جديدة» وإلا بقي الرابط على القديم.
+ *  3) Deploy -> New deployment -> Type: Web app.
+ *       Execute as: Me   ·   Who has access: Anyone
+ *     Click Deploy, approve permissions, and copy the Web app URL.
+ *  4) Paste it here. Then complete the "الشكر_المنشور" steps above ("الإجابات" is the source sheet).
+ *     If you change the script later, deploy a "New version" or the URL will keep running the old code.
  *
- * عند تركه فارغاً: تعمل النافذة بوضع تجريبي (لا شيء يُرسل) إن كانت USE_SAMPLE_WHEN_EMPTY = true.
+ * When left empty: the modal runs in demo mode (nothing is sent) if USE_SAMPLE_WHEN_EMPTY = true.
  */
-// ← الصق رابط تطبيق الويب (ينتهي بـ /exec) بين علامتي التنصيص
+// <- Paste the Web app URL (ending with /exec) between the quotes
 export const THANKS_FORM_ENDPOINT =
   "https://script.google.com/macros/s/AKfycbxgfrSN-3HUIyRErqxvsFuKHScEXxj1c8DQusEibTFkciEv5i593KP_axqkKwmild7L/exec";
 
-/** الحد الأقصى لعدد أحرف سبب الشكر في النافذة. */
+/** Maximum character length for the thank-you message in the modal. */
 export const THANKS_TEXT_MAX = 140;
 
-/** الجملة التي تسبق كل رسالة. اتركها "" إن كان الطالب يكتب الجملة كاملة. */
+/** Prefix prepended to every message. Leave "" if the student writes the full sentence. */
 export const THANKS_LEAD = "";
 
-/** أقصى عدد أوراق على الشجرة (الباقي يبقى متاحاً بالسابق/التالي). */
+/** Maximum number of leaves shown on the tree (the rest remain accessible via prev/next). */
 export const THANKS_MAX_LEAVES = 5;
 
-/** كلمة أصيل لطلابه: تظهر أسفل لوحة الشكر. عدّلها بصوت المكان. */
+/** Aseel's note to its students: shown beneath the thanks board. Edit in the center's voice. */
 export const CENTER_THANKS =
   "شكراً لأنكم جعلتم هذا المكان بيتاً حقيقياً: بحضوركم وهدوئكم واحترامكم لبعضكم. أنتم من يصنع أصيل كل يوم.";
 
 /* =====================================================
-   قسم «تواصل معنا»
+   "Contact Us" Section
    =====================================================
- * كل حقل فارغ يُخفى من القسم تلقائياً.
+ * Any empty field is automatically hidden from the section.
  *
- * CONTACT.phone       رقم الاتصال بالصيغة الدولية (مثال: "+963912345678")
- * CONTACT.whatsapp    رقم واتساب بأرقام فقط ودون + (مثال: "963912345678")
- * CONTACT.email       البريد الإلكتروني
- * CONTACT.address     عنوان المكان نصاً
- * CONTACT.mapUrl      رابط الموقع على خرائط Google (زر «افتح الخريطة»)
- * CONTACT.mapEmbedUrl رابط التضمين: خرائط Google ← مشاركة ← تضمين خريطة ← انسخ قيمة src
- * CONTACT.hours       أوقات الفتح: كل عنصر { days, time }
+ * CONTACT.phone       Phone number in international format (e.g. "+963912345678")
+ * CONTACT.whatsapp    WhatsApp number, digits only without + (e.g. "963912345678")
+ * CONTACT.email       Email address
+ * CONTACT.address     Physical address text
+ * CONTACT.mapUrl      Google Maps location URL ("Open map" button)
+ * CONTACT.mapEmbedUrl Embed URL: Google Maps -> Share -> Embed a map -> copy the src value
+ * CONTACT.hours       Opening hours: array of { days, time }
  *
- * CONTACT_FORM_ENDPOINT: رابط يستقبل رسائل النموذج (مثل Formspree) فيُرسل النموذج إليه مباشرة.
- *   إن تُرك فارغاً: يفتح النموذج واتساب برسالة جاهزة، وإن لم يوجد واتساب يفتح البريد.
+ * CONTACT_FORM_ENDPOINT: Endpoint that receives form messages (e.g. Formspree) for direct submission.
+ *   If left empty: opens WhatsApp with a pre-filled message, or falls back to email if no WhatsApp is set.
  *
- * ملاحظة: النموذج للاستفسارات فقط، وليس لطلبات الانضمام.
+ * Note: The form is for inquiries only, not for membership applications.
  */
 export const CONTACT = {
   phone: "+963935357107",
@@ -114,18 +114,19 @@ export const CONTACT = {
   mapEmbedUrl:
     "https://maps.google.com/maps?q=34.733853,36.710688&z=16&output=embed&hl=ar",
   hours: [
-    // { days: "السبت – الخميس", time: "٩ صباحاً – ١٠ مساءً" },
+    { days: "السبت – الخميس", time: "٨ صباحاً – ١١ مساءً" },
+    { days: "الجمعة", time: "بعد صلاة الجمعة – ١١ مساءً" },
   ],
 };
 
 export const CONTACT_FORM_ENDPOINT = "";
 
 /* =====================================================
-   قسم «من أيام أصيل» (الصور)
+   "From Aseel's Days" Section (Gallery Photos)
    =====================================================
- * GALLERY_CSV_URL: رابط ورقة Google منشورة بصيغة CSV، صفها الأول:
+ * GALLERY_CSV_URL: URL of a Google Sheet published as CSV with first row:
  *       العنوان | التاريخ | الرابط
- * كل صف صورة، و«الرابط» رابط مباشر للصورة يبدأ بـ https. آخر صف يظهر أولاً.
- * عند تركه فارغاً تظهر الصور المرفقة مع الموقع (data/gallery-data.js).
+ * Each row is a photo, and "الرابط" is a direct https image URL. The last row appears first.
+ * When left empty, the bundled site photos (data/gallery-data.js) are displayed.
  */
 export const GALLERY_CSV_URL = "";

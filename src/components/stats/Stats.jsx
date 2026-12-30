@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import "./Stats.css";
 
 /**
- * قسم الإحصائيات: يظهر مباشرة تحت الشاشة الرئيسية.
- * الأرقام محسوبة من بيانات الموقع نفسها (audience-data.js)، فلا تحتاج تحديثاً يدوياً
- * كلما أضفت برنامجاً أو هدفاً. لإضافة رقم خاص (عدد الطلاب مثلاً) أضف عنصراً إلى STATS
- * بالشكل { value: 120, suffix: "+", label: "طالب وطالبة" }.
+ * Stats section: displayed directly beneath the hero section.
+ * Numbers are derived from site data itself (audience-data.js), so no manual updates are needed
+ * when adding a program or goal. To add a custom stat (e.g. student count), add an item to STATS
+ * in the form { value: 120, suffix: "+", label: "طالب وطالبة" }.
  */
 
 export const STATS = [
@@ -18,7 +18,7 @@ const reduced = () =>
   typeof window !== "undefined" &&
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-/** عدّاد يرتفع من الصفر عند ظهور القسم (يُعرض الرقم النهائي فوراً عند تقليل الحركة) */
+/** Counter that animates up from zero when the section appears (shows final value immediately for reduced motion) */
 export function CountUp({ to, active }) {
   const [n, setN] = useState(reduced() ? to : 0);
 

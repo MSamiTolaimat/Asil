@@ -9,7 +9,7 @@ const TOPICS = ["استفسار", "اقتراح", "ملاحظة"];
 const MAX_MESSAGE = 600;
 const INITIAL = { name: "", contact: "", message: "" };
 
-/* ---------- أيقونات ---------- */
+/* ---------- Icons ---------- */
 function Svg({ children, className = "ct-icon" }) {
   return (
     <svg
@@ -29,11 +29,6 @@ function Svg({ children, className = "ct-icon" }) {
 const PhoneIcon = () => (
   <Svg>
     <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
-  </Svg>
-);
-const ChatIcon = () => (
-  <Svg>
-    <path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" />
   </Svg>
 );
 const MailIcon = () => (
@@ -60,7 +55,7 @@ const CheckIcon = () => (
   </Svg>
 );
 
-/* ---------- التحقق ---------- */
+/* ---------- Validation ---------- */
 function validate(field, value) {
   const v = (value || "").trim();
   if (field === "name") {
@@ -69,8 +64,7 @@ function validate(field, value) {
     return "";
   }
   if (field === "contact") {
-    if (!v)
-      return "يرجى إدخال بريد إلكتروني صحيح";
+    if (!v) return "يرجى إدخال بريد إلكتروني صحيح";
     const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
     if (!isEmail) return "يرجى إدخال بريد إلكتروني صحيح";
     return "";
@@ -83,7 +77,7 @@ function validate(field, value) {
   return "";
 }
 
-/* ---------- صف معلومة (أيقونة + عنوان صغير + القيمة) ---------- */
+/* ---------- Info row (icon + small label + value) ---------- */
 function Row({ icon, label, children }) {
   return (
     <li className="ct-item">
@@ -97,10 +91,10 @@ function Row({ icon, label, children }) {
 }
 
 /**
- * قسم التواصل: بقدر شاشة واحدة على الحاسوب.
- * عمودان: بطاقة النموذج (استفسار / اقتراح / ملاحظة) وبطاقة معلومات واحدة فيها
- * الاتصال والبريد والدوام والعنوان ثم لوحة الخريطة. على الجوال تتقدّم أزرار سريعة (اتصال، واتساب، الخريطة).
- * لا طلبات انضمام ولا تسجيل عبر هذا النموذج.
+ * Contact section: fits one desktop viewport.
+ * Two columns: form card (inquiry / suggestion / feedback) and an info card containing
+ * phone, email, hours, address, and a map panel. Mobile shows quick action buttons.
+ * This form is not used for membership applications or registration.
  */
 export default function Contact() {
   const info = getContactInfo();
@@ -111,7 +105,7 @@ export default function Contact() {
   const [touched, setTouched] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [via, setVia] = useState("endpoint"); // endpoint | whatsapp | mailto
-  const [mapOn, setMapOn] = useState(false); // تفعيل الخريطة المضمّنة بنقرة (حتى لا تلتقط تمرير الصفحة)
+  const [mapOn, setMapOn] = useState(false); // Enable embedded map on click so it does not hijack scrolling
 
   const handleChange = (k) => (e) => {
     const val = e.target.value;
@@ -127,7 +121,7 @@ export default function Contact() {
     values.contact.trim() ? ` (${values.contact.trim()})` : ""
   }.\n[${topic}]\n${values.message.trim()}`;
 
-  // ما سيحدث عند الإرسال: خادم، أو واتساب، أو بريد
+  // Submission mode: backend endpoint, WhatsApp, or email
   const mode = CONTACT_FORM_ENDPOINT
     ? "endpoint"
     : info.whatsapp
@@ -197,7 +191,7 @@ export default function Contact() {
       return;
     }
 
-    // دون خادم: نفتح واتساب أو البريد برسالة جاهزة
+    // Without a backend endpoint, open WhatsApp or email with a prefilled message
     if (mode === "whatsapp") {
       window.open(
         `https://wa.me/${info.whatsapp}?text=${encodeURIComponent(text)}`,
@@ -242,43 +236,19 @@ export default function Contact() {
           lead={
             <>
               <span className="ct-lead-full">
-                لأي سؤال أو اقتراح، اكتب لنا أو مرّ علينا في المكان. يسعدنا أن نسمع منك.
+                لأي سؤال أو اقتراح، اكتب لنا أو مرّ علينا في المكان. يسعدنا أن
+                نسمع منك.
               </span>
               <span className="ct-lead-phone">
-                اكتبوا لنا أو شرفونا بالزيارة؛ فلكل سؤالٍ إجابة، ولكل فكرةٍ مكانٌ يرحّب بها
+                اكتبوا لنا أو شرفونا بالزيارة؛ فلكل سؤالٍ إجابة، ولكل فكرةٍ
+                مكانٌ يرحّب بها
               </span>
             </>
           }
         />
 
-        {/* أزرار سريعة: تظهر على الجوال فقط */}
-        {(info.whatsapp || info.mapUrl) && (
-          <div className="ct-quick" data-reveal style={{ "--i": 2 }}>
-            {info.whatsapp && (
-              <a
-                className="ct-quick__btn"
-                href={`https://wa.me/${info.whatsapp}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <ChatIcon /> واتساب
-              </a>
-            )}
-            {info.mapUrl && (
-              <a
-                className="ct-quick__btn"
-                href={info.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <PinIcon /> الخريطة
-              </a>
-            )}
-          </div>
-        )}
-
         <div className="ct-grid">
-          {/* ===== النموذج ===== */}
+          {/* ===== Form ===== */}
           <div className="ct-formwrap" data-reveal style={{ "--i": 3 }}>
             {status === "sent" ? (
               <div className="ct-card ct-done" role="status">
@@ -450,7 +420,7 @@ export default function Contact() {
             )}
           </div>
 
-          {/* ===== المعلومات: بطاقة واحدة وتحتها لوحة الخريطة ===== */}
+          {/* ===== Info: single card with map panel underneath ===== */}
           {hasInfo && (
             <aside
               className="ct-card ct-info"
@@ -501,7 +471,7 @@ export default function Contact() {
                 {info.address && (
                   <Row icon={<PinIcon />} label="العنوان">
                     <span className="ct-value">{info.address}</span>
-                    {/* يظهر فقط على الشاشات القصيرة حيث تُخفى لوحة الخريطة */}
+                    {/* Shown only on short screens where the map panel is hidden */}
                     {info.mapUrl && (
                       <a
                         href={info.mapUrl}
@@ -551,7 +521,9 @@ export default function Contact() {
                     />
                     <span className="ct-map__pin">
                       <PinIcon />
-                      <span className="ct-map__caption">الموقع على الخريطة</span>
+                      <span className="ct-map__caption">
+                        الموقع على الخريطة
+                      </span>
                     </span>
                     <span className="ct-map__open">افتح الخريطة</span>
                   </a>
