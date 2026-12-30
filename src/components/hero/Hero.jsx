@@ -19,7 +19,7 @@ export default function Hero({ onPhoto, photoRef, intro = false }) {
   return (
     <section id="place" className="landing" aria-labelledby="place-title">
       {/* طيور */}
-      <Birds />
+      <Birds paused={intro} />
       <div className="landing__copy">
         <svg className="landing__crest rise" style={{ "--i": 0 }} viewBox="0 0 420 44" aria-hidden="true">
           <path d="M0 40h172M248 40h172M180 40c0-14 8-20 18-24q9-4 12-12q3 8 12 12c10 4 18 10 18 24" />

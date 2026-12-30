@@ -10,6 +10,8 @@ import "./styles/tokens.css";
 import App from "./app/App";
 // آخر استيراد: تصغير البطاقات على الهاتف (يتغلّب على ما قبله بترتيب المصدر)
 import "./styles/mobile-compact.css";
+// مسافات الأقسام: بعد كل ما سبق
+import "./styles/sections.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>

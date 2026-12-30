@@ -151,6 +151,17 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
   const active = useJourney(homeRef);
   useReveal(homeRef);
 
+  // ارتفاع الترويسة الفعلي، كي يملأ كل قسم ما تبقّى من الشاشة تماماً
+  useEffect(() => {
+    const bar = homeRef.current?.querySelector(".topbar");
+    if (!bar || !("ResizeObserver" in window)) return;
+    const ro = new ResizeObserver(() => {
+      homeRef.current?.style.setProperty("--top-h", `${bar.offsetHeight}px`);
+    });
+    ro.observe(bar);
+    return () => ro.disconnect();
+  }, []);
+
   useEffect(() => {
     document.title = "أصيل";
     const metaDesc = document.querySelector('meta[name="description"]');

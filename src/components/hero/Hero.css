@@ -182,74 +182,20 @@
   overflow: hidden;
   pointer-events: none;
   direction: ltr;
-  container-type: size;
-  --cycle: 15s; /* دورة كاملة: ~9 ثوانٍ عبور ثم استراحة */
 }
-/* الحركة الأفقية ثابتة السرعة، والعمودية متموّجة صاعدة: فيصير المسار منحنياً */
-.bird {
+/* الحركة كلها في Birds.jsx */
+.landing .bird {
   position: absolute;
   top: 0;
   left: 0;
-  width: var(--size);
-  color: var(--sand);
-  opacity: 0;
-  animation: bird-across var(--cycle) linear calc(0.3s + var(--delay)) infinite;
-}
-.bird__rise {
-  display: block;
-  animation: bird-rise var(--cycle) linear calc(0.3s + var(--delay)) infinite;
-}
-.bird svg {
-  display: block;
-  width: 100%;
+  height: auto;
   overflow: visible;
-  stroke-width: 1.8;
-}
-.bird__wing {
-  transform-origin: 16px 16px;
-  animation: bird-flap-l var(--flap) ease-in-out infinite alternate;
-}
-.bird__wing--r {
-  animation-name: bird-flap-r;
-}
-@keyframes bird-across {
-  0% { transform: translateX(calc(-60px + var(--dx))); opacity: 0; }
-  4% { opacity: 0.9; }
-  56% { opacity: 0.9; }
-  62% { transform: translateX(calc(100cqw + 140px + var(--dx))); opacity: 0; }
-  100% { transform: translateX(calc(100cqw + 140px + var(--dx))); opacity: 0; }
-}
-@keyframes bird-rise {
-  0% { transform: translateY(calc(58cqh + var(--dy))); }
-  16% { transform: translateY(calc(38cqh + var(--dy))); }
-  30% { transform: translateY(calc(34cqh + var(--dy))); }
-  46% { transform: translateY(calc(14cqh + var(--dy))); }
-  62%, 100% { transform: translateY(calc(2cqh + var(--dy))); }
-}
-@keyframes bird-flap-l {
-  from { transform: rotate(22deg); }
-  to { transform: rotate(-20deg); }
-}
-@keyframes bird-flap-r {
-  from { transform: rotate(-22deg); }
-  to { transform: rotate(20deg); }
-}
-/* لا يبدأ السرب قبل أن تنتهي المقدمة */
-.home--intro .bird,
-.home--intro .bird__rise {
-  animation-play-state: paused;
-}
-/* تقليل الحركة: طيور ساكنة في أعلى اليسار كما كانت */
-@media (prefers-reduced-motion: reduce) {
-  .bird,
-  .bird__rise,
-  .bird__wing {
-    animation: none;
-  }
-  .bird {
-    opacity: 0.9;
-    transform: translate(calc(16cqw + var(--dx)), calc(8cqh + var(--dy)));
-  }
+  color: var(--sand);
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0.6;
+  opacity: 0;
+  will-change: transform;
 }
 .home--intro .landing .rise { animation-play-state: paused; }
 

@@ -40,7 +40,7 @@ export const THANKS_CSV_URL =
  *     function doPost(e) {
  *       var p = e.parameter || {};
  *       if (p.website) return ok_(); // فخ الروبوتات
- *       var name = safe_(p.name, 24);
+ *       var name = safe_(p.name, 40);
  *       var text = safe_(p.text, 140);
  *       if (!name || !text) return ok_();
  *

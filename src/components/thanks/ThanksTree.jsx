@@ -93,7 +93,7 @@ function useSeen(ref, threshold = 0.25) {
   return seen;
 }
 
-const NAME_MAX = 24;
+const NAME_MAX = 40;
 
 /**
  * نافذة «اكتب ورقتك» في وسط الشاشة: حقلان فقط (الاسم والسبب).
@@ -149,7 +149,7 @@ function ThanksDialog({ onClose, fallbackUrl }) {
     const n = name.trim();
     const t = text.trim();
     const next = {};
-    if (!n) next.name = "اكتب اسمك الأول.";
+    if (!n) next.name = "اكتب اسمك.";
     if (!t) next.text = "اكتب سبب شكرك.";
     setErrors(next);
     if (next.name || next.text) {
@@ -244,12 +244,12 @@ function ThanksDialog({ onClose, fallbackUrl }) {
             </p>
 
             <label className={`thx-field${errors.name ? " has-error" : ""}`}>
-              <span>الاسم الأول</span>
+              <span>الاسم الكامل</span>
               <input
                 ref={nameRef}
                 value={name}
                 maxLength={NAME_MAX}
-                autoComplete="given-name"
+                autoComplete="name"
                 aria-invalid={!!errors.name}
                 aria-describedby={errors.name ? "thx-err-name" : undefined}
                 onChange={(e) => setName(e.target.value)}

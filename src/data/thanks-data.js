@@ -35,7 +35,6 @@ const APPROVED_VALUES = new Set(["نعم", "yes", "true", "1", "✓", "✔", "م
 
 const MAX_TEXT = 200;
 const MAX_NOTES = 300;
-const NAME_PREFIXES = ["عبد", "أبو", "ابو", "أم", "ام", "ابن", "بنت"];
 
 const toLatinDigits = (s) =>
   s
@@ -57,12 +56,10 @@ function looksUnsafe(text) {
   return /\d{8,}/.test(toLatinDigits(text).replace(/[\s-]/g, ""));
 }
 
-/** الاسم الأول فقط (مع مراعاة الأسماء المركّبة مثل «عبد الله») */
-function firstName(raw) {
-  const parts = (raw || "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
-  if (!parts.length) return "طالب من أصيل";
-  const take = NAME_PREFIXES.includes(parts[0]) && parts.length > 1 ? 2 : 1;
-  return parts.slice(0, take).join(" ").slice(0, 24);
+/** الاسم كما كتبه المرسل، بعد توحيد المسافات */
+function fullName(raw) {
+  const name = (raw || "").replace(/\s+/g, " ").trim();
+  return name.slice(0, 40) || "طالب من أصيل";
 }
 
 function normalize(rows) {
@@ -80,7 +77,7 @@ function normalize(rows) {
     .slice(1)
     .map((r, i) => ({
       id: i,
-      name: firstName(get(r, "name")),
+      name: fullName(get(r, "name")),
       text: cleanText(get(r, "text")),
       tag: normalizeTag(get(r, "tag")),
       approved: APPROVED_VALUES.has(get(r, "approved").toLowerCase()),

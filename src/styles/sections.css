@@ -1,0 +1,39 @@
+/* =====================================================
+   كل قسم في الصفحة الرئيسية بطول شاشة كاملة، بمسافات موحّدة
+   يُستورد آخراً في main.jsx. للتعديل غيّر المتغيرين فقط.
+   ===================================================== */
+.home {
+  --sec-space: clamp(32px, 7svh, 80px); /* المسافة أعلى وأسفل كل قسم */
+  --head-space: clamp(20px, 4svh, 44px); /* بين عنوان القسم ومحتواه */
+}
+
+#main-content > .sec,
+#main-content > .landing {
+  box-sizing: border-box;
+  /* min-height وليس height: المحتوى الأطول من الشاشة لا يُقصّ */
+  min-height: calc(100vh - var(--top-h, 69px));
+  min-height: calc(100svh - var(--top-h, 69px));
+  scroll-margin-top: var(--top-h, 69px);
+}
+
+#main-content > .sec {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--sec-space);
+}
+
+#main-content > .sec .sec__head {
+  margin-bottom: var(--head-space);
+}
+
+/* صور «من أيام أصيل» تتبع ارتفاع الشاشة كي يبقى القسم ضمنها */
+#main-content .days__grid {
+  grid-auto-rows: clamp(140px, 24svh, 230px);
+}
+
+@media (max-width: 700px) {
+  #main-content .days__grid {
+    grid-auto-rows: clamp(100px, 16svh, 140px);
+  }
+}
