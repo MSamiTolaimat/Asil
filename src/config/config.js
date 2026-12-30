@@ -11,28 +11,22 @@ export const USE_SAMPLE_WHEN_EMPTY = true;
    =====================================================
  * THANKS_CSV_URL: رابط ورقة «الشكر_المنشور» بعد نشرها بصيغة CSV.
  *
- * الإعداد (مرة واحدة):
- *  1) أنشئ Google Form بثلاثة أسئلة، بهذا الترتيب:
- *       الاسم الأول (نص قصير)  ←  «أصيل أعطاني…» (فقرة، تحقق: عدد الأحرف ≤ 140)
- *       ←  على ماذا تشكر أصيل؟ (قائمة منسدلة، بهذه الخيارات بالنص نفسه):
- *       الإنترنت والكهرباء · العقل والقراءة · التنمية والمهارات · الرياضة ·
- *       القائمون على المكان · الهدوء والأجواء
- *     لا تطلب بريداً إلكترونياً ولا رقم هاتف.
- *  2) من تبويب الإجابات افتح الجدول. الأعمدة: A الطابع الزمني، B الاسم، C الرسالة،
- *     D الوسم. أضف في E عنوان «موافق»، واكتب «نعم» أمام كل رسالة تقبلها.
- *  3) أضف ورقة جديدة اسمها «الشكر_المنشور». في الصف الأول اكتب العناوين:
+ * الإعداد (مرة واحدة، بعد إعداد الجدول والسكربت الموضحين أسفل):
+ *  1) أضف ورقة اسمها «الشكر_المنشور»، واكتب في صفها الأول:
  *       الاسم | الرسالة | الوسم | موافق
- *     وفي الخلية A2 ضع المعادلة (غيّر اسم ورقة الإجابات إلى اسمها عندك):
- *       =IFERROR(FILTER('Form Responses 1'!B2:E; 'Form Responses 1'!E2:E="نعم"); "")
- *     (إن كانت لغة الجدول تستعمل الفاصلة بدل الفاصلة المنقوطة فاستبدلها.)
- *  4) ملف ← مشاركة ← النشر على الويب ← اختر ورقة «الشكر_المنشور» فقط ← CSV ← انسخ الرابط.
+ *  2) ضع في الخلية A2 المعادلة:
+ *       =IFERROR(FILTER('الإجابات'!B2:E; 'الإجابات'!E2:E="نعم"); "")
+ *     (إن ظهر خطأ في الصياغة فاستبدل الفاصلة المنقوطة بفاصلة.)
+ *  3) ملف ← مشاركة ← النشر على الويب ← اختر ورقة «الشكر_المنشور» فقط ← CSV ← انسخ الرابط.
  *
- * مهم: لا تنشر ورقة الإجابات الأصلية أبداً، فهي تحوي الرسائل غير المعتمدة.
+ * مهم: لا تنشر ورقة «الإجابات» أبداً، فهي تحوي الرسائل غير المعتمدة.
  * وللأمان يتجاهل الموقع أي صف لا يحمل «نعم» في عمود «موافق»، حتى لو نُشرت ورقة خاطئة.
  *
  * عند ترك الرابط فارغاً تظهر رسائل تجريبية إن كانت USE_SAMPLE_WHEN_EMPTY = true.
  */
-export const THANKS_CSV_URL = "";
+// ← الصق رابط CSV بين علامتي التنصيص
+export const THANKS_CSV_URL =
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vSNqL3XweEFVV4FjCRUrRwO6lsdlwDNrjvsuB3MNLLPt_SKZB9s89nTJMe-nqZIbXiaZQoI8y8waSYD/pub?gid=1555049518&single=true&output=csv";
 
 /* -----------------------------------------------------
  * THANKS_FORM_ENDPOINT: رابط تطبيق الويب (Google Apps Script) الذي يستقبل
@@ -45,17 +39,25 @@ export const THANKS_CSV_URL = "";
  *
  *     function doPost(e) {
  *       var p = e.parameter || {};
- *       if (p.website) return ok_();                       // حقل فخ للروبوتات
- *       var name = String(p.name || "").trim().slice(0, 24);
- *       var text = String(p.text || "").trim().slice(0, 140);
+ *       if (p.website) return ok_(); // فخ الروبوتات
+ *       var name = safe_(p.name, 24);
+ *       var text = safe_(p.text, 140);
  *       if (!name || !text) return ok_();
+ *
  *       var lock = LockService.getScriptLock();
  *       lock.waitLock(10000);
  *       SpreadsheetApp.getActive().getSheetByName("الإجابات")
- *         .appendRow([new Date(), name, text, "", ""]);    // «موافق» يبقى فارغاً للمشرف
+ *         .appendRow([new Date(), name, text, "", ""]); // «موافق» يبقى فارغاً للمشرف
  *       lock.releaseLock();
  *       return ok_();
  *     }
+ *
+ *     // يمنع أن يُنفَّذ ما يكتبه الزائر كمعادلة داخل الجدول
+ *     function safe_(value, max) {
+ *       var s = String(value || "").trim().slice(0, max);
+ *       return /^[=+\-@]/.test(s) ? "'" + s : s;
+ *     }
+ *
  *     function ok_() {
  *       return ContentService.createTextOutput("ok");
  *     }
@@ -63,18 +65,20 @@ export const THANKS_CSV_URL = "";
  *  3) نشر ← نشر جديد ← النوع: تطبيق ويب.
  *       تنفيذ باسم: أنا   ·   من لديه صلاحية الوصول: أي شخص
  *     اضغط نشر، ووافق على الصلاحيات، ثم انسخ «عنوان URL لتطبيق الويب».
- *  4) الصقه هنا. وبقية خطوات «الشكر_المنشور» أعلاه تبقى كما هي (ورقة الإجابات هي المصدر).
+ *  4) الصقه هنا. ثم أكمل خطوات «الشكر_المنشور» أعلاه (ورقة الإجابات هي المصدر).
  *     إن غيّرت الكود لاحقاً فانشر «نسخة جديدة» وإلا بقي الرابط على القديم.
  *
  * عند تركه فارغاً: تعمل النافذة بوضع تجريبي (لا شيء يُرسل) إن كانت USE_SAMPLE_WHEN_EMPTY = true.
  */
-export const THANKS_FORM_ENDPOINT = "";
+// ← الصق رابط تطبيق الويب (ينتهي بـ /exec) بين علامتي التنصيص
+export const THANKS_FORM_ENDPOINT =
+  "https://script.google.com/macros/s/AKfycbxgfrSN-3HUIyRErqxvsFuKHScEXxj1c8DQusEibTFkciEv5i593KP_axqkKwmild7L/exec";
 
 /** الحد الأقصى لعدد أحرف سبب الشكر في النافذة. */
 export const THANKS_TEXT_MAX = 140;
 
 /** الجملة التي تسبق كل رسالة. اتركها "" إن كان الطالب يكتب الجملة كاملة. */
-export const THANKS_LEAD = "أصيل أعطاني";
+export const THANKS_LEAD = "";
 
 /** أقصى عدد أوراق على الشجرة (الباقي يبقى متاحاً بالسابق/التالي). */
 export const THANKS_MAX_LEAVES = 5;
@@ -102,15 +106,26 @@ export const CENTER_THANKS =
  * ملاحظة: النموذج للاستفسارات فقط، وليس لطلبات الانضمام.
  */
 export const CONTACT = {
-  phone: "",
-  whatsapp: "",
-  email: "",
-  address: "",
-  mapUrl: "",
-  mapEmbedUrl: "",
+  phone: "+963935357107",
+  whatsapp: "963935357107",
+  email: "asilmgmt@gmail.com",
+  address: "حمص - جورة الشياح - بجانب بناء ابن خلدون",
+  mapUrl: "https://maps.app.goo.gl/83F7mvEp9GsZYSdJA",
+  mapEmbedUrl:
+    "https://maps.google.com/maps?q=34.733853,36.710688&z=16&output=embed&hl=ar",
   hours: [
     // { days: "السبت – الخميس", time: "٩ صباحاً – ١٠ مساءً" },
   ],
 };
 
 export const CONTACT_FORM_ENDPOINT = "";
+
+/* =====================================================
+   قسم «من أيام أصيل» (الصور)
+   =====================================================
+ * GALLERY_CSV_URL: رابط ورقة Google منشورة بصيغة CSV، صفها الأول:
+ *       العنوان | التاريخ | الرابط
+ * كل صف صورة، و«الرابط» رابط مباشر للصورة يبدأ بـ https. آخر صف يظهر أولاً.
+ * عند تركه فارغاً تظهر الصور المرفقة مع الموقع (data/gallery-data.js).
+ */
+export const GALLERY_CSV_URL = "";

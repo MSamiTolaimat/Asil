@@ -3,7 +3,6 @@ import { Routes, Route, Navigate, useNavigate, useLocation } from "react-router-
 import Intro from "../components/intro/Intro";
 import Home from "../pages/Home";
 import AudiencePage from "../pages/AudiencePage";
-import PrivacyPage from "../pages/PrivacyPage";
 import NotFound from "../pages/NotFound";
 import AmbientLight from "../components/shared/AmbientLight";
 
@@ -46,8 +45,6 @@ export default function App() {
       navigate("/youth", { replace: true });
     } else if (/^#\/?(falcons|qudwa)/.test(hash)) {
       navigate("/", { replace: true });
-    } else if (hash.startsWith("#/privacy") || hash === "#privacy") {
-      navigate("/privacy", { replace: true });
     } else if (hash.match(/^#\/home\/([\w-]+)$/)) {
       const id = hash.match(/^#\/home\/([\w-]+)$/)[1];
       navigate(`/#${id}`, { replace: true });
@@ -64,7 +61,6 @@ export default function App() {
         {/* قسما صقور أصيل والقدوة محذوفان: أي رابط قديم لهما يفتح الرئيسية */}
         <Route path="/falcons" element={<Navigate to="/" replace />} />
         <Route path="/qudwa" element={<Navigate to="/" replace />} />
-        <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>

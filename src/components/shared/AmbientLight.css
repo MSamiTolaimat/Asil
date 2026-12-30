@@ -42,8 +42,60 @@
   );
   animation-delay: 5.2s;
 }
-.ambient[data-paused] .ambient__beam {
+.ambient[data-paused] .ambient__beam,
+.ambient[data-paused] .ambient__mote {
   animation-play-state: paused;
+}
+
+/* ---------- ذرّات ضوء ذهبية خفيفة تطفو في الهواء ---------- */
+.ambient__mote {
+  position: absolute;
+  bottom: -12px;
+  left: var(--x, 50%);
+  width: var(--sz, 3px);
+  height: var(--sz, 3px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(var(--gold-hi-rgb) / 0.85) 0%,
+    rgb(var(--gold-rgb) / 0.25) 55%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px rgb(var(--gold-hi-rgb) / 0.35);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: ambientMote var(--dur, 22s) linear var(--del, 0s) infinite;
+}
+.ambient__mote--1 { --x: 11%; --sz: 2.5px; --dur: 21s; --del: -4s; --drift: 18px; }
+.ambient__mote--2 { --x: 22%; --sz: 3.5px; --dur: 26s; --del: -12s; --drift: -22px; }
+.ambient__mote--3 { --x: 34%; --sz: 2px; --dur: 18s; --del: -7s; --drift: 14px; }
+.ambient__mote--4 { --x: 47%; --sz: 3px; --dur: 24s; --del: -16s; --drift: -16px; }
+.ambient__mote--5 { --x: 58%; --sz: 4px; --dur: 29s; --del: -2s; --drift: 24px; }
+.ambient__mote--6 { --x: 69%; --sz: 2.5px; --dur: 20s; --del: -10s; --drift: -20px; }
+.ambient__mote--7 { --x: 78%; --sz: 3px; --dur: 25s; --del: -19s; --drift: 16px; }
+.ambient__mote--8 { --x: 86%; --sz: 2px; --dur: 19s; --del: -5s; --drift: -14px; }
+.ambient__mote--9 { --x: 92%; --sz: 3.5px; --dur: 27s; --del: -14s; --drift: -24px; }
+.ambient__mote--10 { --x: 16%; --sz: 2px; --dur: 23s; --del: -20s; --drift: 20px; }
+
+@keyframes ambientMote {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(var(--drift, 18px), -55vh, 0) scale(1);
+    opacity: 0.28;
+  }
+  85% {
+    opacity: 0.38;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 18px) * -0.5), -110vh, 0) scale(0.6);
+    opacity: 0;
+  }
 }
 
 @keyframes ambientSweep {

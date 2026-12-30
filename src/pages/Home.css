@@ -22,28 +22,6 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-/* رابط التخطي للوصول السريع للمحتوى عبر لوحة المفاتيح */
-.skip-link {
-  position: fixed;
-  top: -100px;
-  right: 16px;
-  z-index: 9999;
-  padding: 10px 18px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-family: var(--font-body);
-  font-weight: 600;
-  border-radius: var(--radius-m);
-  text-decoration: none;
-  box-shadow: 0 4px 18px rgb(var(--shadow-rgb) / 0.45);
-  transition: top 0.25s ease-out;
-}
-.skip-link:focus,
-.skip-link:focus-visible {
-  top: 16px;
-  outline: 2px solid var(--accent-hi);
-  outline-offset: 2px;
-}
 
 #main-content:focus {
   outline: none;
@@ -72,7 +50,7 @@ html {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 10px clamp(18px, 5vw, 64px);
+  padding: 8px clamp(18px, 5vw, 64px);
   background: var(--header-bg);
   color: var(--text);
   -webkit-backdrop-filter: blur(12px);
@@ -80,17 +58,17 @@ html {
   border-bottom: 1px solid var(--line);
 }
 
-.topbar__brand img {
+.topbar .topbar__word {
   display: block;
-  height: 64px;
+  height: 46px;
   width: auto;
-  /* لا نُظهر الشعار بتلاشٍ: يحلّ محل الشعار الطائر من المقدمة فوراً */
-  transition-property: filter;
-  /* الشعار في الشريط يبقى أبيض دائماً */
-  filter: brightness(0) invert(1);
+  /* الشعار في الشريط أبيض دائماً */
+  fill: #fff;
+  /* لا نُظهره بتلاشٍ: يحلّ محل الشعار الصاعد من المقدمة فوراً */
+  transition-property: none;
 }
-/* أثناء المقدمة: الشعار الطائر من صفحة الافتتاح هو الذي يستقر هنا */
-.home--intro .topbar__brand img {
+/* أثناء المقدمة: الشعار الصاعد من صفحة الافتتاح هو الذي يستقر هنا */
+.home--intro .topbar__word {
   opacity: 0;
 }
 
@@ -111,7 +89,7 @@ html {
   padding: 6px 0;
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   text-decoration: none;
 }
 .topbar__link::after {
@@ -131,6 +109,41 @@ html {
   transform: scaleX(1);
 }
 
+/* ===== الخط المنزلق: على سطح المكتب يحلّ محل خط كل رابط ===== */
+.topbar__ink {
+  display: none;
+}
+@media (min-width: 761px) {
+  .topbar__nav {
+    position: relative;
+  }
+  .topbar__nav:has(.topbar__ink) .topbar__link::after {
+    display: none;
+  }
+  .topbar__ink {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: var(--accent);
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      transform 0.45s var(--ease),
+      width 0.45s var(--ease),
+      opacity 0.25s;
+  }
+  .topbar__ink.is-visible {
+    opacity: 1;
+  }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) {
+  .topbar__ink {
+    transition: none;
+  }
+}
+
 .topbar__link:hover,
 .topbar__link:focus-visible {
   transform: scale(1.08);
@@ -143,12 +156,12 @@ html {
 }
 
 .topbar__cta {
-  padding: 8px 22px;
+  padding: 6px 18px;
   border: 1px solid var(--accent);
   border-radius: var(--radius-m);
   color: var(--accent-text);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 0.95rem;
   text-decoration: none;
   transition:
     background 0.2s,
@@ -359,18 +372,6 @@ html {
   box-sizing: border-box;
 }
 
-/* انتقال لوني ناعم من لون القسم السابق إلى لون هذا القسم */
-.sec[style*="--prev-bg"]::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 48px;
-  background: linear-gradient(to bottom, var(--prev-bg), transparent);
-  pointer-events: none;
-  z-index: 0; /* تحت ضوء الغروب (AmbientLight: z-index 1) كي لا يحجب الشعاع عند أعلى كل قسم */
-}
-
 .sec__inner {
   position: relative;
   z-index: 2;
@@ -477,7 +478,7 @@ html {
   font-size: clamp(2.3rem, 6.2vw, 4.4rem);
   line-height: 1.2;
 }
-.hero__title span {
+.hero__title .hero__accent {
   display: block;
   background: linear-gradient(
     100deg,
@@ -1034,29 +1035,11 @@ html {
   mask-composite: intersect;
 }
 
-/* ٢) سبب الخط المرئي: «من نحن» يبدأ بلون مسطّح (#2f4b56) بينما الهيرو ينتهي بوهج ذهبي.
-      نُذيب أسفل الهيرو في اللون المسطّح نفسه فلا يبقى فرق عند الحافة. */
 .hero__inner {
   z-index: 1;
 }
 .sec.about {
   padding-top: clamp(36px, 6vh, 64px);
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: clamp(48px, 8vh, 88px);
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgb(var(--bg-deep-rgb) / 0.55) 45%,
-    var(--bg) 100%
-  );
-  pointer-events: none;
-  z-index: 0;
 }
 
 /* =====================================================
@@ -1313,4 +1296,100 @@ body .p-modal__close:focus-visible {
 .rail__label {
   left: auto;
   right: calc(100% + 14px);
+}
+
+/* ===== كشف العنوان من خلف خط أفقي غير مرئي ===== */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  /* تعويض حشوة السطر الداخلي حتى لا يتغيّر تباعد العنوان */
+  margin-block: -0.18em -0.28em;
+}
+.reveal-line__in {
+  display: block;
+  /* متّسع للشدّة والنقاط وذيول الحروف كي لا يقصّها القناع */
+  padding-block: 0.18em 0.28em;
+  animation: line-reveal 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(0.15s + var(--line, 0) * 0.16s);
+}
+@keyframes line-reveal {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+/* تنتظر الحركة انتهاء المقدمة حتى لا تجري خلفها دون أن تُرى */
+.home--intro .reveal-line__in,
+.home--intro .hero__copy .rise {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-line__in {
+    animation: none;
+  }
+}
+
+/* ===== الهيرو: النص في الوسط وتحته الصورة الجماعية ===== */
+.home main > .sec.hero.hero--photo {
+  display: block;
+  min-height: 0;
+  padding: clamp(32px, 6vh, 64px) 0 0;
+}
+.home .hero--photo .hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(20px, 4vh, 40px);
+  width: 100%;
+  max-width: none;
+}
+.home .hero--photo .hero__copy {
+  width: auto;
+  padding: 0 18px;
+  text-align: center;
+}
+.home .hero--photo .hero__lead {
+  margin: 16px auto 0;
+  text-align: center;
+}
+.home .hero--photo .hero__actions {
+  justify-content: center;
+  margin-top: 28px;
+}
+.hero__group {
+  display: block;
+  width: min(100%, 1500px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  animation: group-in 1.4s 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero__group img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent);
+  mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent);
+}
+@keyframes group-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+.home--intro .hero__group {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__group {
+    animation: none;
+  }
+}
+
+/* «من نحن» يتابع الشاشة الأولى مباشرة (المعرّف يتغلّب على المسافة العامة للأقسام) */
+.home main > section#about {
+  padding-top: clamp(12px, 2vw, 28px);
 }

@@ -1,15 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LOCKUP } from "../../data/lockupPaths";
-import brushUrl from "../../assets/intro/brush.png";
 import { WORD_PART } from "../../data/wordLetters";
 import "./Intro.css";
 
 const SEEN_KEY = "aseel-intro-seen";
-const FLY_MS = 1300; // مدة انتقال كلمة «أصيل» إلى الشريط العلوي
+const FLY_MS = 1500; // مدة صعود كلمة «أصيل» إلى الشريط العلوي (مطابقة لـ --fly-dur)
 const SLIDE_AFTER_FILL_S = 0.6; // الانزلاق إلى اليمين بعد امتلاء الكلمة
 const SEQ_AFTER_SLIDE_S = 2.2; // من بدء الانزلاق حتى اكتمال ظهور الشعار (انظر Intro.css)
 const HOLD_S = 0.9; // مدة بقاء الشعار كاملاً قبل الانتقال
-const REVEAL_MS = 900; // ظهور الصفحة الرئيسية بعد وصول الشعار
+const REVEAL_MS = 500; // تلاشي الشريط المتبقي من الخلفية فوق الشريط العلوي
 
 const LOCKUP_W = Number(LOCKUP.viewBox.split(" ")[2]);
 
@@ -50,7 +49,7 @@ function prefersReducedMotion() {
  * يرجع null إن لم يتوفر الهدف (فنكتفي بتلاشي المقدمة).
  */
 function measureFlight(wordEl, svgEl) {
-  const target = document.querySelector(".topbar__brand img");
+  const target = document.querySelector(".topbar__word");
   if (!wordEl || !svgEl || !target) return null;
 
   const t = target.getBoundingClientRect();
@@ -60,26 +59,27 @@ function measureFlight(wordEl, svgEl) {
   if (!w.height || !s.width) return null;
 
   const k = s.width / LOCKUP_W; // بكسل لكل وحدة SVG
-  const tw = t.width || (t.height * w.width) / w.height;
-  const tcx = t.width ? t.left + t.width / 2 : t.right - tw / 2; // RTL: الحافة اليمنى ثابتة
+  const tcx = t.left + t.width / 2;
   const tcy = t.top + t.height / 2;
 
   return {
     x: (tcx - (w.left + w.width / 2)) / k,
     y: (tcy - (w.top + w.height / 2)) / k,
     s: t.height / w.height,
+    // ارتفاع الشريط العلوي: الخلفية تنطوي صعوداً حتى تصير بحجمه
+    navH: document.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0,
   };
 }
 
 /**
- * صفحة الافتتاح (خلفية #588ea2):
+ * صفحة الافتتاح (خلفية متدرجة #3e606c ← #588ea2):
  *  1) تُرسم كلمة «أصيل» في وسط الشاشة بخط أبيض رفيع (مساراً بعد مسار)
  *     ثم تمتلئ بالأبيض مع توهج — كما في الإصدار الأول
  *  2) تنزلق إلى اليمين
  *  3) يظهر الخط الفاصل
- *  4) يظهر شعار «منحة التميز الجامعي» («منحة» بالذهبي #C4B06D والباقي بالأبيض مع ضربة الفرشاة) معاً بنعومة
- * وكل الكلام بتوهج أبيض خفيف. بعدها تطير كلمة «أصيل» إلى الشريط العلوي
- * وتظهر الصفحة الرئيسية من تحتها بسلاسة (لا أزرار).
+ *  4) يظهر «مركز أصيل» (بالأبيض والتشكيل بالذهبي #D1B86B) ثم «معاً نتميّز»
+ * وكل الكلام بتوهج أبيض خفيف. بعدها تصعد كلمة «أصيل» في مسار منحنٍ إلى يمين
+ * الشريط العلوي، وتنطوي الخلفية صعوداً معها فتكشف الصفحة الرئيسية (لا أزرار).
  *
  * onReveal(): تُستدعى لحظة بدء الانتقال، ليركّب الأب الصفحة الرئيسية تحت المقدمة.
  * onEnter():  تُستدعى بعد استقرار الشعار في الشريط، ليزيل الأب المقدمة.
@@ -132,10 +132,12 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
     // إطاران: ننتظر أن ترسم الرئيسية شريطها العلوي لنقيس موضع الشعار فيه
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
+        // إن اختُصرت المقدمة مبكراً: نُكمل رسم الكلمة فوراً قبل القياس
+        svgRef.current?.classList.add("is-settled");
         const f = measureFlight(wordRef.current, svgRef.current);
         setFlight(f);
         setPhase("fly");
-        // الصفحة لا تظهر إلا بعد وصول الشعار إلى الأعلى
+        // بعد وصول الشعار يتلاشى ما بقي من الخلفية فيظهر الشريط العلوي الحقيقي
         const arrive = f ? FLY_MS + 40 : 0;
         later(() => setPhase("reveal"), arrive);
         later(() => onEnter?.(), arrive + REVEAL_MS + 60);
@@ -205,6 +207,7 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
       "--fly-x": `${flight.x}px`,
       "--fly-y": `${flight.y}px`,
       "--fly-s": flight.s,
+      "--nav-h": `${flight.navH}px`,
     }),
   };
 
@@ -224,14 +227,14 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
       style={style}
       dir="rtl"
       lang="ar"
-      aria-label="مرحباً بك في منحة التميز الجامعي"
+      aria-label="مرحباً بك في مركز أصيل"
     >
       <svg
         ref={svgRef}
         className="intro__lockup"
         viewBox={LOCKUP.viewBox}
         role="img"
-        aria-label="أصيل | منحة التميز الجامعي"
+        aria-label="أصيل | مركز أصيل، معاً نتميّز"
       >
         {/* كل ما عدا كلمة «أصيل»: يتلاشى عند الانتقال */}
         <g className="lk__rest">
@@ -242,44 +245,48 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
             width={line.w}
             height={line.h}
           />
-          {/* «منحة التميز الجامعي» (الحروف بالأبيض و«منحة» بالذهبي فوق ضربة الفرشاة):
-              مجموعة واحدة تظهر معاً بالحركة نفسها */}
+          {/* «مركز أصيل» (الحروف بالأبيض والتشكيل بالذهبي): مجموعة واحدة تظهر معاً */}
           <g className="lk__markaz">
-            <image
-              className="lk__brush"
-              href={brushUrl}
-              x={LOCKUP.brush.x}
-              y={LOCKUP.brush.y}
-              width={LOCKUP.brush.w}
-              height={LOCKUP.brush.h}
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            />
-            <path d={LOCKUP.logoWhite} className="lk__white" fillRule="evenodd" />
-            <path d={LOCKUP.logoGold} className="lk__gold" fillRule="evenodd" />
+            {LOCKUP.center.white.map((d, i) => (
+              <path key={i} d={d} className="lk__white" />
+            ))}
+            {LOCKUP.center.gold.map((d, i) => (
+              <path key={i} d={d} className="lk__gold" />
+            ))}
+          </g>
+          {/* الجملة: «معاً نتميّز» */}
+          <g className="lk__tagline">
+            {LOCKUP.tagline.white.map((d, i) => (
+              <path key={i} d={d} className="lk__white" />
+            ))}
+            {LOCKUP.tagline.gold.map((d, i) => (
+              <path key={i} d={d} className="lk__gold" />
+            ))}
           </g>
         </g>
 
         {/* كلمة «أصيل»: تُرسم في الوسط بخط ثم تمتلئ، ثم تنزلق يميناً ثم تطير إلى الشريط */}
-        <g className="lk__fly" ref={wordRef}>
-          <g className="lk__word">
-            {/* الخط: كل مسار يُرسم بدوره ثم يتلاشى عند امتلاء الكلمة */}
-            <g className="lk__stroke" aria-hidden="true">
-              {timing.items.map((it, i) => (
-                <path
-                  key={i}
-                  d={it.d}
-                  pathLength="1"
-                  fillRule="evenodd"
-                  style={{ "--delay": `${it.delay}s`, "--dur": `${it.dur}s` }}
-                />
-              ))}
-            </g>
-            {/* التعبئة: الكلمة بلونها الأبيض */}
-            <g className="lk__fill">
-              {LOCKUP.word.map((d, i) => (
-                <path key={i} d={d} className="lk__white" />
-              ))}
+        <g className="lk__flyx">
+          <g className="lk__fly" ref={wordRef}>
+            <g className="lk__word">
+              {/* الخط: كل مسار يُرسم بدوره ثم يتلاشى عند امتلاء الكلمة */}
+              <g className="lk__stroke" aria-hidden="true">
+                {timing.items.map((it, i) => (
+                  <path
+                    key={i}
+                    d={it.d}
+                    pathLength="1"
+                    fillRule="evenodd"
+                    style={{ "--delay": `${it.delay}s`, "--dur": `${it.dur}s` }}
+                  />
+                ))}
+              </g>
+              {/* التعبئة: الكلمة بلونها الأبيض */}
+              <g className="lk__fill">
+                {LOCKUP.word.map((d, i) => (
+                  <path key={i} d={d} className="lk__white" />
+                ))}
+              </g>
             </g>
           </g>
         </g>

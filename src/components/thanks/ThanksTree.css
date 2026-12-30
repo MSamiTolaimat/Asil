@@ -2,13 +2,7 @@
 
 /* .sec.thanks أعلى تخصيصاً من .sec كي لا يتأثر بترتيب تحميل ملفات CSS */
 .sec.thanks {
-  background:
-    radial-gradient(
-      ellipse 60% 50% at 30% 52%,
-      rgb(var(--gold-rgb) / 0.11),
-      transparent 70%
-    ),
-    var(--bg);
+  background: var(--bg);
 }
 
 /* لون كل وسم: يُستعمل في الورقة والزر والبطاقة */
@@ -54,6 +48,8 @@
   grid-area: card;
   display: grid;
   gap: 22px;
+  width: 100%;
+  min-width: 0;
 }
 .thx-stage {
   grid-area: stage;
@@ -75,16 +71,62 @@
 }
 
 .thx-ground {
-  stroke: #c4b06d;
-  stroke-opacity: 0.35;
-  stroke-width: 1;
-  stroke-dasharray: 2 7;
-}
-.thx-root {
   fill: none;
-  stroke: #c4b06d;
-  stroke-opacity: 0.55;
+  stroke-width: 1.4;
   stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.thx-tree[data-grown] .thx-ground {
+  opacity: 1;
+}
+.thx-base-glow {
+  opacity: 0;
+  transition: opacity 1.2s ease 0.2s;
+}
+.thx-tree[data-grown] .thx-base-glow {
+  opacity: 1;
+}
+.thx-trunk {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transform: scaleY(0.15);
+}
+.thx-tree[data-grown] .thx-trunk {
+  animation: thxTrunkGrow 0.95s cubic-bezier(0.45, 0.05, 0.2, 1) forwards;
+}
+@keyframes thxTrunkGrow {
+  from {
+    opacity: 0;
+    transform: scaleY(0.15);
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+.thx-trunk__line {
+  fill: none;
+  stroke-linecap: round;
+}
+.thx-trunk__line--highlight {
+  stroke: #eadba0;
+  stroke-opacity: 0.42;
+  stroke-width: 1.3;
+}
+.thx-trunk__line--crease {
+  stroke: #24404b;
+  stroke-opacity: 0.24;
+  stroke-width: 1.1;
+}
+.thx-trunk__line--shade {
+  stroke: #24404b;
+  stroke-opacity: 0.34;
+  stroke-width: 1.5;
 }
 .thx-bud {
   fill: #c4b06d;
@@ -174,6 +216,46 @@
   }
 }
 
+/* نسمة هواء هادئة تُحرّك الأوراق بعد نموّ الشجرة بتوقيتات متفاوتة كي تبدو طبيعية */
+.thx-tree[data-grown] .thx-leaves li {
+  animation: thxBreeze 4.8s ease-in-out calc(2.7s + var(--breeze-d, 0s)) infinite;
+}
+.thx-leaves li:nth-child(2n) {
+  animation-duration: 5.5s;
+  --breeze-d: -1.4s;
+  --breeze-a: 6deg;
+}
+.thx-leaves li:nth-child(3n) {
+  animation-duration: 4.1s;
+  --breeze-d: -0.7s;
+  --breeze-a: -5deg;
+}
+.thx-leaves li:nth-child(4n) {
+  animation-duration: 6.1s;
+  --breeze-d: -2.2s;
+  --breeze-a: 5deg;
+}
+.thx-leaves li:nth-child(5n) {
+  animation-duration: 4.6s;
+  --breeze-d: -1.8s;
+  --breeze-a: -6.5deg;
+}
+.thx-tree[data-grown] .thx-leaves li:has(.thx-leaf:hover),
+.thx-tree[data-grown] .thx-leaves li:has(.thx-leaf:focus-visible) {
+  animation-play-state: paused;
+}
+@keyframes thxBreeze {
+  0%,
+  100% {
+    rotate: calc(var(--breeze-a, -5.5deg) * -0.45);
+    margin-top: 0px;
+  }
+  50% {
+    rotate: var(--breeze-a, -5.5deg);
+    margin-top: -2.5px;
+  }
+}
+
 .thx-leaf svg {
   display: block;
   width: 100%;
@@ -227,12 +309,18 @@
 
 /* منطقة حيّة بحدّ أدنى للارتفاع كي لا تقفز الصفحة عند تبديل الرسالة */
 .thx-live {
+  width: 100%;
+  min-width: 0;
   min-height: 15rem;
 }
 
 .thx-card {
   --plate: var(--charcoal);
   position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   margin: 0;
   padding: 30px 34px 26px;
   border: 1px solid rgb(var(--gold-rgb) / 0.5);
@@ -245,6 +333,30 @@
     inset 0 0 0 7px var(--plate),
     inset 0 0 0 8px rgb(var(--gold-rgb) / 0.22);
   animation: thxCard 0.6s var(--ease) backwards;
+}
+/* لمعة ذهبية عابرة ناعمة تمر على بطاقة الشكر كل بضع ثوانٍ */
+.thx-card::after {
+  content: "";
+  position: absolute;
+  inset: -40% -25%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgb(var(--gold-hi-rgb) / 0.16) 50%,
+    transparent 62%
+  );
+  transform: translateX(-110%);
+  animation: thxShimmerPass 8.5s cubic-bezier(0.4, 0, 0.2, 1) 1.5s infinite;
+}
+@keyframes thxShimmerPass {
+  0%,
+  72% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(110%);
+  }
 }
 @keyframes thxCard {
   from {
@@ -269,8 +381,10 @@
   margin: 0;
   color: var(--text);
   font-family: var(--font-body);
-  font-size: clamp(1.3rem, 2.3vw, 1.7rem);
+  font-size: calc(clamp(1.3rem, 2.3vw, 1.7rem) * var(--quote-scale, 1));
   line-height: 1.95;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .thx-card__lead {
   color: var(--accent-text);
@@ -701,16 +815,23 @@
     stroke-dashoffset: 0;
   }
   .thx-tree[data-grown] .thx-branch,
+  .thx-tree[data-grown] .thx-trunk,
   .thx-tree[data-grown] .thx-leaf,
+  .thx-tree[data-grown] .thx-leaves li,
   .thx-card,
+  .thx-card::after,
   .thx-modal,
   .thx-dialog,
   .thx-leaf__halo,
   .thx-skeleton {
     animation: none;
   }
-  .thx-leaf {
+  .thx-leaf,
+  .thx-trunk,
+  .thx-ground,
+  .thx-base-glow {
     opacity: 1;
+    transform: none;
   }
   .thx-leaf svg {
     transition: none;

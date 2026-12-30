@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../components/shared/Icon";
+import Wordmark from "../components/shared/Wordmark";
 import TrackEmblem from "../components/shared/TrackEmblem";
 import { AUDIENCES } from "../data/audience-data";
 import { Gallery } from "../components/audience/Audience";
 import useReveal from "../hooks/useReveal";
 import { NAV_ITEMS, NAV_CTA } from "../data/nav-items";
 import Stats from "../components/stats/Stats";
-import PrivacyModal from "../components/privacy/PrivacyModal";
 import "./Home.css";
 import "../components/audience/Audience.css";
 import "./AudiencePage.css";
@@ -22,7 +22,6 @@ export default function AudiencePage({ audience }) {
   const data = AUDIENCES[audience];
   const ref = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [showPrivacy, setShowPrivacy] = useState(false);
   useReveal(ref);
 
   useEffect(() => {
@@ -62,14 +61,11 @@ export default function AudiencePage({ audience }) {
 
   return (
     <div className="ap" ref={ref} dir="rtl" lang="ar" data-theme={data.theme || audience}>
-      <a href="#main-content" className="skip-link">
-        تخطَّ إلى المحتوى
-      </a>
 
       {/* ===== الترويسة ===== */}
       <header className="topbar">
         <Link className="topbar__brand" to="/" aria-label="أصيل — الصفحة الرئيسية">
-          <img src="/logo.png" alt="أصيل" />
+          <Wordmark />
         </Link>
 
         <nav id="ap-nav" className={`topbar__nav${menuOpen ? " is-open" : ""}`} aria-label="التنقل">
@@ -212,8 +208,6 @@ export default function AudiencePage({ audience }) {
         </div>
       </section>
       </main>
-
-      <PrivacyModal isOpen={showPrivacy} onClose={() => setShowPrivacy(false)} />
     </div>
   );
 }

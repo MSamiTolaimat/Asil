@@ -2,16 +2,19 @@ import { useEffect, useRef, useState } from "react";
 import useReveal from "../hooks/useReveal";
 import { NAV_ITEMS, NAV_CTA } from "../data/nav-items";
 import Icon from "../components/shared/Icon";
+import NavInk from "../components/shared/NavInk";
+import Wordmark from "../components/shared/Wordmark";
 import { Offer } from "../components/audience/Audience";
 import About from "../components/about/About";
-import Stats from "../components/stats/Stats";
 import Tracks from "../components/tracks/Tracks";
-import { AUDIENCES } from "../data/audience-data";
 import ThanksTree from "../components/thanks/ThanksTree";
 import Contact from "../components/contact/Contact";
+import Gallery from "../components/gallery/Gallery";
 import { getContactInfo } from "../config/contactInfo";
-import PrivacyModal from "../components/privacy/PrivacyModal";
-import { ArchEmblem, ArchPattern } from "../components/shared/ArchMotif";
+import Hero from "../components/hero/Hero";
+import Lightbox from "../components/gallery/Lightbox";
+import "../components/gallery/Lightbox.css";
+import groupPhoto from "../assets/hero/group.webp";
 import "./Home.css";
 
 /**
@@ -66,16 +69,17 @@ function MoonPhase({ phase }) {
 
 /**
  * الصفحة الرئيسية الواحدة: رحلة بالتمرير
- * التميز الجامعي ← من نحن ← مسارات البرنامج ← ماذا نقدم ← لوحة أصيل ← تواصل معنا
+ * التميز الجامعي ← من نحن ← مسارات البرنامج ← ماذا نقدم ← من أيام أصيل ← لوحة أصيل ← تواصل معنا
  */
 
-const YOUTH = AUDIENCES.youth;
+const GROUP = [{ src: groupPhoto, title: "طلاب أصيل", date: "" }];
 
 const SECTIONS = [
   { id: "place", theme: "base", label: "المكان" },
   { id: "about", theme: "base", label: "من نحن" },
   { id: "tracks", theme: "base", label: "مسارات البرنامج" },
   { id: "offer", theme: "base", label: "ماذا نقدم" },
+  { id: "gallery", theme: "base", label: "من أيام أصيل" },
   { id: "thanks", theme: "base", label: "لوحة أصيل" },
   { id: "contact", theme: "base", label: "تواصل" },
 ];
@@ -140,11 +144,10 @@ function useJourney(homeRef) {
  */
 export default function Home({ introActive = false, forms = { thanks: "#" } }) {
   const homeRef = useRef(null);
+  const groupRef = useRef(null);
+  const [groupOpen, setGroupOpen] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const contact = getContactInfo();
-  const [showPrivacy, setShowPrivacy] = useState(
-    () => window.location.hash === "#privacy",
-  );
   const active = useJourney(homeRef);
   useReveal(homeRef);
 
@@ -162,9 +165,7 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
   useEffect(() => {
     const handleHash = () => {
       const h = window.location.hash.replace(/^#/, "");
-      if (h === "privacy") {
-        setShowPrivacy(true);
-      } else if (h && h !== "main-content") {
+      if (h && h !== "main-content") {
         const el = document.getElementById(h);
         if (el) {
           el.scrollIntoView({
@@ -205,9 +206,6 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
       lang="ar"
       data-theme={SECTIONS[active].theme}
     >
-      <a href="#main-content" className="skip-link">
-        تخطَّ إلى المحتوى
-      </a>
 
       {/* ===== الترويسة (تتلوّن بحسب القسم الحالي) ===== */}
       <header className="topbar">
@@ -217,7 +215,7 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
           onClick={scrollTo("place")}
           aria-label="أصيل — أعلى الصفحة"
         >
-          <img src="/logo.png" alt="أصيل" />
+          <Wordmark />
         </a>
 
         <nav
@@ -231,6 +229,7 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
               href={`#${n.id}`}
               onClick={scrollTo(n.id)}
               className="topbar__link"
+              data-id={n.id}
               data-current={SECTIONS[active].id === n.id || undefined}
             >
               {n.label}
@@ -243,6 +242,7 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
           >
             {NAV_CTA.label}
           </a>
+          <NavInk activeId={SECTIONS[active].id} />
         </nav>
 
         <button
@@ -295,86 +295,12 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
 
       {/* ===== المحتوى الرئيسي ===== */}
       <main id="main-content" tabIndex="-1">
-        {/* ===== ١) المكان — مشترك ===== */}
-        <section
-          id="place"
-          className="sec hero"
-          data-theme="base"
-          aria-labelledby="place-title"
-        >
-          <div className="hero__glow" aria-hidden="true" />
-          <ArchPattern id="home-arch" className="hero__pattern" />
-
-          <div className="hero__inner">
-            <div className="hero__copy">
-              <h1
-                id="place-title"
-                className="hero__title rise"
-                style={{ "--i": 1 }}
-              >
-                {YOUTH.title}
-                <span> {YOUTH.titleAccent} </span>
-              </h1>
-
-              <p className="hero__lead rise" style={{ "--i": 2 }}>
-                {YOUTH.lead}
-              </p>
-
-              <div className="hero__actions rise" style={{ "--i": 3 }}>
-                <a
-                  href="#about"
-                  className="btn-ghost"
-                  onClick={scrollTo("about")}
-                >
-                  ابدأ الرحلة
-                </a>
-                <a
-                  href="#contact"
-                  className="btn-primary"
-                  onClick={scrollTo("contact")}
-                >
-                  تواصل معنا
-                </a>
-              </div>
-            </div>
-
-            <div
-              className="hero__visual rise"
-              style={{ "--i": 2 }}
-              aria-hidden="true"
-            >
-              <ArchEmblem className="hero__arch" />
-              {/* صورة المكان: ضع الملف في public/hero.jpg (يُفضّل ١٢٠٠px عرضاً فأكثر).
-                إن لم يوجد يبقى القوس والشمس وحدهما. الشعار في الشريط العلوي فقط. */}
-              <svg
-                width="0"
-                height="0"
-                aria-hidden="true"
-                focusable="false"
-                style={{ position: "absolute" }}
-              >
-                <clipPath id="hero-arch-clip" clipPathUnits="objectBoundingBox">
-                  <path d="M0 1V0.4C0 0.2 0.3 0.07 0.5 0C0.7 0.07 1 0.2 1 0.4V1Z" />
-                </clipPath>
-              </svg>
-              {/* إطار مؤقت يظهر حتى تُوضع الصورة (يختفي خلفها تلقائياً) */}
-              <div className="hero__placeholder">
-                <Icon name="image" />
-                <span>مكان صورة المكان</span>
-              </div>
-              <img
-                className="hero__photo"
-                src="/hero.jpg"
-                alt=""
-                draggable="false"
-                onError={(e) => (e.currentTarget.style.display = "none")}
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* ===== الإحصائيات — تحت الشاشة الرئيسية ===== */}
-        <Stats />
+        {/* ===== ١) الشاشة الرئيسية ===== */}
+        <Hero
+          onPhoto={() => setGroupOpen(0)}
+          photoRef={groupRef}
+          intro={introActive}
+        />
 
         {/* ===== ٢) من نحن — التعريف وبطاقتا الرؤية والقيم ===== */}
         <About />
@@ -385,12 +311,22 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
         {/* ===== ٣) ماذا نقدم — ميزات المنحة ===== */}
         <Offer />
 
+        {/* من أيام أصيل — صور النشاطات */}
+        <Gallery />
+
         {/* ===== ٤) لوحة أصيل — شجرة الشكر، تقرأ من Google Sheet ===== */}
         <ThanksTree formUrl={forms.thanks} />
 
         {/* ===== ٦) تواصل معنا — نموذج + معلومات الاتصال والدوام والموقع ===== */}
         <Contact />
       </main>
+
+      <Lightbox
+        photos={GROUP}
+        index={groupOpen}
+        onIndex={setGroupOpen}
+        getThumb={() => groupRef.current}
+      />
 
       <footer className="site-foot" role="contentinfo">
         <div className="site-foot__grid">
@@ -421,7 +357,17 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
                     <Icon name="pin" />
                     <div>
                       <b>العنوان</b>
-                      <span>{contact.address}</span>
+                      {contact.mapUrl ? (
+                        <a
+                          href={contact.mapUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {contact.address}
+                        </a>
+                      ) : (
+                        <span>{contact.address}</span>
+                      )}
                     </div>
                   </li>
                 )}
@@ -440,9 +386,6 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
               <a href="#contact" onClick={scrollTo("contact")}>
                 تواصل معنا
               </a>
-              <button type="button" onClick={() => setShowPrivacy(true)}>
-                سياسة الخصوصية والشروط
-              </button>
             </div>
           </nav>
 
@@ -471,15 +414,30 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
                     <span>البريد</span>
                   </a>
                 )}
-                <a
-                  href="#"
-                  className="site-foot__social-link"
-                  aria-label="واتساب — رابط مؤقت"
-                  onClick={(event) => event.preventDefault()}
-                >
-                  <Icon name="whatsapp" />
-                  <span>واتساب</span>
-                </a>
+                {contact.whatsapp && (
+                  <a
+                    href={`https://wa.me/${contact.whatsapp}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="site-foot__social-link"
+                    aria-label="واتساب"
+                  >
+                    <Icon name="whatsapp" />
+                    <span>واتساب</span>
+                  </a>
+                )}
+                {contact.mapUrl && (
+                  <a
+                    href={contact.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="site-foot__social-link"
+                    aria-label="الموقع على الخريطة"
+                  >
+                    <Icon name="pin" />
+                    <span>الموقع</span>
+                  </a>
+                )}
               </div>
             </div>
 
@@ -488,15 +446,20 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
               <h2>تابعنا</h2>
               <div className="site-foot__socials" aria-label="حسابات التواصل الاجتماعي">
                 {[
-                  ["instagram", "إنستغرام"],
-                  ["facebook", "فيسبوك"],
-                ].map(([icon, label]) => (
+                  [
+                    "instagram",
+                    "إنستغرام",
+                    "https://www.instagram.com/asilclub.official?bqrl=MXJiM2dnbThid25rOQ==",
+                  ],
+                  ["facebook", "فيسبوك", "https://www.facebook.com/share/1HpZs8uZqM/"],
+                ].map(([icon, label, href]) => (
                   <a
                     key={icon}
-                    href="#"
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
                     className="site-foot__social-link"
-                    aria-label={`${label} — رابط مؤقت`}
-                    onClick={(event) => event.preventDefault()}
+                    aria-label={label}
                   >
                     <Icon name={icon} />
                     <span>{label}</span>
@@ -518,11 +481,6 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
           </a>
         </div>
       </footer>
-
-      <PrivacyModal
-        isOpen={showPrivacy}
-        onClose={() => setShowPrivacy(false)}
-      />
     </div>
   );
 }

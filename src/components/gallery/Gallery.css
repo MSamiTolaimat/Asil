@@ -1,0 +1,101 @@
+/* ========== من أيام أصيل: صورة كبيرة وحولها صور أصغر ========== */
+.days .sec__head {
+  margin-inline: auto;
+  text-align: center;
+}
+.days .sec__title {
+  margin-inline: auto; /* العنوان بعرض نصّه فنوسّطه بالهامش */
+}
+.days__item {
+  min-height: 0;
+}
+.days__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 230px;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.days__item:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+/* بعد «كل الصور»: صورة وحيدة في آخر صف تأخذ العرض كله */
+.days__item:nth-child(4n + 6):last-child {
+  grid-column: 1 / -1;
+}
+.days__item:nth-child(4n + 7):last-child {
+  grid-column: span 3;
+}
+.days__item:nth-child(4n + 8):last-child {
+  grid-column: span 2;
+}
+.days__item button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background: none;
+}
+.days__item img {
+  position: absolute; /* كي لا يمطّ ارتفاع الصورة صفَّ الشبكة */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--motion) var(--ease);
+}
+.days__item button:hover img,
+.days__item button:focus-visible img {
+  transform: scale(1.05);
+}
+.days__cap {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: grid;
+  padding: 28px 14px 10px;
+  text-align: start;
+  color: #fff;
+  background: linear-gradient(transparent, rgb(var(--shadow-rgb) / 0.82));
+}
+.days__cap small {
+  opacity: 0.85;
+}
+.days__more {
+  padding: 8px 22px;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-m);
+  background: none;
+  color: #f4f1ea;
+}
+.days__more {
+  display: block;
+  margin: 24px auto 0;
+}
+@media (max-width: 700px) {
+  .days__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 130px;
+    gap: 8px;
+  }
+  .days__item:first-child {
+    grid-row: span 2;
+  }
+  .days__item:nth-child(n + 6):last-child {
+    grid-column: auto;
+  }
+  .days__item:nth-child(n):nth-child(even):last-child {
+    grid-column: span 2;
+  }
+  .days__cap {
+    padding: 20px 8px 6px;
+    font-size: 0.8rem;
+  }
+}

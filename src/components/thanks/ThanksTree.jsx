@@ -417,6 +417,14 @@ export default function ThanksTree({ formUrl = "#" }) {
                   className="thx-card"
                   key={current.id}
                   data-tag={current.tag}
+                  style={{
+                    "--quote-scale":
+                      current.text.length > 140
+                        ? 0.8
+                        : current.text.length > 95
+                          ? 0.9
+                          : 1,
+                  }}
                 >
                   <span className="thx-card__mark" aria-hidden="true">
                     “
@@ -489,32 +497,90 @@ export default function ThanksTree({ formUrl = "#" }) {
                 viewBox={`${V.x} ${V.y} ${V.w} ${V.h}`}
                 aria-hidden="true"
               >
-                <line
-                  className="thx-ground"
-                  x1={TREE.baseX - 280}
-                  x2={TREE.baseX + 280}
-                  y1={TREE.ground}
-                  y2={TREE.ground}
+                <defs>
+                  <linearGradient
+                    id="thx-trunk-grad"
+                    x1="0"
+                    y1="0"
+                    x2="1"
+                    y2="0"
+                  >
+                    <stop offset="0%" stopColor="#d8c682" />
+                    <stop offset="48%" stopColor="#c4b06d" />
+                    <stop offset="100%" stopColor="#9c8647" />
+                  </linearGradient>
+                  <linearGradient
+                    id="thx-ground-grad"
+                    x1="0"
+                    y1="0"
+                    x2="1"
+                    y2="0"
+                  >
+                    <stop offset="0%" stopColor="#c4b06d" stopOpacity="0" />
+                    <stop offset="28%" stopColor="#c4b06d" stopOpacity="0.32" />
+                    <stop offset="50%" stopColor="#c4b06d" stopOpacity="0.52" />
+                    <stop offset="72%" stopColor="#c4b06d" stopOpacity="0.32" />
+                    <stop offset="100%" stopColor="#c4b06d" stopOpacity="0" />
+                  </linearGradient>
+                  <radialGradient id="thx-base-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="#c4b06d" stopOpacity="0.22" />
+                    <stop offset="100%" stopColor="#c4b06d" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
+
+                {/* هالة رسوخ خفيفة عند التقاء الجذع بالأرض */}
+                <ellipse
+                  className="thx-base-glow"
+                  cx={TREE.baseX}
+                  cy={TREE.ground + 3}
+                  rx="135"
+                  ry="20"
+                  fill="url(#thx-base-glow)"
                 />
-                {TREE.roots.map((r, i) => (
-                  <path
-                    key={i}
-                    className="thx-root"
-                    d={r.d}
-                    strokeWidth={r.w}
-                  />
-                ))}
-                {TREE.branches.map((b, i) => (
-                  <path
-                    key={i}
-                    className="thx-branch"
-                    d={b.d}
-                    pathLength="1"
-                    stroke={DEPTH_COLORS[b.depth]}
-                    strokeWidth={b.w}
-                    style={{ "--delay": `${b.depth * 0.34}s` }}
-                  />
-                ))}
+
+                {/* قوس أرضي ناعم يتلاشى على الجانبين */}
+                <path
+                  className="thx-ground"
+                  d={`M${TREE.baseX - 270} ${TREE.ground + 12}Q${TREE.baseX} ${TREE.ground - 12} ${TREE.baseX + 270} ${TREE.ground + 12}`}
+                  stroke="url(#thx-ground-grad)"
+                />
+
+                {/* الجذع المتدرّج العضوي وأكتاف التفرّع وخطوط النحت */}
+                {TREE.trunk?.path && (
+                  <g className="thx-trunk">
+                    <path d={TREE.trunk.path} fill="url(#thx-trunk-grad)" />
+                    {TREE.trunk.collars.map((d, i) => (
+                      <path
+                        key={i}
+                        d={d}
+                        fill="url(#thx-trunk-grad)"
+                        className="thx-trunk__collar"
+                      />
+                    ))}
+                    {TREE.trunk.lines.map((ln, i) => (
+                      <path
+                        key={i}
+                        d={ln.d}
+                        className={`thx-trunk__line thx-trunk__line--${ln.kind}`}
+                      />
+                    ))}
+                  </g>
+                )}
+
+                {/* الفروع العلوية (مع استثناء العمق 0 لأن الجذع مرسوم بشكل عضوي مستقل) */}
+                {TREE.branches
+                  .filter((b) => b.depth > 0)
+                  .map((b, i) => (
+                    <path
+                      key={i}
+                      className="thx-branch"
+                      d={b.d}
+                      pathLength="1"
+                      stroke={DEPTH_COLORS[b.depth]}
+                      strokeWidth={b.w}
+                      style={{ "--delay": `${b.depth * 0.34}s` }}
+                    />
+                  ))}
                 {buds.map((s, i) => (
                   <circle key={i} className="thx-bud" cx={s.x} cy={s.y} r="3" />
                 ))}

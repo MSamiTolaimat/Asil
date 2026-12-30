@@ -3,13 +3,7 @@
    عنوان في المنتصف ← ثلاث بطاقات بإطار ذهبي نحيل وتوهج خفيف
    ===================================================== */
 .sec.goals {
-  background:
-    radial-gradient(
-      ellipse 60% 40% at 50% 0%,
-      rgb(var(--gold-rgb) / 0.07),
-      transparent 70%
-    ),
-    var(--bg);
+  background: var(--bg);
 }
 
 .goals__head {

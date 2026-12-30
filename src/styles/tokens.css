@@ -4,7 +4,7 @@
 
    لوحة أصيل (من الشعار) — لا ألوان سوداء في الموقع:
      تيل ملكي     #3e606c   اللون المرجعي (الشعار)
-     خلفية الموقع #588ea2   خلفية كل الصفحات والأقسام
+     خلفية الموقع تدرج #3e606c ← #588ea2 لكل الصفحات والأقسام
      البطاقات     #ffffff   سطح البطاقات، ونصوصها #588ea2 (--card-bg / --card-text)
      ذهبي أصيل    #C4B06D   الأيقونات والأزرار والشجرة والعناصر البارزة
      سكري فخم     #F4F1EA   النصوص والعناوين
@@ -30,15 +30,15 @@
   /* ---------- ألوان الموقع من الشعار ---------- */
   --teal-deep: #3e606c; /* المرجعي */
   --teal: #588ea2; /* البطاقات */
-  --bg-deep: #588ea2; /* خلفية الموقع كله */
+  --bg-deep: #4b7788; /* خلفية الموقع كله */
   --logo-gold: #c0ac6f;
   --teal-deep-rgb: 62 96 108;
   --teal-rgb: 88 142 162;
-  --bg-deep-rgb: 88 142 162;
+  --bg-deep-rgb: 75 119 136;
   --shadow-rgb: 20 36 44; /* تيل شبه داكن للظلال بدل الأسود */
 
   /* خلفية شاشة الافتتاح: نفس لون الموقع */
-  --splash-bg: #588ea2;
+  --splash-bg: linear-gradient(90deg, #3e606c, #588ea2);
 
   /* ---------- درجات مشتقة ---------- */
   --gold-hi: #d8c88e; /* ذهبي أفتح: التمرير والتدرجات */
@@ -54,8 +54,10 @@
   --card-text-rgb: 88 142 162;
 
   /* ---------- الأدوار ---------- */
-  --bg: var(--bg-deep); /* خلفية الصفحات */
-  --bg-2: var(--bg-deep); /* خلفية الأقسام: نفس لون الصفحة */
+  /* تدرج الهوية (من ملف الشعار): غامق يساراً ← فاتح يميناً */
+  --page-gradient: linear-gradient(90deg, #3e606c, #588ea2) fixed;
+  --bg: var(--page-gradient); /* خلفية الصفحات */
+  --bg-2: var(--page-gradient); /* خلفية الأقسام: نفس تدرج الصفحة */
   --surface: var(--card-bg); /* البطاقات: أبيض */
   --text: var(--cream);
   --text-dim: rgb(var(--cream-rgb) / 0.78);
@@ -68,7 +70,7 @@
   --line: rgb(var(--cream-rgb) / 0.28); /* حدود وفواصل نحيلة */
   --line-strong: rgb(var(--cream-rgb) / 0.55);
   --shadow-3d: rgb(var(--bronze-rgb) / 0.65); /* ظل التجسيم المصمت */
-  --header-bg: rgb(var(--bg-deep-rgb) / 0.88);
+  --header-bg: linear-gradient(90deg, rgb(62 96 108 / 0.9), rgb(88 142 162 / 0.9));
 
   /* ---------- الأشكال ---------- */
   --radius-s: 4px;
@@ -94,7 +96,7 @@
 /* شباب أصيل: ناضج، هادئ، واثق — حواف حادة، حركة بطيئة
    (الألوان نفسها؛ يختلف الشكل والحركة فقط) */
 [data-theme="youth"] {
-  --bg-2: var(--bg-deep);
+  --bg-2: var(--page-gradient);
   --surface: var(--card-bg);
 
   --radius-s: 0;
@@ -108,7 +110,7 @@
 /* صقور أصيل: مرح، دافئ، مشجّع — زوايا مدوّرة، حركة نطّاطة
    (الألوان نفسها؛ يختلف الشكل والحركة فقط) */
 [data-theme="falcons"] {
-  --bg-2: var(--bg-deep);
+  --bg-2: var(--page-gradient);
   --surface: var(--card-bg);
 
   --radius-s: 16px;
@@ -192,4 +194,33 @@ input,
 textarea,
 select {
   font-family: inherit;
+}
+
+/* ---------- تحديد النص وشريط التمرير بهوية أصيل ---------- */
+::selection {
+  background: rgb(var(--gold-rgb) / 0.85);
+  color: var(--accent-ink);
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--gold-rgb) / 0.55) rgb(var(--teal-deep-rgb) / 0.55);
+}
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--teal-deep-rgb) / 0.55);
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--gold-rgb) / 0.5);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background 0.25s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--gold-hi-rgb) / 0.82);
+  background-clip: padding-box;
 }

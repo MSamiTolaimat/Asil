@@ -254,7 +254,7 @@
     font-size: 3.4rem;
   }
   .thx-card__quote {
-    font-size: 1.08rem;
+    font-size: calc(1.08rem * var(--quote-scale, 1));
     line-height: 1.8;
   }
   .thx-card figcaption {
@@ -711,4 +711,20 @@ body .aud-card[data-theme] .aud-card__btn:hover {
   box-shadow:
     0 0 22px rgb(196 176 109 / 0.55),
     0 0 42px rgb(196 176 109 / 0.28) !important;
+}
+
+/* ===== مسافة موحّدة بين أقسام الرئيسية ===== */
+:root {
+  --sec-space: 64px;
+}
+@media (max-width: 700px) {
+  :root {
+    --sec-space: 48px;
+  }
+}
+.home main > section.sec:not(.hero) {
+  padding-block: var(--sec-space);
+}
+.home main > section.stats {
+  padding-bottom: var(--sec-space);
 }

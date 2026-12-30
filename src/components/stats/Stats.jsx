@@ -8,7 +8,7 @@ import "./Stats.css";
  * بالشكل { value: 120, suffix: "+", label: "طالب وطالبة" }.
  */
 
-const STATS = [
+export const STATS = [
   { value: 600, suffix: "+", label: "طالب جامعي" },
   { value: 50, suffix: "+", label: "مادة ولقاء" },
   { value: 20, suffix: "+", label: "رحلة ونشاط" },
@@ -19,7 +19,7 @@ const reduced = () =>
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /** عدّاد يرتفع من الصفر عند ظهور القسم (يُعرض الرقم النهائي فوراً عند تقليل الحركة) */
-function CountUp({ to, active }) {
+export function CountUp({ to, active }) {
   const [n, setN] = useState(reduced() ? to : 0);
 
   useEffect(() => {

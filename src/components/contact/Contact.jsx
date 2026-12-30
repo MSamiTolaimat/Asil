@@ -470,16 +470,6 @@ export default function Contact() {
                         {info.phone}
                       </a>
                     )}
-                    {info.whatsapp && (
-                      <a
-                        href={`https://wa.me/${info.whatsapp}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="ct-link ct-link--sub"
-                      >
-                        <ChatIcon /> واتساب
-                      </a>
-                    )}
                   </Row>
                 )}
 
@@ -526,52 +516,46 @@ export default function Contact() {
                 )}
               </ul>
 
-              {hasMapBlock && (
-                <div className="ct-map">
-                  {info.mapEmbedUrl ? (
-                    <>
-                      <iframe
-                        className={mapOn ? "is-on" : undefined}
-                        title="موقع أصيل على الخريطة"
-                        src={info.mapEmbedUrl}
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        allowFullScreen
+              {hasMapBlock &&
+                (info.mapEmbedUrl ? (
+                  <div className="ct-map ct-map--embed">
+                    <iframe
+                      title="موقع أصيل على الخريطة"
+                      src={info.mapEmbedUrl}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      tabIndex={-1}
+                    />
+                    {info.mapUrl && (
+                      <a
+                        href={info.mapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ct-map__overlay"
+                        aria-label="افتح موقع أصيل على خرائط Google"
                       />
-                      {!mapOn && (
-                        <button
-                          type="button"
-                          className="ct-map__hint"
-                          onClick={() => setMapOn(true)}
-                        >
-                          انقر لتفعيل الخريطة
-                        </button>
-                      )}
-                    </>
-                  ) : (
-                    <>
-                      <ArchPattern
-                        id="ct-map-arch"
-                        className="ct-map__pattern"
-                        variant="round"
-                      />
-                      <span className="ct-map__pin">
-                        <PinIcon />
-                      </span>
-                    </>
-                  )}
-                  {info.mapUrl && (
-                    <a
-                      href={info.mapUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="ct-map__open"
-                    >
-                      افتح الخريطة
-                    </a>
-                  )}
-                </div>
-              )}
+                    )}
+                  </div>
+                ) : (
+                  <a
+                    href={info.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ct-map ct-map--link"
+                    aria-label="افتح موقع أصيل على خرائط Google"
+                  >
+                    <ArchPattern
+                      id="ct-map-arch"
+                      className="ct-map__pattern"
+                      variant="round"
+                    />
+                    <span className="ct-map__pin">
+                      <PinIcon />
+                      <span className="ct-map__caption">الموقع على الخريطة</span>
+                    </span>
+                    <span className="ct-map__open">افتح الخريطة</span>
+                  </a>
+                ))}
             </aside>
           )}
         </div>

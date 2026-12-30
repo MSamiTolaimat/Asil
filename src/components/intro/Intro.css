@@ -1,21 +1,22 @@
 /* ========== شاشة الابتداء ==========
-   الخلفية: #588ea2 (سادة)
+   الخلفية: تدرج #3e606c ← #588ea2
    التسلسل (التوقيتات تُحسب في Intro.jsx وتصل كمتغيّرات:
    --draw-end = انتهاء رسم الخط ، --slide-at = بدء الانزلاق):
      0.50 تُرسم «أصيل» في الوسط بخط أبيض رفيع مساراً بعد مسار (أ ← ص ي ل ← النقطتان)
      draw-end-0.3 تمتلئ بالأبيض مع توهج، ويتلاشى الخط
      slide-at      تنزلق إلى اليمين
      slide-at+0.45 الخط الفاصل
-     slide-at+0.60 شعار «منحة التميز الجامعي» («منحة» بالذهبي #C4B06D والباقي بالأبيض) معاً بالحركة نفسها (تنتهي ≈ +1.9)
+     slide-at+0.60 «مركز أصيل» (بالأبيض والتشكيل بالذهبي #D1B86B) (تنتهي ≈ +1.9)
+     slide-at+1.00 الجملة «معاً نتميّز»
      seqEnd = slide-at+2.2
    كل الكلام بتوهج أبيض خفيف كامل.
    ================================== */
 .intro {
-  --splash: #588ea2;
+  --splash: linear-gradient(90deg, #3e606c, #588ea2);
   --glow-color: #fff; /* لون توهج الكلام: أبيض */
   --lk-white: #fff;
-  --lk-gold: #c4b06d; /* التشكيل والجملة */
-  --lk-line: #c4b06d; /* الخط الفاصل (كما في الصورة المرجعية) */
+  --lk-gold: #d1b86b; /* التشكيل والجملة */
+  --lk-line: #d1b86b; /* الخط الفاصل (كما في الصورة المرجعية) */
 
   position: fixed;
   inset: 0;
@@ -27,19 +28,32 @@
   background: transparent;
 }
 
-/* طبقة الخلفية: تتلاشى عند الانتقال فتظهر الرئيسية من تحتها */
+/* طبقة الخلفية: تنطوي صعوداً مع الشعار حتى تصير بحجم الشريط العلوي */
 .intro::before {
   content: "";
   position: absolute;
   inset: 0;
   background: var(--splash);
-  transition: opacity 0.9s ease;
+  clip-path: inset(0 0 0 0);
+}
+
+/* خط ذهبي رفيع على حافة الخلفية الصاعدة */
+.intro::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--lk-line), transparent);
+  transform: translateY(100vh);
+  transform: translateY(100dvh);
+  opacity: 0;
 }
 
 /* ========== الشعار الكامل ========== */
 .intro__lockup {
   position: relative;
-  width: min(88vw, 920px);
+  width: min(76vw, 600px);
   height: auto;
   overflow: visible;
   user-select: none;
@@ -58,10 +72,6 @@
 }
 .lk__line {
   fill: var(--lk-line);
-}
-/* ضربة الفرشاة خلف الحروف: كريمية خافتة فوق الخلفية الزرقاء */
-.lk__brush {
-  opacity: 0.42;
 }
 
 /* كل عنصر يبدأ مخفياً (both) ثم يظهر في دوره */
@@ -189,32 +199,68 @@
   opacity: 0;
 }
 
-/* أثناء الطيران تبقى الخلفية معتمة؛ الرئيسية لا تظهر إلا بعد وصول الشعار */
-.intro[data-phase="reveal"]::before {
-  opacity: 0;
+/* إكمال رسم الكلمة فوراً (عند اختصار المقدمة بالمفاتيح) */
+.is-settled .lk__word,
+.is-settled .lk__fill {
+  animation: none;
+}
+.is-settled .lk__stroke {
+  display: none;
 }
 
-/* كلمة «أصيل» تطير إلى موضع شعار الشريط وتصغر بنفس المسار */
+/* الصعود: نفس المنحنى للكلمة والخلفية، فتبقى الكلمة دائماً فوق اللون الداكن.
+   الحركة الأفقية تتأخر قليلاً عن العمودية فيصير المسار قوساً ناعماً. */
+.intro {
+  --fly-dur: 1.5s;
+  --rise: cubic-bezier(0.65, 0, 0.25, 1);
+  --drift: cubic-bezier(0.8, 0, 0.3, 1);
+}
 .lk__fly {
   transform-box: fill-box;
   transform-origin: center;
 }
-.intro[data-flight="to-nav"] .lk__fly {
-  transform: translate(var(--fly-x), var(--fly-y)) scale(var(--fly-s));
-  transition: transform 1.3s cubic-bezier(0.65, 0, 0.2, 1);
+.intro[data-flight="to-nav"] .lk__flyx {
+  transform: translateX(var(--fly-x));
+  transition: transform var(--fly-dur) var(--drift);
 }
-/* التوهج يخفت مع وصولها */
+.intro[data-flight="to-nav"] .lk__fly {
+  transform: translateY(var(--fly-y)) scale(var(--fly-s));
+  transition: transform var(--fly-dur) var(--rise);
+}
+.intro[data-flight="to-nav"]::before {
+  clip-path: inset(0 0 calc(100% - var(--nav-h)) 0);
+  transition:
+    clip-path var(--fly-dur) var(--rise),
+    opacity 0.5s ease;
+}
+.intro[data-flight="to-nav"]::after {
+  transform: translateY(calc(var(--nav-h) - 2px));
+  opacity: 1;
+  transition:
+    transform var(--fly-dur) var(--rise),
+    opacity 0.4s ease;
+}
+/* وصلت: يتلاشى ما بقي من الخلفية فيظهر الشريط الحقيقي تحته */
+.intro[data-flight][data-phase="reveal"]::before,
+.intro[data-flight][data-phase="reveal"]::after {
+  opacity: 0;
+}
+
+/* التوهج يخفت مع بدء الصعود (أخف على المعالج من تحريكه طوال الرحلة) */
 .intro__lockup {
-  transition: filter 1.3s ease;
+  transition: filter 0.35s ease;
 }
 .intro[data-flight="to-nav"] .intro__lockup {
-  filter: drop-shadow(0 0 0 transparent) drop-shadow(0 0 0 transparent)
-    drop-shadow(0 0 0 transparent) drop-shadow(0 0 0 transparent);
+  filter: none;
 }
+
 /* بلا موضع هدف: يتلاشى الشعار مع الخلفية */
+.intro::before {
+  transition: opacity 0.5s ease;
+}
 .intro[data-flight="fade"][data-phase="reveal"] .intro__lockup {
   opacity: 0;
-  transition: opacity 0.7s ease;
+  transition: opacity 0.5s ease;
 }
 
 /* ========== تقليل الحركة ========== */

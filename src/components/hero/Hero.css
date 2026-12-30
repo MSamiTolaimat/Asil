@@ -1,0 +1,288 @@
+/* =====================================================
+   الشاشة الرئيسية — كل تنسيقها في هذا الملف
+   ===================================================== */
+.home {
+  /* ألوان الموقع من tokens.css */
+  --night: var(--teal-deep);
+  --sand: var(--gold);
+  --sand-hi: var(--gold-hi);
+  --top-h: 69px;
+}
+
+.landing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--top-h, 84px));
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  scroll-margin-top: 84px;
+}
+
+.landing svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+
+.landing__copy {
+  position: relative;
+  z-index: 3;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(10px, 2.4vh, 24px) 18px 0;
+  text-align: center;
+}
+
+.landing__crest { width: min(420px, 80%); color: var(--sand); stroke-width: 1.6; opacity: 0.85; }
+
+.home .landing__title {
+  margin: clamp(4px, 1.4vh, 14px) 0 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(2.1rem, min(4.9vw, 9.4vh), 5.2rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.landing__title span { color: var(--sand); }
+
+.landing__sub {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 0;
+  font-size: clamp(1rem, min(1.6vw, 3vh), 1.6rem);
+  line-height: 1.7;
+}
+.landing__sub::before,
+.landing__sub::after {
+  content: "";
+  width: clamp(0px, 7vw, 120px);
+  height: 1px;
+  background: var(--sand);
+  opacity: 0.6;
+}
+
+.landing__divider {
+  position: relative;
+  width: 210px;
+  height: 1px;
+  margin: clamp(10px, 2vh, 20px) 0;
+  background: linear-gradient(90deg, transparent, var(--sand), transparent);
+}
+.landing__divider::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: calc(50% - 3.5px);
+  width: 7px;
+  height: 7px;
+  background: var(--sand);
+  transform: rotate(45deg);
+}
+
+/* الصورة تصعد خلف النص: خلفية الصورة (الجدار) تذوب في الليل والناس تحت الزر */
+.landing__photo {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  --photo-h: min(41.8vw, 62svh);
+  margin: auto 0 0;
+  /* الناس يشغلون أسفل الصورة (≈23vw)، وما فوقهم من الجدار يصعد خلف النص */
+  margin-top: min(0px, calc(23vw - var(--photo-h)));
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.landing__photo img {
+  display: block;
+  width: 100%;
+  height: var(--photo-h);
+  object-fit: cover;
+  object-position: center 88%;
+  filter: saturate(0.9) contrast(1.04);
+  -webkit-mask-image: linear-gradient(transparent 4%, rgb(0 0 0 / 0.12) 20%, rgb(0 0 0 / 0.42) 34%, #000 48%, #000 74%, transparent);
+  mask-image: linear-gradient(transparent 4%, rgb(0 0 0 / 0.12) 20%, rgb(0 0 0 / 0.42) 34%, #000 48%, #000 74%, transparent);
+}
+
+/* شريط الإحصاءات: فوق أسفل الصورة وقبل زر النزول */
+.landing__stats {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(68%, 1130px);
+  min-width: 620px;
+  margin: -3vw auto clamp(24px, 3vw, 48px);
+  padding: clamp(14px, 1.6vw, 26px) 0;
+  list-style: none;
+  border: 1px solid var(--sand);
+  border-radius: 28px;
+  background: linear-gradient(var(--night), #2c4753);
+  box-shadow: 0 14px 30px rgb(var(--shadow-rgb) / 0.4);
+}
+.landing__stats li { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.landing__stats li + li { border-inline-start: 1px solid rgb(var(--gold-rgb) / 0.7); }
+.landing__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 3vw, 3.2rem);
+  line-height: 1.2;
+}
+.landing__meta {
+  display: flex;
+  direction: rtl;
+  min-height: 1.5em;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.landing__label {
+  min-width: 0;
+  text-align: right;
+  font-size: clamp(0.85rem, 1.3vw, 1.3rem);
+}
+.landing__stat-icon {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--sand);
+  opacity: 0.78;
+  stroke-width: 1.5;
+}
+
+/* القوسان الذهبيان عند الانتقال إلى «من نحن» (خلف شريط الإحصاءات) */
+.landing__base {
+  position: relative;
+  z-index: 2;
+  height: 0;
+}
+.landing__wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(100px, 13vw, 230px);
+  pointer-events: none;
+}
+.landing .landing__wave path { fill: var(--sand); stroke: none; }
+.landing .landing__wave .echo { opacity: 0.4; }
+
+/* ===== سرب الطيور: خلف النص كي لا يحجب القراءة ===== */
+.landing__sky {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  direction: ltr;
+  container-type: size;
+  --cycle: 15s; /* دورة كاملة: ~9 ثوانٍ عبور ثم استراحة */
+}
+/* الحركة الأفقية ثابتة السرعة، والعمودية متموّجة صاعدة: فيصير المسار منحنياً */
+.bird {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  color: var(--sand);
+  opacity: 0;
+  animation: bird-across var(--cycle) linear calc(0.3s + var(--delay)) infinite;
+}
+.bird__rise {
+  display: block;
+  animation: bird-rise var(--cycle) linear calc(0.3s + var(--delay)) infinite;
+}
+.bird svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  stroke-width: 1.8;
+}
+.bird__wing {
+  transform-origin: 16px 16px;
+  animation: bird-flap-l var(--flap) ease-in-out infinite alternate;
+}
+.bird__wing--r {
+  animation-name: bird-flap-r;
+}
+@keyframes bird-across {
+  0% { transform: translateX(calc(-60px + var(--dx))); opacity: 0; }
+  4% { opacity: 0.9; }
+  56% { opacity: 0.9; }
+  62% { transform: translateX(calc(100cqw + 140px + var(--dx))); opacity: 0; }
+  100% { transform: translateX(calc(100cqw + 140px + var(--dx))); opacity: 0; }
+}
+@keyframes bird-rise {
+  0% { transform: translateY(calc(58cqh + var(--dy))); }
+  16% { transform: translateY(calc(38cqh + var(--dy))); }
+  30% { transform: translateY(calc(34cqh + var(--dy))); }
+  46% { transform: translateY(calc(14cqh + var(--dy))); }
+  62%, 100% { transform: translateY(calc(2cqh + var(--dy))); }
+}
+@keyframes bird-flap-l {
+  from { transform: rotate(22deg); }
+  to { transform: rotate(-20deg); }
+}
+@keyframes bird-flap-r {
+  from { transform: rotate(-22deg); }
+  to { transform: rotate(20deg); }
+}
+/* لا يبدأ السرب قبل أن تنتهي المقدمة */
+.home--intro .bird,
+.home--intro .bird__rise {
+  animation-play-state: paused;
+}
+/* تقليل الحركة: طيور ساكنة في أعلى اليسار كما كانت */
+@media (prefers-reduced-motion: reduce) {
+  .bird,
+  .bird__rise,
+  .bird__wing {
+    animation: none;
+  }
+  .bird {
+    opacity: 0.9;
+    transform: translate(calc(16cqw + var(--dx)), calc(8cqh + var(--dy)));
+  }
+}
+.home--intro .landing .rise { animation-play-state: paused; }
+
+/* ================= الشاشات القصيرة (اللابتوب) ================= */
+@media (min-width: 761px) and (max-height: 820px) {
+  .landing__crest { height: 26px; }
+  .landing__divider { margin: 10px 0; }
+  .landing__wave { height: 130px; }
+  .landing__stats { margin-bottom: 30px; padding-block: 8px; border-radius: 20px; }
+  .landing__num { font-size: 2rem; }
+  .landing__label { font-size: 0.95rem; }
+}
+
+/* ================= الهاتف ================= */
+@media (max-width: 760px) {
+  .landing { min-height: 0; }
+  .landing__copy { padding-top: 20px; }
+  .landing__crest { width: 250px; }
+  .home .landing__title { font-size: clamp(2.2rem, 11.5vw, 3.6rem); line-height: 1.4; }
+  .landing__sub { max-width: 22em; }
+  .landing__sub::before,
+  .landing__sub::after { display: none; }
+  .landing__photo { width: 122%; margin-inline: -11%; margin-top: -18px; }
+  .landing__stats { width: calc(100% - 24px); min-width: 0; margin: -22px auto 36px; padding-block: 10px; border-radius: 18px; }
+  .landing__num { font-size: clamp(1.35rem, 6.5vw, 2rem); }
+  .landing__meta {
+    min-height: 2.8em;
+  }
+  .landing__label {
+    font-size: clamp(0.74rem, 3.3vw, 0.95rem);
+    line-height: 1.4;
+  }
+  .landing__stat-icon { flex-basis: 18px; width: 18px; height: 18px; }
+  .landing__photo img { height: auto; }
+  .landing__wave { height: 96px; }
+}

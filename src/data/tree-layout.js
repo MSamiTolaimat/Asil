@@ -7,7 +7,7 @@
 export const TREE_SIZE = 800;
 
 // الإطار المعروض فعلاً (قصٌّ للهوامش الفارغة كي تكبر الشجرة على الجوال)
-export const TREE_VIEW = { x: 60, y: 95, w: 680, h: 690 };
+export const TREE_VIEW = { x: 60, y: 95, w: 680, h: 595 };
 
 // كثافة الأوراق: أصغر/أكبر مسافة بين ورقتين (بوحدات المربع).
 // قلّة الرسائل → مسافة واسعة وأوراق كبيرة، وكثرتها → تضيق المسافة وتصغر الأوراق تلقائياً.
@@ -115,29 +115,156 @@ export function buildTree(seed = 11) {
   }
   spots.sort((a, b) => a.y - b.y); // من القمة إلى الأسفل
 
-  // الجذور: تحت خط الأرض
-  const roots = [];
-  for (let i = -3; i <= 3; i++) {
-    const x2 = BASE_X + i * 48 + (rand() - 0.5) * 30;
-    const y2 = GROUND_Y + 70 + rand() * 55 + (3 - Math.abs(i)) * 8;
-    roots.push({
-      d: `M${BASE_X} ${GROUND_Y}Q${r1(BASE_X + i * 14)} ${GROUND_Y + 40} ${r1(x2)} ${r1(y2)}`,
-      w: r1(4 - Math.abs(i) * 0.45),
-    });
-  }
+  // جذع عضوي دقيق: قاعدة مقعّرة تلتحم بالقوس الأرضي، وتفرّعات علوية مندمجة، وخطوط نحت دقيقة
+  const trunk = buildTrunkData(branches, GROUND_Y);
 
-  // مجمّع مواضع كثيف (بمولّد أرقام مستقل كي لا يتغيّر شكل الفروع والجذور القائم)
+  // مجمّع مواضع كثيف (بمولّد أرقام مستقل كي لا يتغيّر شكل الفروع القائم)
   const pool = buildPool(segs, seed + 97);
 
   return {
     size: TREE_SIZE,
     ground: GROUND_Y,
     baseX: BASE_X,
+    trunk,
     branches,
-    roots,
+    roots: [],
     spots,
     pool,
   };
+}
+
+/** تحويل منحنى تربيعي إلى شريط مملوء يبدأ بسماكة w0 وينتهي بسماكة w1 */
+function taperedRibbon(x0, y0, cx, cy, x1, y1, w0, w1, steps = 14) {
+  const left = [];
+  const right = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const u = 1 - t;
+    const px = u * u * x0 + 2 * u * t * cx + t * t * x1;
+    const py = u * u * y0 + 2 * u * t * cy + t * t * y1;
+    const tx = 2 * u * (cx - x0) + 2 * t * (x1 - cx);
+    const ty = 2 * u * (cy - y0) + 2 * t * (y1 - cy);
+    const mag = Math.hypot(tx, ty) || 1;
+    const nx = -ty / mag;
+    const ny = tx / mag;
+    const hw = (w0 + (w1 - w0) * Math.pow(t, 0.85)) * 0.5;
+    left.push(`${r1(px + nx * hw)} ${r1(py + ny * hw)}`);
+    right.push(`${r1(px - nx * hw)} ${r1(py - ny * hw)}`);
+  }
+  return `M${left.join("L")}L${right.reverse().join("L")}Z`;
+}
+
+const parseQuad = (d) => {
+  const m = d?.match(
+    /M([\d.-]+) ([\d.-]+)Q([\d.-]+) ([\d.-]+) ([\d.-]+) ([\d.-]+)/,
+  );
+  return m
+    ? {
+        x0: Number(m[1]),
+        y0: Number(m[2]),
+        cx: Number(m[3]),
+        cy: Number(m[4]),
+        x1: Number(m[5]),
+        y1: Number(m[6]),
+      }
+    : null;
+};
+
+/** حساب ارتفاع القوس الأرضي عند أي إحداثي x كي تستقر قاعدة الجذع عليه بدقة */
+const groundYAt = (x, baseX, groundY) => {
+  const u = (x - baseX) / 270;
+  return groundY + 12 * u * u;
+};
+
+/** بناء الجذع الدقيق: جسم متدرّج، أكتاف اندماج مع الفروع الرئيسية، وخطوط نحت خفيفة */
+function buildTrunkData(branches, groundY) {
+  const q = parseQuad(branches[0]?.d);
+  if (!q) return { path: "", collars: [], lines: [] };
+
+  const { x0, y0, cx, cy, x1, y1 } = q;
+  const steps = 28;
+  const left = [];
+  const right = [];
+
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const u = 1 - t;
+    const px = u * u * x0 + 2 * u * t * cx + t * t * x1;
+    const py = u * u * y0 + 2 * u * t * cy + t * t * y1;
+    const tx = 2 * u * (cx - x0) + 2 * t * (x1 - cx);
+    const ty = 2 * u * (cy - y0) + 2 * t * (y1 - cy);
+    const mag = Math.hypot(tx, ty) || 1;
+    const nx = -ty / mag;
+    const ny = tx / mag;
+
+    // قاعدة مقعّرة تنبسط برشاقة على الأرض + خصر متوازن + اتّساع لطيف عند التفرّع
+    const baseFlare = 27.5 * Math.pow(1 - t, 3.6);
+    const bodyTaper = 3.2 * (1 - t);
+    const crownFlare = 2.6 * Math.pow(t, 4.2);
+    const halfW = 6.9 + baseFlare + bodyTaper + crownFlare;
+
+    // عدم تناظر عضوي دقيق جداً يجعل الجذع يبدو مرسوماً باليد لا آلياً
+    const organicL = 1 + 0.04 * Math.sin(t * Math.PI * 1.4);
+    const organicR = 1 - 0.03 * Math.sin(t * Math.PI * 1.8);
+
+    const lx = px + nx * halfW * organicL;
+    const rx = px - nx * halfW * organicR;
+    // لصق أسفل القاعدة مباشرة على انحناء الخط الأرضي
+    const ly = i === 0 ? groundYAt(lx, x0, groundY) + 0.6 : py + ny * halfW * organicL;
+    const ry = i === 0 ? groundYAt(rx, x0, groundY) + 0.6 : py - ny * halfW * organicR;
+
+    left.push(`${r1(lx)} ${r1(ly)}`);
+    right.push(`${r1(rx)} ${r1(ry)}`);
+  }
+
+  // قوس علوي لطيف عند التقاء التفرّع + قوس سفلي مطابق لخط الأرض
+  const path = `M${left.join("L")}Q${r1(x1)} ${r1(y1 - 4.5)} ${right[right.length - 1]}L${right.slice(0, -1).reverse().join("L")}Q${r1(x0)} ${r1(groundY + 1.2)} ${left[0]}Z`;
+
+  // أكتاف اندماج (Collars) تجعل الفروع الرئيسية الثلاثة تنساب من الجذع بلا أي درجة أو انقطاع
+  const collars = branches
+    .filter((b) => b.depth === 1)
+    .map((b) => {
+      const bq = parseQuad(b.d);
+      if (!bq) return "";
+      const splitT = 0.42;
+      const u = 1 - splitT;
+      // نقطة نهاية الجزء المندمج على نفس منحنى الفرع (de Casteljau)
+      const qx = u * bq.x0 + splitT * bq.cx;
+      const qy = u * bq.y0 + splitT * bq.cy;
+      const rx = u * u * bq.x0 + 2 * u * splitT * bq.cx + splitT * splitT * bq.x1;
+      const ry = u * u * bq.y0 + 2 * u * splitT * bq.cy + splitT * splitT * bq.y1;
+      return taperedRibbon(bq.x0, bq.y0 + 4, qx, qy, rx, ry, 14.2, b.w, 12);
+    })
+    .filter(Boolean);
+
+  // خطوط نحت داخلية دقيقة تمنح الجذع عمقاً ودفئاً
+  const makeGrainLine = (offsetRatio, tStart, tEnd, kind) => {
+    const pts = [];
+    const n = 12;
+    for (let i = 0; i <= n; i++) {
+      const t = tStart + (tEnd - tStart) * (i / n);
+      const u = 1 - t;
+      const px = u * u * x0 + 2 * u * t * cx + t * t * x1;
+      const py = u * u * y0 + 2 * u * t * cy + t * t * y1;
+      const tx = 2 * u * (cx - x0) + 2 * t * (x1 - cx);
+      const ty = 2 * u * (cy - y0) + 2 * t * (y1 - cy);
+      const mag = Math.hypot(tx, ty) || 1;
+      const nx = -ty / mag;
+      const ny = tx / mag;
+      const halfW = 6.9 + 27.5 * Math.pow(1 - t, 3.6) + 3.2 * (1 - t);
+      const off = halfW * offsetRatio;
+      pts.push(`${r1(px + nx * off)} ${r1(py + ny * off)}`);
+    }
+    return { d: `M${pts.join("L")}`, kind };
+  };
+
+  const lines = [
+    makeGrainLine(-0.56, 0.06, 0.9, "highlight"),
+    makeGrainLine(0.18, 0.08, 0.78, "crease"),
+    makeGrainLine(0.55, 0.05, 0.62, "shade"),
+  ];
+
+  return { path, collars, lines };
 }
 
 /**

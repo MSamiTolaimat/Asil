@@ -14,15 +14,17 @@ export const CONTACT_SAMPLE = {
   ],
 };
 
-export const isContactEmpty = (c) =>
-  !c.phone &&
-  !c.whatsapp &&
-  !c.email &&
-  !c.address &&
-  !c.mapUrl &&
-  !c.mapEmbedUrl &&
-  !c.hours?.length;
+/** استخدم القيم الفعلية عند توفرها مع إبقاء بيانات المعاينة للحقول الفارغة */
+export const getContactInfo = () => {
+  if (!USE_SAMPLE_WHEN_EMPTY) return CONTACT;
 
-/** معلومات التواصل الفعلية، أو التجريبية إن كانت الإعدادات فارغة */
-export const getContactInfo = () =>
-  USE_SAMPLE_WHEN_EMPTY && isContactEmpty(CONTACT) ? CONTACT_SAMPLE : CONTACT;
+  return {
+    phone: CONTACT.phone || CONTACT_SAMPLE.phone,
+    whatsapp: CONTACT.whatsapp || CONTACT_SAMPLE.whatsapp,
+    email: CONTACT.email || CONTACT_SAMPLE.email,
+    address: CONTACT.address || CONTACT_SAMPLE.address,
+    mapUrl: CONTACT.mapUrl || CONTACT_SAMPLE.mapUrl,
+    mapEmbedUrl: CONTACT.mapEmbedUrl || CONTACT_SAMPLE.mapEmbedUrl,
+    hours: CONTACT.hours?.length ? CONTACT.hours : CONTACT_SAMPLE.hours,
+  };
+};

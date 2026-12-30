@@ -4,13 +4,7 @@
    (ارتفاع الحشوة العلوية لهذا القسم في pages/Home.css)
    ===================================================== */
 .sec.about {
-  background:
-    radial-gradient(
-      ellipse 60% 40% at 50% 0%,
-      rgb(var(--gold-rgb) / 0.07),
-      transparent 70%
-    ),
-    var(--bg);
+  background: var(--bg);
 }
 
 .about__head {
@@ -454,6 +448,41 @@
     transition: none;
   }
   .about-card--vision[data-reveal] .about-card__title::after {
+    width: 44px;
+    transition: none;
+  }
+}
+
+/* =====================================================
+   ترتيب البطاقة: الأيقونة ← العنوان ← النص، كلها في المنتصف
+   ===================================================== */
+.about-card,
+.about-card--vision {
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+}
+/* خطّان قصيران متناظران حول العنوان */
+.about-card__title::before {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(to right, rgb(var(--gold-rgb) / 0.7), transparent);
+}
+.about-card--vision[data-reveal] .about-card__title::before {
+  width: 0;
+  transition: width 0.8s var(--ease);
+}
+.about-card--vision[data-reveal][data-in] .about-card__title::before {
+  width: 44px;
+  transition-delay: calc(var(--i, 0) * 0.12s + 0.8s);
+}
+.about-card__vision {
+  max-width: 34em;
+  text-wrap: balance;
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-card--vision[data-reveal] .about-card__title::before {
     width: 44px;
     transition: none;
   }
