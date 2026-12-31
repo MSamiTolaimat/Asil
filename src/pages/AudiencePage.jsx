@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../components/shared/Icon";
 import Wordmark from "../components/shared/Wordmark";
+import ScrollProgress from "../components/shared/ScrollProgress";
 import TrackEmblem from "../components/shared/TrackEmblem";
 import { AUDIENCES } from "../data/audience-data";
 import { Gallery } from "../components/audience/Audience";
+import useMobileMenu from "../hooks/useMobileMenu";
 import useReveal from "../hooks/useReveal";
 import { NAV_ITEMS, NAV_CTA } from "../data/nav-items";
 import { getContactInfo } from "../config/contactInfo";
@@ -17,28 +19,12 @@ import "./AudiencePage.css";
  * Standalone section page (/youth) with its own route and custom titles
  */
 
-const reduced = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
 export default function AudiencePage({ audience }) {
   const data = AUDIENCES[audience];
   const ref = useRef(null);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { menuOpen, setMenuOpen, menuRef, toggleRef } = useMobileMenu();
   const contact = getContactInfo();
   useReveal(ref);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const prev = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    const onKey = (e) => {
-      if (e.key === "Escape") setMenuOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.documentElement.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [menuOpen]);
 
   useEffect(() => {
     const prev = document.title;
@@ -66,15 +52,6 @@ export default function AudiencePage({ audience }) {
     };
   }, [data.name, data.title, data.lead]);
 
-  const goTo = (id) => (e) => {
-    e.preventDefault();
-    setMenuOpen(false);
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth" });
-  };
-
-
   return (
     <div className="ap" ref={ref} dir="rtl" lang="ar" data-theme={data.theme || audience}>
 
@@ -90,7 +67,7 @@ export default function AudiencePage({ audience }) {
           aria-hidden="true"
         />
 
-        <nav id="ap-nav" className={`topbar__nav${menuOpen ? " is-open" : ""}`} aria-label="التنقل">
+        <nav id="ap-nav" ref={menuRef} className={`topbar__nav${menuOpen ? " is-open" : ""}`} aria-label="التنقل">
           <div className="drawer__head" aria-hidden="true">
             <Wordmark />
           </div>
@@ -164,6 +141,7 @@ export default function AudiencePage({ audience }) {
         <button
           type="button"
           className="topbar__toggle"
+          ref={toggleRef}
           aria-expanded={menuOpen}
           aria-controls="ap-nav"
           aria-label={menuOpen ? "إغلاق القائمة" : "فتح القائمة"}
@@ -171,6 +149,7 @@ export default function AudiencePage({ audience }) {
         >
           <Icon name={menuOpen ? "close" : "menu"} />
         </button>
+        <ScrollProgress />
       </header>
 
       {/* ===== Main content ===== */}
@@ -188,9 +167,6 @@ export default function AudiencePage({ audience }) {
             </p>
 
             <div className="hero__actions rise" style={{ "--i": 4 }}>
-              <a className="btn-ghost" href="#week" onClick={goTo("week")}>
-                جدول الأسبوع
-              </a>
               <Link className="btn-primary" to="/#contact">
                 تواصل معنا
               </Link>

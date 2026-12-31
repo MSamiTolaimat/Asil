@@ -6,6 +6,11 @@
  *   { caption: "حلقة القراءة", src: "/gallery/youth-reading.jpg" }
  * While src is null, a placeholder image is displayed.
  */
+import course from "../assets/gallery/course.webp";
+import expo from "../assets/gallery/expo.webp";
+import football from "../assets/gallery/football.webp";
+import meeting from "../assets/gallery/meeting.webp";
+import mosque from "../assets/gallery/mosque.webp";
 
 /* Organization goals (shown as chips at the top of the page and in "Our Goals")
    label: short chip text · text: full text · icon: from Icon.jsx */
@@ -67,7 +72,7 @@ export const AUDIENCES = {
         items: ["المدخل إلى الثقافة الإسلامية", "فقه السيرة النبوية", "التعامل مع الشبهات الفكرية المعاصرة", "تاريخ سوريا السياسي المعاصر", "استضافات علمية", "مشروع واعي"],
       },
       {
-        id: "skills", icon: "flag", title: "المهاري والقيادي",
+        id: "skills", icon: "leadership-compass", title: "المهاري والقيادي",
         items: ["مهارات التفكير", "مهارات إدارة الذات والقيادة", "مهارات ريادة الأعمال"],
       },
       {
@@ -79,15 +84,16 @@ export const AUDIENCES = {
         items: ["جلسات أكاديمية إرشادية", "تفعيل المجموعات الأكاديمية", "دورات ومعسكرات أكاديمية", "التدريب المهني", "زيارة المعارض العلمية", "برنامج اللغة الإنكليزية"],
       },
       {
-        id: "activities", icon: "ball", title: "الأنشطة والترفيه",
+        id: "activities", icon: "outdoor-activities", title: "الأنشطة والترفيه",
         items: ["نزهات", "دعم تسجيل نوادي اللياقة البدنية", "الألعاب الكروية الأسبوعية", "تدريب ملاكمة", "تدريب القتال", "بطولات رياضية"],
       },
     ],
     gallery: [
-      { caption: "حلقة القراءة", src: null },
-      { caption: "ورشة مهارات", src: null },
-      { caption: "مباراة ودّية", src: null },
-      { caption: "قاعة الدراسة", src: null },
+      { caption: "لقاء طلاب أصيل", src: meeting },
+      { caption: "محاضرة في المسجد", src: mosque },
+      { caption: "لقاء تدريبي", src: course },
+      { caption: "معرض High Tech", src: expo },
+      { caption: "مباراة كرة القدم", src: football },
     ],
     /* Sample stats (placeholder numbers) shown at the top of the audience page; replace with real figures */
     stats: [
@@ -97,7 +103,6 @@ export const AUDIENCES = {
     ],
     highlights: ["برامج شرعية وفكرية نوعية", "متابعة وتطوير أكاديمي", "فعاليات ترفيهية ورياضية"],
     heroCaption: "صورة المكان",
-    scheduleTitle: "هذا الأسبوع في التميز الجامعي",
     notes: null,
   },
 };

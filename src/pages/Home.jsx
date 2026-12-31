@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
+import useMobileMenu from "../hooks/useMobileMenu";
 import useReveal from "../hooks/useReveal";
 import { NAV_ITEMS, NAV_CTA } from "../data/nav-items";
 import Icon from "../components/shared/Icon";
 import NavInk from "../components/shared/NavInk";
 import Wordmark from "../components/shared/Wordmark";
+import ScrollProgress from "../components/shared/ScrollProgress";
 import { Offer } from "../components/audience/Audience";
 import About from "../components/about/About";
 import Tracks from "../components/tracks/Tracks";
@@ -117,16 +120,12 @@ function useJourney() {
   return active;
 }
 
-/**
- * forms: Google Form links
- *   forms.thanks -> submit a thank-you note on the Asil board
- * (No on-site registration: visitors reach out via the "Contact Us" section)
- */
-export default function Home({ introActive = false, forms = { thanks: "#" } }) {
+export default function Home({ introActive = false }) {
+  const { hash } = useLocation();
   const homeRef = useRef(null);
   const groupRef = useRef(null);
   const [groupOpen, setGroupOpen] = useState(null);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { menuOpen, setMenuOpen, menuRef, toggleRef } = useMobileMenu();
   const contact = getContactInfo();
   const active = useJourney();
   useReveal(homeRef);
@@ -166,14 +165,15 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
       }
     };
 
-    // Scroll to the linked hash section on initial load
-    if (window.location.hash) {
-      setTimeout(handleHash, 100);
-    }
+    // Router redirects can change the hash without a native hashchange event.
+    const scrollTimer = hash ? setTimeout(handleHash, 100) : undefined;
 
     window.addEventListener("hashchange", handleHash);
-    return () => window.removeEventListener("hashchange", handleHash);
-  }, []);
+    return () => {
+      clearTimeout(scrollTimer);
+      window.removeEventListener("hashchange", handleHash);
+    };
+  }, [hash]);
 
   const scrollTo = (id) => (e) => {
     e?.preventDefault();
@@ -188,21 +188,6 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
       behavior: prefersReducedMotion() ? "auto" : "smooth",
     });
   };
-
-  // Lock page scroll and close drawer on Esc when mobile menu is open
-  useEffect(() => {
-    if (!menuOpen) return;
-    const prev = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    const onKey = (e) => {
-      if (e.key === "Escape") setMenuOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.documentElement.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [menuOpen]);
 
   return (
     <div
@@ -232,6 +217,7 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
 
         <nav
           id="main-nav"
+          ref={menuRef}
           className={`topbar__nav${menuOpen ? " is-open" : ""}`}
           aria-label="التنقل الرئيسي"
         >
@@ -311,6 +297,7 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
         <button
           type="button"
           className="topbar__toggle"
+          ref={toggleRef}
           aria-expanded={menuOpen}
           aria-controls="main-nav"
           aria-label={menuOpen ? "إغلاق القائمة" : "فتح القائمة"}
@@ -318,6 +305,7 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
         >
           <Icon name={menuOpen ? "close" : "menu"} />
         </button>
+        <ScrollProgress />
       </header>
 
       {/* ===== Side journey rail ===== */}
@@ -378,7 +366,7 @@ export default function Home({ introActive = false, forms = { thanks: "#" } }) {
         <Gallery />
 
         {/* ===== 4) Asil Board — thanks tree loaded from Google Sheet ===== */}
-        <ThanksTree formUrl={forms.thanks} />
+        <ThanksTree />
 
         {/* ===== 6) Contact Us — form + phone, hours, and location ===== */}
         <Contact />

@@ -1,5 +1,6 @@
 import Birds from "./Birds";
 import groupPhoto from "../../assets/hero/group.webp";
+import groupPhotoMobile from "../../assets/hero/group-mobile.webp";
 import { CountUp, STATS } from "../stats/Stats";
 import "./Hero.css";
 
@@ -35,7 +36,18 @@ export default function Hero({ onPhoto, photoRef, intro = false }) {
       </div>
 
       <button type="button" className="landing__photo" onClick={onPhoto} aria-label="تكبير الصورة الجماعية">
-        <img ref={photoRef} src={groupPhoto} alt="طلاب أصيل" width="2560" height="1070" draggable="false" />
+        <picture>
+          <source media="(max-width: 760px)" srcSet={groupPhotoMobile} />
+          <img
+            ref={photoRef}
+            src={groupPhoto}
+            alt="طلاب أصيل"
+            width="2560"
+            height="1070"
+            fetchPriority="high"
+            draggable="false"
+          />
+        </picture>
       </button>
 
       <ul className="landing__stats rise" style={{ "--i": 4 }} aria-label="أصيل بالأرقام">

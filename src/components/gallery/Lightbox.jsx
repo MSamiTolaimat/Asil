@@ -123,8 +123,18 @@ export default function Lightbox({ photos, index, onIndex, getThumb }) {
           </figure>
           {photos.length > 1 && (
             <>
-              <button type="button" className="lb__btn lb__prev" onClick={() => step(-1)} aria-label="السابق">›</button>
-              <button type="button" className="lb__btn lb__next" onClick={() => step(1)} aria-label="التالي">‹</button>
+              <button type="button" className="lb__btn lb__prev" onClick={() => step(-1)} aria-label="السابق">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m9 6 6 6-6 6" />
+                </svg>
+              </button>
+              <button type="button" className="lb__btn lb__next" onClick={() => step(1)} aria-label="التالي">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m15 6-6 6 6 6" />
+                </svg>
+              </button>
             </>
           )}
         </>

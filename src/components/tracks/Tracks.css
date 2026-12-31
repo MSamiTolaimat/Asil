@@ -1,7 +1,23 @@
 /* =====================================================
    Program Tracks (replaces "General Goals"): reuses Goals.css classes;
-   this file only styles the item list inside each card
+   these styles apply to the emblems and activity lists
    ===================================================== */
+.tracks .goals__icon {
+  box-sizing: border-box;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgb(var(--gold-rgb) / 0.26);
+  border-radius: 50%;
+  background: rgb(var(--gold-rgb) / 0.045);
+  filter: none;
+}
+
+.tracks .goals__icon .emblem {
+  width: 36px;
+  height: 36px;
+  stroke-width: 1.9;
+}
+
 .tracks__list {
   align-self: stretch;
   margin: 0;
@@ -31,10 +47,22 @@
 
 /* Mobile: two cards side by side, matching the previous Goals layout */
 @media (max-width: 760px) {
+  .tracks .goals__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  }
+
+  .tracks .goals__icon .emblem {
+    width: 29px;
+    height: 29px;
+    stroke-width: 2.2;
+  }
+
   .tracks__list {
     gap: 3px;
-    font-size: 0.74rem;
-    line-height: 1.5;
+    font-size: 0.84rem;
+    line-height: 1.6;
   }
   .tracks__list li {
     padding-inline-start: 0.9em;
@@ -43,5 +71,11 @@
     top: 0.6em;
     width: 4px;
     height: 4px;
+  }
+}
+
+@media (max-width: 360px) {
+  .tracks .goals__goals {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

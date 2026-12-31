@@ -74,6 +74,9 @@ export const THANKS_CSV_URL =
 export const THANKS_FORM_ENDPOINT =
   "https://script.google.com/macros/s/AKfycbxgfrSN-3HUIyRErqxvsFuKHScEXxj1c8DQusEibTFkciEv5i593KP_axqkKwmild7L/exec";
 
+/** Optional Google Form URL used when the submission endpoint is empty. */
+export const THANKS_FORM_FALLBACK_URL = "";
+
 /** Maximum character length for the thank-you message in the modal. */
 export const THANKS_TEXT_MAX = 140;
 

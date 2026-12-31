@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LOCKUP } from "../../data/lockupPaths";
 import { WORD_PART } from "../../data/wordLetters";
+import { markSeen, readSeen } from "./introSession";
 import "./Intro.css";
 
-const SEEN_KEY = "aseel-intro-seen";
 const FLY_MS = 1500; // Duration for "Asil" to ascend to the top bar (matches --fly-dur)
 const SLIDE_AFTER_FILL_S = 0.6; // Slide right after the word fills in
 const SEQ_AFTER_SLIDE_S = 2.2; // From slide start until the full lockup is visible (see Intro.css)
@@ -20,21 +20,6 @@ const DRAW_ORDER = [
   ...WORD_PART.dots,
 ];
 
-function readSeen() {
-  try {
-    return sessionStorage.getItem(SEEN_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function markSeen() {
-  try {
-    sessionStorage.setItem(SEEN_KEY, "1");
-  } catch {
-    /* Storage unavailable (e.g. private browsing): ignore */
-  }
-}
 
 function prefersReducedMotion() {
   return (
@@ -142,7 +127,6 @@ export default function Intro({ onReveal, onEnter, skipIfSeen = true }) {
         later(() => onEnter?.(), arrive + REVEAL_MS + 60);
       }),
     );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onReveal, onEnter, reduced]);
 
   // Timeline: CSS animation sequence → hold full lockup → start transition

@@ -759,7 +759,8 @@ html {
 .site-foot__social-link:active {
   transform: scale(0.92);
 }
-.site-foot__social-link .icon {
+.site-foot__social-link .icon,
+.site-foot__info .icon {
   box-sizing: border-box;
   width: 24px;
   height: 24px;
@@ -784,14 +785,7 @@ html {
   gap: 10px;
 }
 .site-foot__info .icon {
-  flex: none;
-  box-sizing: border-box;
-  width: 24px;
-  height: 24px;
-  padding: 5px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--accent-text);
+  color: var(--text-dim);
 }
 .site-foot__info div {
   display: grid;
@@ -1047,9 +1041,6 @@ html {
 
 .hero__inner {
   z-index: 1;
-}
-.sec.about {
-  padding-top: clamp(48px, 8vh, 88px);
 }
 
 /* =====================================================
@@ -1402,4 +1393,27 @@ body .p-modal__close:focus-visible {
 /* Clearer spacing between Hero and About (ID selector overrides generic section spacing) */
 .home main > section#about {
   padding-top: clamp(48px, 8vh, 88px);
+}
+
+.topbar__progress {
+  display: none;
+}
+
+@media (max-width: 1279px) {
+  .topbar__progress {
+    display: block;
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: 3px;
+    background: rgb(var(--gold-rgb) / 0.18);
+    pointer-events: none;
+  }
+
+  .topbar__progress-fill {
+    height: 100%;
+    background: var(--gold);
+    transform-origin: right center;
+    transition: none;
+  }
 }

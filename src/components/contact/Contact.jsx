@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CONTACT_FORM_ENDPOINT } from "../../config/config";
 import { getContactInfo } from "../../config/contactInfo";
 import { ArchPattern } from "../shared/ArchMotif";
+import Icon from "../shared/Icon";
 import SectionHead from "../shared/SectionHead";
 import "./Contact.css";
 
@@ -17,7 +18,7 @@ function Svg({ children, className = "ct-icon" }) {
       className={className}
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="1.65"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -28,30 +29,46 @@ function Svg({ children, className = "ct-icon" }) {
 }
 const PhoneIcon = () => (
   <Svg>
-    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+    <path
+      d="M5.2 3.5h2.5a1 1 0 0 1 .94.65l1.37 3.62a1 1 0 0 1-.27 1.1L8.1 10.3a11 11 0 0 0 5.6 5.6l1.43-1.64a1 1 0 0 1 1.1-.27l3.62 1.37a1 1 0 0 1 .65.94v2.5a1.7 1.7 0 0 1-1.8 1.7A16.3 16.3 0 0 1 3.5 5.3a1.7 1.7 0 0 1 1.7-1.8Z"
+      fill="currentColor"
+      fillOpacity=".12"
+    />
+    <path d="M14.5 4a6.1 6.1 0 0 1 5.5 5.5M14.5 7.4a2.7 2.7 0 0 1 2.1 2.1" />
   </Svg>
 );
 const MailIcon = () => (
   <Svg>
-    <rect x="3" y="5" width="18" height="14" rx="2" />
-    <path d="m3 7 9 6 9-6" />
+    <rect x="3" y="5.25" width="18" height="13.5" rx="2.25" fill="currentColor" fillOpacity=".12" />
+    <path d="m3.7 7.4 7.25 5.37a1.75 1.75 0 0 0 2.1 0L20.3 7.4M4.6 16.65l3.65-3.1m11.15 3.1-3.65-3.1" />
   </Svg>
 );
 const PinIcon = () => (
   <Svg>
-    <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
-    <circle cx="12" cy="10" r="2.5" />
+    <path
+      d="M12 19.8s-6.75-5.8-6.75-10.05a6.75 6.75 0 0 1 13.5 0C18.75 14 12 19.8 12 19.8Z"
+      fill="currentColor"
+      fillOpacity=".12"
+    />
+    <circle cx="12" cy="9.75" r="2.35" />
+    <path d="M6.5 21h2.25m6.5 0h2.25" opacity=".75" />
   </Svg>
 );
 const ClockIcon = () => (
   <Svg>
-    <circle cx="12" cy="12" r="9" />
-    <path d="M12 7v5l3 2" />
+    <circle cx="12" cy="12" r="8.75" fill="currentColor" fillOpacity=".12" />
+    <path d="M12 8.45v3.7l2.5 1.6M7.1 12h.85m8.1 0h.85M12 6.6v.35m0 9.1v.85" />
+  </Svg>
+);
+const SendIcon = () => (
+  <Svg>
+    <path d="m21 3-5.75 18L11 13l-8-4.25L21 3Z" />
+    <path d="m11 13 5-5" />
   </Svg>
 );
 const CheckIcon = () => (
   <Svg className="ct-icon ct-icon--lg">
-    <path d="m5 12.5 4.5 4.5L19 7.5" />
+    <path d="m5.75 12.25 4.1 4.1 8.4-8.6" strokeWidth="2" />
   </Svg>
 );
 
@@ -404,6 +421,7 @@ export default function Contact() {
                   className="btn-primary ct-submit"
                   disabled={status === "sending"}
                 >
+                  {mode === "whatsapp" ? <Icon name="whatsapp" /> : mode === "mailto" ? <MailIcon /> : <SendIcon />}
                   {submitLabel}
                 </button>
 

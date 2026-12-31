@@ -224,6 +224,57 @@
     translate: none;
   }
 }
+/* Two compact cards per row on mobile. */
+@media (max-width: 760px) {
+  .goals__head {
+    margin-bottom: 20px;
+  }
+  .goals__goals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: 10px;
+  }
+  .goals__goal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 14px 10px;
+    border-radius: 12px;
+    text-align: center;
+  }
+  .goals__icon {
+    width: 42px;
+    height: 42px;
+    margin: 0 0 2px;
+    border-radius: 10px;
+  }
+  .goals__icon .icon,
+  .goals__art {
+    width: 26px;
+    height: 26px;
+  }
+  .goals__label-full {
+    display: none;
+  }
+  .goals__label-short {
+    display: inline;
+  }
+  .goals__label {
+    font-size: 0.95rem;
+    line-height: 1.35;
+    text-align: center;
+  }
+  .goals__orn {
+    width: 44px;
+  }
+  .goals__goal p {
+    font-size: 0.76rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .goals__goal[data-reveal] {
     transition: none;

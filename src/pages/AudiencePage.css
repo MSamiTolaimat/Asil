@@ -96,12 +96,7 @@
   gap: 14px;
   margin-top: 32px;
 }
-.ap[data-theme="falcons"] .btn-ghost {
-  border-color: var(--line);
-  color: var(--text);
-}
-.ap[data-theme="falcons"] .btn-primary,
-.ap[data-theme="falcons"] .btn-ghost {
+.ap[data-theme="falcons"] .btn-primary {
   border-radius: 999px;
 }
 
@@ -233,17 +228,14 @@ a.aud-card {
 /* =====================================================
    Hero buttons: transparent by default, turn gold with glow on hover
    ===================================================== */
-.ap .ap-hero .hero__actions .btn-primary,
-.ap .ap-hero .hero__actions .btn-ghost {
+.ap .ap-hero .hero__actions .btn-primary {
   background: transparent;
   color: var(--text);
   border-color: rgb(var(--cream-rgb) / 0.3);
   box-shadow: none;
 }
 .ap .ap-hero .hero__actions .btn-primary:hover,
-.ap .ap-hero .hero__actions .btn-primary:focus-visible,
-.ap .ap-hero .hero__actions .btn-ghost:hover,
-.ap .ap-hero .hero__actions .btn-ghost:focus-visible {
+.ap .ap-hero .hero__actions .btn-primary:focus-visible {
   background: var(--gold, #c4b06d);
   border-color: var(--gold-hi, #d8c88e);
   color: var(--accent-ink, #24404b);
@@ -282,15 +274,8 @@ a.aud-card {
   }
 
   .ap .ap-hero .hero__actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    justify-content: center;
     margin-top: 28px;
-  }
-  .ap .ap-hero .hero__actions .btn-primary,
-  .ap .ap-hero .hero__actions .btn-ghost {
-    min-width: 0;
-    width: 100%;
   }
 }
 
@@ -351,25 +336,19 @@ a.aud-card {
    Remove empty gap between "Moments from the Place" and "Contact Us" button
    (desktop & mobile) — after removing the Journey section from Youth
    ===================================================== */
+.ap #what.ap-sec,
+.ap #gallery.ap-sec {
+  --head-space: clamp(14px, 2.8svh, 24px);
+  padding-top: clamp(24px, 4.5svh, 44px);
+}
 .ap #gallery.ap-sec {
   min-height: 0;
   padding-bottom: clamp(28px, 5vh, 44px);
 }
-.ap .ap-join {
+.ap #main-content > .ap-join {
   min-height: 0;
   padding-block: clamp(12px, 2vh, 20px) clamp(48px, 8vh, 80px);
 }
-.ap .ap-join .detail__cta {
-  /* Push button half a viewport height down on desktop and mobile */
-  margin-top: 50vh;
-  margin-top: 50svh;
-}
-/* Youth: "What We Offer" and "Gallery" share the same background after removing Journey,
-   so remove the duplicated top padding between them */
-.ap[data-theme="youth"] #gallery.ap-sec {
-  padding-top: 0;
-}
-
 /* =====================================================
    "Program Tracks" icons: uniform stroke weight and rounding across all six icons
    ===================================================== */
@@ -510,7 +489,6 @@ a.aud-card {
 }
 /* Buttons: same shape in both sections, spaced further from text */
 .ap[data-theme="falcons"] .ap-hero .hero__actions .btn-primary,
-.ap[data-theme="falcons"] .ap-hero .hero__actions .btn-ghost,
 .ap .ap-hero .hero__actions .btn-primary,
 .ap .ap-hero .hero__actions .btn-ghost {
   border-radius: 3px;

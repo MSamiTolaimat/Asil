@@ -3,6 +3,7 @@ import { fetchThanks } from "../../data/thanks-data";
 import {
   CENTER_THANKS,
   THANKS_FORM_ENDPOINT,
+  THANKS_FORM_FALLBACK_URL,
   THANKS_LEAD,
   THANKS_MAX_LEAVES,
   THANKS_TEXT_MAX,
@@ -157,7 +158,7 @@ function ThanksDialog({ onClose, fallbackUrl }) {
       return;
     }
     if (trap) {
-      setState("done"); // Bot: show success without submitting
+      setState("unconfirmed"); // Give bots the same response without submitting
       return;
     }
 
@@ -174,19 +175,19 @@ function ThanksDialog({ onClose, fallbackUrl }) {
 
     setState("sending");
     try {
-      // Apps Script doesn't return CORS headers: send with no-cors and treat opaque response as success
+      // The opaque response does not let the browser verify that Apps Script saved the entry.
       await fetch(THANKS_FORM_ENDPOINT, {
         method: "POST",
         mode: "no-cors",
         body: new URLSearchParams({ name: n, text: t, website: "" }),
       });
-      setState("done");
+      setState("unconfirmed");
     } catch {
       setState("error");
     }
   };
 
-  const finished = state === "done" || state === "demo";
+  const finished = state === "unconfirmed" || state === "demo";
 
   return (
     <div
@@ -223,12 +224,12 @@ function ThanksDialog({ onClose, fallbackUrl }) {
               <LeafIcon />
             </span>
             <h3 id="thx-dialog-title">
-              {state === "demo" ? "هذه معاينة فقط" : "وصلتنا ورقتك"}
+              {state === "demo" ? "هذه معاينة فقط" : "أُرسل الطلب"}
             </h3>
             <p>
               {state === "demo"
                 ? "لم يُربط الإرسال بعد، فلم تُحفظ رسالتك. اربط THANKS_FORM_ENDPOINT في config.js."
-                : "شكراً لك. تُراجَع كل رسالة قبل نشرها، ثم تظهر ورقةً على الشجرة."}
+                : "تعذّر تأكيد حفظ رسالتك. إذا تم استلامها، فستُراجَع قبل نشرها على الشجرة."}
             </p>
             <button type="button" className="btn-primary" onClick={onClose}>
               تم
@@ -327,7 +328,7 @@ function ThanksDialog({ onClose, fallbackUrl }) {
  * The "Write Your Leaf" button opens a centered modal (name and reason) that submits to THANKS_FORM_ENDPOINT.
  * formUrl: fallback Google Form URL used only if THANKS_FORM_ENDPOINT is not configured.
  */
-export default function ThanksTree({ formUrl = "#" }) {
+export default function ThanksTree({ formUrl = THANKS_FORM_FALLBACK_URL }) {
   const [status, setStatus] = useState("loading"); // loading | ready | error
   const [notes, setNotes] = useState([]);
   const [isSample, setIsSample] = useState(false);

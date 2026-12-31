@@ -5,7 +5,7 @@
    Asil Palette (from logo) — no black colors on the site:
      Royal Teal     #3e606c   Reference color (logo)
      Site BG        #3e606c -> #588ea2 gradient across all pages and sections
-     Cards          #ffffff   Card surface, with #588ea2 text (--card-bg / --card-text)
+     Cards          #ffffff   Card surface with deep teal text and soft teal borders
      Asil Gold      #C4B06D   Icons, buttons, tree, and highlights
      Warm Cream     #F4F1EA   Body text and headings
      Bronze         #8C7355   Shadows and depth
@@ -122,7 +122,7 @@
 }
 
 /* =====================================================
-   Card Scope: inside any white card, text becomes #588ea2
+   Card Scope: use the darker brand teal for readable text on white
    (Overrides text and border tokens only so descendants inherit)
    Headings outside cards remain white/gold.
    :where() keeps specificity at zero so component rules win.
@@ -144,13 +144,13 @@
   .hero__placeholder,
   .tl__node
 ) {
-  --text: var(--card-text);
-  --text-dim: rgb(var(--card-text-rgb) / 0.85);
-  --accent-text: var(--card-text);
+  --text: var(--teal-deep);
+  --text-dim: rgb(var(--teal-deep-rgb) / 0.88);
+  --accent-text: var(--teal-deep);
   --cream-rgb: var(--card-text-rgb);
   --line: rgb(var(--card-text-rgb) / 0.28);
   --line-strong: rgb(var(--card-text-rgb) / 0.55);
-  color: var(--card-text);
+  color: var(--text);
 }
 
 /* ---------- Base Typography (global rule) ----------
@@ -203,8 +203,11 @@ select {
 }
 
 html {
-  scrollbar-width: thin;
+  scrollbar-width: none;
   scrollbar-color: rgb(var(--gold-rgb) / 0.55) rgb(var(--teal-deep-rgb) / 0.55);
+}
+html::-webkit-scrollbar {
+  display: none;
 }
 ::-webkit-scrollbar {
   width: 9px;

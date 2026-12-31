@@ -270,7 +270,13 @@
   }
 }
 
+.ct-submit.btn-primary {
+  display: inline-flex;
+}
 .ct-submit {
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   width: 100%;
   min-height: 48px;
   padding-block: 11px;
@@ -281,6 +287,11 @@
     background 0.25s ease,
     color 0.25s ease,
     box-shadow 0.25s ease;
+}
+.ct-submit :is(.ct-icon, .icon) {
+  flex: none;
+  width: 20px;
+  height: 20px;
 }
 .ct-submit:focus-visible {
   outline: 2px solid var(--accent-hi);
@@ -336,10 +347,10 @@
   height: 64px;
   border: 1px solid var(--accent);
   border-radius: 50%;
-  color: var(--accent-hi);
-  background: rgb(var(--gold-rgb) / 0.1);
+  color: var(--gold-lo);
+  background: rgb(var(--gold-rgb) / 0.08);
 }
-.ct-icon--lg {
+.ct-done__check .ct-icon--lg {
   width: 30px;
   height: 30px;
 }
@@ -381,14 +392,15 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--accent);
+  border: 1px solid rgb(var(--gold-rgb) / 0.45);
   border-radius: 50%;
-  color: var(--accent-hi);
-  background: rgb(var(--gold-rgb) / 0.08);
+  color: var(--gold-lo);
+  background: rgb(var(--gold-rgb) / 0.07);
 }
 .ct-icon {
-  width: 19px;
-  height: 19px;
+  display: block;
+  width: 22px;
+  height: 22px;
 }
 .ct-item__body {
   display: grid;

@@ -54,39 +54,6 @@
     font-size: 0.85rem;
   }
 
-  /* ---------- Goals ---------- */
-  .goals__goals {
-    gap: 10px;
-  }
-  .goals__goal {
-    grid-template-columns: 44px minmax(0, 1fr);
-    column-gap: 12px;
-    row-gap: 4px;
-    padding: 12px 14px 14px;
-    border-radius: 12px;
-  }
-  .goals__icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-  }
-  .goals__icon .icon,
-  .goals__art {
-    width: 28px;
-    height: 28px;
-  }
-  .goals__label {
-    font-size: 0.98rem;
-    line-height: 1.4;
-  }
-  .goals__orn {
-    width: 44px;
-  }
-  .goals__goal p {
-    font-size: 0.84rem;
-    line-height: 1.65;
-  }
-
   /* ---------- About ---------- */
   .about__cards {
     gap: 12px;
@@ -101,8 +68,8 @@
     height: 46px;
   }
   .about-card__glyph {
-    width: 20px;
-    height: 20px;
+    width: 26px;
+    height: 26px;
   }
   .about-card__title {
     gap: 10px;
@@ -583,8 +550,7 @@
     margin-top: var(--text-to-btn);
     padding-top: 0;
   }
-  .ap .ap-hero .hero__actions .btn-primary,
-  .ap .ap-hero .hero__actions .btn-ghost {
+  .ap .ap-hero .hero__actions .btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -773,56 +739,6 @@ body .ct-quick__btn:focus-visible {
 }
 
 /* =====================================================
-   Mobile: "General Goals" — two cards per row
-   Shortened titles, icon stacked above text (desktop layout unchanged)
-   ===================================================== */
-@media (max-width: 760px) {
-  .goals__goals {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    justify-content: stretch;
-    gap: 10px;
-  }
-  .goals__goal {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 6px;
-    padding: 14px 10px 14px;
-    text-align: center;
-  }
-  .goals__icon {
-    width: 42px;
-    height: 42px;
-    margin: 0 0 2px;
-  }
-  .goals__icon .icon,
-  .goals__art {
-    width: 26px;
-    height: 26px;
-  }
-  .goals__label-full {
-    display: none;
-  }
-  .goals__label-short {
-    display: inline;
-  }
-  .goals__label {
-    font-size: 0.95rem;
-    line-height: 1.35;
-    text-align: center;
-  }
-  .goals__orn {
-    width: 44px;
-  }
-  .goals__goal p {
-    font-size: 0.76rem;
-    line-height: 1.6;
-    text-align: center;
-  }
-}
-
-/* =====================================================
    Mobile: "Tracks / Pillars" cards in University Excellence, Role Model & Falcons
    Two cards per row (matching General Goals on home): emblem above text.
    "From Nest to Peak" (Falcons) stays stacked via its own rules above.
@@ -892,20 +808,4 @@ body .aud-card[data-theme] .aud-card__btn:hover {
   box-shadow:
     0 0 22px rgb(196 176 109 / 0.55),
     0 0 42px rgb(196 176 109 / 0.28) !important;
-}
-
-/* ===== Unified spacing between home sections ===== */
-:root {
-  --sec-space: 64px;
-}
-@media (max-width: 700px) {
-  :root {
-    --sec-space: 48px;
-  }
-}
-.home main > section.sec:not(.hero) {
-  padding-block: var(--sec-space);
-}
-.home main > section.stats {
-  padding-bottom: var(--sec-space);
 }

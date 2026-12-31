@@ -23,85 +23,84 @@ export default function TrackEmblem({ name }) {
   };
 
   switch (name) {
-    /* Faith & Purification: open Quran on a stand with a crescent above */
+    /* Faith & purification: an open Quran with a bookmark on a rehal. */
     case "quran":
       return (
         <svg {...common}>
-          <path d="M24 18C19 15 12 15 7 17v18c5-2 12-2 17 1z" {...SOFT} />
-          <path d="M24 18c5-3 12-3 17-1v18c-5-2-12-2-17 1z" {...SOFT} />
-          <path d="M24 18v18" />
-          <path d="M11 22c3-.6 6-.3 9 1M11 27c3-.6 6-.3 9 1M28 23c3-1.3 6-1.6 9-1M28 28c3-1.3 6-1.6 9-1" strokeWidth="1.2" opacity=".7" />
-          <path d="M10 41l14-4 14 4" />
-          <path d="M28 5.2A6 6 0 1 0 28 14.8 4.9 4.9 0 0 1 28 5.2z" {...HI} />
-          <path d="M33.5 6.5l.7 1.6 1.7.2-1.3 1.1.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.1 1.7-.2z" {...HI} />
+          <path
+            d="M24 13C18.5 9 12.5 8.5 6 10.5v17c6.5-2 12.5-1.5 18 2.5 5.5-4 11.5-4.5 18-2.5v-17C35.5 8.5 29.5 9 24 13Z"
+            {...SOFT}
+          />
+          <path d="M24 13v17m-12-14c2.4-.2 4.7.2 7 1.4m-7 3.2c2.4-.2 4.7.2 7 1.4m10 0c2.3-1.2 4.6-1.6 7-1.4" strokeWidth="1.45" />
+          <path d="m31 10 4-.5v7l-2-1.2-2 1.8Z" {...HI} />
+          <path d="m10 31 14 4 14-4M14.5 40l14-6.2m5 6.2-14-6.2" />
         </svg>
       );
 
-    /* Intellectual & Cultural: glowing idea above stacked volumes */
+    /* Intellectual & cultural: bound volumes with a gilded spine label. */
     case "library":
       return (
         <svg {...common}>
-          <path d="M16.5 27.5c-3.5-2.2-5.5-5.2-5.5-9C11 12 16.8 7.5 24 7.5S37 12 37 18.5c0 3.8-2 6.8-5.5 9z" {...SOFT} />
-          <path d="M18.5 27.5h11M19.5 31h9" />
-          <path d="M24 2v2.2M8 10l1.7 1.5M40 10l-1.7 1.5M3.5 19.5h2.5M42 19.5h2.5" strokeWidth="1.5" opacity=".85" />
-          <path d="M7 35.5h34v4.5H7z" {...SOFT} />
-          <path d="M10 40.5h28v4H10z" {...SOFT} />
-          <path d="M12 35.5v4.5M36 40.5v4" strokeWidth="1.2" opacity=".7" />
-          <path d="M24 11.5l1.6 3.6 3.6 1.6-3.6 1.6L24 22l-1.6-3.700-3.6-1.6 3.6-1.6z" {...HI} />
+          <rect x="7" y="13" width="8" height="25" rx="1.2" {...SOFT} />
+          <rect x="17.5" y="8" width="10" height="30" rx="1.2" />
+          <path d="m29 13 7.5-2 6.5 25-7.5 2L29 13Z" {...SOFT} />
+          <rect x="20" y="14" width="5" height="8" rx=".8" {...HI} />
+          <path d="M10 19h2m8.5 13h4m9-14 3-.8M5 38h39" strokeWidth="1.65" />
         </svg>
       );
 
-    /* Skills & Leadership: flag planted on a peak */
-    case "flag":
+    /* Skills & leadership: a compass with a faceted needle. */
+    case "leadership-compass":
       return (
         <svg {...common}>
-          <path d="M3 41L18 19l8 10 5-7 14 19z" {...SOFT} />
-          <path d="M18 19V5" />
-          <path d="M18 5.5h12l-3.5 3.8L30 13H18z" {...HI} />
-          <path d="M3 41h42" />
+          <path
+            d="M18 5.5h12l12.5 12.5v12L30 42.5H18L5.5 30V18L18 5.5Z"
+            {...SOFT}
+            fillOpacity=".08"
+          />
+          <path d="M24 9v3.5m11.5 11.5H39M24 35.5V39M9 24h3.5" strokeWidth="1.45" opacity=".8" />
+          <path d="m33 15-5 13-13 5 5-13 13-5Z" {...SOFT} />
+          <path d="m33 15-5 13-8-8 13-5Z" {...HI} />
+          <circle cx="24" cy="24" r="1.75" fill="var(--charcoal-2, #223840)" stroke="none" />
         </svg>
       );
 
-    /* Social & Initiatives: group centered around a leader */
+    /* Social & initiatives: three people gathered as a group. */
     case "people":
       return (
         <svg {...common}>
-          <circle cx="24" cy="14.5" r="5.2" {...SOFT} />
-          <path d="M14 38v-5.5a10 8.5 0 0 1 20 0V38z" {...SOFT} />
-          <circle cx="10" cy="21.5" r="3.6" />
-          <path d="M3.5 36v-3a6.5 6 0 0 1 8-5.7" />
-          <circle cx="38" cy="21.5" r="3.6" />
-          <path d="M44.5 36v-3a6.5 6 0 0 0-8-5.7" />
-          <path d="M5 41.5h38" />
-          <circle cx="24" cy="14.5" r="1.4" {...HI} />
+          <path d="M4.5 35v-3a7 7 0 0 1 9.6-6.5M43.5 35v-3a7 7 0 0 0-9.6-6.5" />
+          <circle cx="10.5" cy="18.5" r="3.75" {...SOFT} />
+          <circle cx="37.5" cy="18.5" r="3.75" {...SOFT} />
+          <path d="M14 37.5v-3a10 10 0 0 1 20 0v3a1 1 0 0 1-1 1H15a1 1 0 0 1-1-1Z" {...SOFT} />
+          <circle cx="24" cy="13.5" r="5.25" />
+          <circle cx="24" cy="13.5" r="3" {...HI} />
         </svg>
       );
 
-    /* Academic: graduation cap with tassel and laurel arc */
+    /* Academic: a layered graduation cap with a gold tassel. */
     case "cap":
       return (
         <svg {...common}>
-          <path d="M24 8L45 18 24 28 3 18z" {...SOFT} />
-          <path d="M13 23.5V32c0 4.5 22 4.5 22 0v-8.5" />
-          <path d="M41 20.5V32" />
-          <circle cx="41" cy="34.5" r="2.2" {...HI} />
-          <path d="M9 41c4 2.2 8 2.8 12 2.4M39 41c-4 2.2-8 2.8-12 2.4" strokeWidth="1.3" opacity=".7" />
+          <path d="M13.5 22v9.5c0 3 4.8 5.5 10.5 5.5s10.5-2.5 10.5-5.5V22" {...SOFT} />
+          <path d="m24 9 18 9-18 9-18-9 18-9Z" />
+          <path d="m9 20 15 7.5L39 20" strokeWidth="1.45" opacity=".8" />
+          <path d="m24 18 13 6v9" stroke="var(--emb-hi, currentColor)" strokeWidth="2" />
+          <circle cx="24" cy="18" r="1.65" {...HI} />
+          <path d="M35.5 36.5h3L38 32.5h-2Z" {...HI} />
         </svg>
       );
 
-    /* Activities & Recreation: boxing glove with motion lines */
-    case "ball":
+    /* Activities & recreation: a pitched tent and a ball. */
+    case "outdoor-activities":
       return (
         <svg {...common}>
-          <path d="M14 22c0-8 5-14 13-14 7.5 0 12 5 12 12v7c0 3.5-2.5 6-6 6H21c-4.5 0-7-3.5-7-8z" {...SOFT} />
-          <path d="M18 25c-3.5-3-9-1.5-8.500 3 .5 3.5 4.5 4.5 8 3.5" {...SOFT} />
-          <path d="M18 34h18v8c0 1.1-.9 2-2 2H20c-1.1 0-2-.9-2-2z" {...SOFT} />
-          <path d="M18 38h18" strokeWidth="1.3" opacity=".7" />
-          <path d="M21 15c2-2.5 5-3.5 8.500-3.200" strokeWidth="1.6" opacity=".85" />
-          <path d="M27 24v6M33 24v6" strokeWidth="1.2" opacity=".55" />
-          <path d="M42 9l3.5-3.5M44 17h3.5M37 3.5V1" strokeWidth="1.6" opacity=".85" />
-          <path d="M6 10l.9 2.3 2.3.9-2.3.9L6 16.4l-.9-2.3-2.3-.9 2.3-.9z" {...HI} />
-          <circle cx="26" cy="38" r="1.6" {...HI} />
+          <path d="M4.5 35 17 11l13 24H4.5Z" {...SOFT} />
+          <path d="M17 11h11l6 11M17 11V7.5" />
+          <path d="m11.75 35 5.25-11 5.25 11M3 39h24" strokeWidth="1.45" />
+          <circle cx="37" cy="34" r="8" {...SOFT} />
+          <path d="m37 31 3 2.2-1.1 3.3h-3.8L34 33.2Z" {...HI} />
+          <path d="M37 31v-5m3 7 4.5-1m-5.6 4.5 2.6 3.8m-6.4-3.8-2.6 3.8M34 33l-4.5-1" strokeWidth="1.2" />
         </svg>
       );
 

@@ -163,53 +163,25 @@
   vector-effect: non-scaling-stroke;
 }
 
-/* Vision badge: slowly rotating lens rings and ticks with a centered emblem */
+/* The same frame holds both emblems. */
 .about-card__badge {
   position: relative;
+  box-sizing: border-box;
   display: grid;
   place-items: center;
   width: 60px;
   height: 60px;
   margin-bottom: 2px;
+  border: 1px solid rgb(var(--gold-rgb) / 0.4);
+  border-radius: 50%;
   color: var(--gold-hi);
-  filter: drop-shadow(0 0 16px rgb(var(--gold-rgb) / 0.28));
+  background: radial-gradient(circle at 50% 20%, rgb(var(--gold-rgb) / 0.12), transparent 80%);
 }
-.about-card__lens {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  fill: none;
-  stroke: var(--gold);
-}
-.about-card__orbit {
-  stroke-width: 1.2;
-  fill: rgb(var(--gold-rgb) / 0.06);
-  vector-effect: non-scaling-stroke;
-}
-.about-card__ticks {
-  stroke-width: 6;
-  stroke-dasharray: 2.2 11.8;
-  opacity: 0.7;
-  transform-origin: center;
-  transform-box: fill-box;
-  animation: aboutSpin 90s linear infinite;
-}
-.about-card__lens .about-card__ring {
-  fill: var(--charcoal);
-  stroke-width: 1;
-  opacity: 0.95;
-  vector-effect: non-scaling-stroke;
-}
-.about-card__dot {
-  fill: var(--gold);
-  stroke: none;
-}
+
 .about-card__glyph {
   position: relative;
-  width: 25px;
-  height: 25px;
+  width: 34px;
+  height: 34px;
 }
 
 .about-card__title {
@@ -277,13 +249,6 @@
     max-width: 640px;
   }
 }
-/* ---------- Subtle motion ---------- */
-@keyframes aboutSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @media (max-width: 640px) {
   .about-card--vision:hover,
   .about-card--vision:focus-within {
@@ -303,9 +268,6 @@
   .about-card--vision:focus-within {
     scale: none;
     translate: none;
-  }
-  .about-card__ticks {
-    animation: none;
   }
 }
 

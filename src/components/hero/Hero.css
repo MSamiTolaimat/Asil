@@ -149,11 +149,11 @@
   font-size: clamp(0.85rem, 1.3vw, 1.3rem);
 }
 .landing__stat-icon {
-  flex: 0 0 20px;
-  width: 20px;
-  height: 20px;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
   color: var(--sand);
-  opacity: 0.78;
+  opacity: 0.55;
   stroke-width: 1.5;
 }
 
@@ -190,10 +190,8 @@
   left: 0;
   height: auto;
   overflow: visible;
-  color: var(--sand);
+  color: #c4aa82;
   fill: currentColor;
-  stroke: currentColor;
-  stroke-width: 0.6;
   opacity: 0;
   will-change: transform;
 }
@@ -211,24 +209,36 @@
 
 /* ================= Mobile ================= */
 @media (max-width: 760px) {
-  .landing { min-height: 0; }
-  .landing__copy { padding-top: 20px; }
+  .landing__copy { flex: 0 0 auto; padding-top: 32px; }
   .landing__crest { width: 250px; }
   .home .landing__title { font-size: clamp(2.2rem, 11.5vw, 3.6rem); line-height: 1.4; }
   .landing__sub { max-width: 22em; }
   .landing__sub::before,
   .landing__sub::after { display: none; }
-  .landing__photo { width: 122%; margin-inline: -11%; margin-top: -18px; }
+  .landing__photo {
+    flex: 1 0 auto;
+    width: 122%;
+    min-height: min(51vw, 40svh);
+    margin: -18px -11% 0;
+  }
   .landing__stats { width: calc(100% - 24px); min-width: 0; margin: -22px auto 36px; padding-block: 10px; border-radius: 18px; }
   .landing__num { font-size: clamp(1.35rem, 6.5vw, 2rem); }
   .landing__meta {
+    width: 100%;
+    gap: 4px;
     min-height: 2.8em;
+    padding-inline: 4px;
   }
   .landing__label {
-    font-size: clamp(0.74rem, 3.3vw, 0.95rem);
+    text-align: start;
+    font-size: clamp(0.8rem, 3.3vw, 0.95rem);
     line-height: 1.4;
   }
-  .landing__stat-icon { flex-basis: 18px; width: 18px; height: 18px; }
-  .landing__photo img { height: auto; }
+  .landing__stat-icon { flex: 0 0 14px; width: 14px; height: 14px; }
+  .landing__photo img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
   .landing__wave { height: 96px; }
 }

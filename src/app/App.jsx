@@ -1,31 +1,26 @@
 import { useEffect, useState } from "react";
 import { Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
 import Intro from "../components/intro/Intro";
+import { readSeen } from "../components/intro/introSession";
+import { getLegacyRedirect } from "./legacyRoutes";
 import Home from "../pages/Home";
 import AudiencePage from "../pages/AudiencePage";
 import NotFound from "../pages/NotFound";
 import AmbientLight from "../components/shared/AmbientLight";
 
-// Optional: fallback Google Form URL. The thanks board now uses an in-site modal
-// (THANKS_FORM_ENDPOINT in config.js); this link is only used if that is left empty.
-const FORMS = {
-  thanks: "#",
-};
-
-function HomeWrapper({ forms }) {
-  // Visitors arriving on home with a hash or from another page skip the intro
-  const seen = () =>
-    !!window.location.hash ||
-    sessionStorage.getItem("aseel-intro-seen") === "1";
-  const [introOn, setIntroOn] = useState(() => !seen());
-  const [homeMounted, setHomeMounted] = useState(() => seen());
+function HomeWrapper() {
+  const { hash } = useLocation();
+  const [skipIntro] = useState(() => Boolean(hash) || readSeen());
+  const [introOn, setIntroOn] = useState(!skipIntro);
+  const [homeMounted, setHomeMounted] = useState(skipIntro);
 
   // Home mounts beneath the intro as the logo transition starts, revealing behind its fade
   return (
     <>
-      {homeMounted && <Home forms={forms} introActive={introOn} />}
+      {homeMounted && <Home introActive={introOn} />}
       {introOn && (
         <Intro
+          skipIfSeen={false}
           onReveal={() => setHomeMounted(true)}
           onEnter={() => setIntroOn(false)}
         />
@@ -36,27 +31,20 @@ function HomeWrapper({ forms }) {
 
 export default function App() {
   const navigate = useNavigate();
-  const location = useLocation();
+  const { hash } = useLocation();
 
   // Backward compatibility: redirect legacy hash URLs (#/youth, #/falcons, #/home/id)
   useEffect(() => {
-    const hash = window.location.hash;
-    if (hash.startsWith("#/youth") || hash === "#youth") {
-      navigate("/youth", { replace: true });
-    } else if (/^#\/?(falcons|qudwa)/.test(hash)) {
-      navigate("/", { replace: true });
-    } else if (hash.match(/^#\/home\/([\w-]+)$/)) {
-      const id = hash.match(/^#\/home\/([\w-]+)$/)[1];
-      navigate(`/#${id}`, { replace: true });
-    }
-  }, [navigate, location]);
+    const target = getLegacyRedirect(hash);
+    if (target) navigate(target, { replace: true });
+  }, [navigate, hash]);
 
   return (
     <>
       {/* Sunset ambient light: rendered once behind all pages */}
       <AmbientLight />
       <Routes>
-        <Route path="/" element={<HomeWrapper forms={FORMS} />} />
+        <Route path="/" element={<HomeWrapper />} />
         <Route path="/youth" element={<AudiencePage audience="youth" />} />
         {/* Falcons and Qudwa sections are removed: redirect any legacy links to home */}
         <Route path="/falcons" element={<Navigate to="/" replace />} />
