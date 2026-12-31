@@ -54,14 +54,30 @@
     font-size: 0.85rem;
   }
 
+  /* Keep the same background across the three adjacent home sections. */
+  .home #main-content > :is(.about, .tracks, .offer) {
+    background: transparent;
+  }
+
   /* ---------- About ---------- */
+  .about__cards:not(:has(> :only-child)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .about__cards {
-    gap: 12px;
+    gap: clamp(8px, 2.8vw, 12px);
   }
   .about-card,
   .about-card--vision {
     gap: 8px;
-    padding: 14px 16px;
+    padding: 14px 12px;
+  }
+  .home :is(.about-card--vision, .tracks .goals__goal),
+  .home :is(.about-card--vision, .tracks .goals__goal):is(:hover, :focus-within) {
+    box-shadow: 0 4px 12px rgb(var(--shadow-rgb) / 0.12);
+  }
+  .about__cards:not(:has(> :only-child)) .about-card__title::before,
+  .about__cards:not(:has(> :only-child)) .about-card__title::after {
+    display: none;
   }
   .about-card__badge {
     width: 46px;
