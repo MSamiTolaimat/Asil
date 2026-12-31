@@ -73,9 +73,3 @@
     height: 4px;
   }
 }
-
-@media (max-width: 360px) {
-  .tracks .goals__goals {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
